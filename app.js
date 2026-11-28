@@ -348,11 +348,47 @@ function addReviewLine(container, label, value) {
   container.appendChild(line);
 }
 
+function getPracticeBand(scorePercent) {
+  if (scorePercent < 60) {
+    return {
+      key: "below",
+      label: "Di bawah target latihan",
+      support: "Try Again — coba lagi dan fokus pada kategori yang masih perlu diperkuat."
+    };
+  }
+  if (scorePercent < 80) {
+    return {
+      key: "target",
+      label: "Target latihan tercapai",
+      support: "Good Job — lanjutkan latihan untuk mencapai 80%."
+    };
+  }
+  if (scorePercent < 90) {
+    return {
+      key: "piagam-3",
+      label: "Piagam 3",
+      support: "Target latihan 80% tercapai. Pertahankan progres menuju 90%."
+    };
+  }
+  if (scorePercent < 100) {
+    return {
+      key: "piagam-2",
+      label: "Piagam 2",
+      support: "Target latihan 90% tercapai. Tinggal selangkah menuju 100%."
+    };
+  }
+  return {
+    key: "piagam-1",
+    label: "Piagam 1",
+    support: "Skor latihan 100% — semua poin simulasi tercapai."
+  };
+}
+
 function renderResults(timeExpired) {
   const totals = {
-    TWK: { score: 0, max: 150, answered: 0, correct: 0, threshold: 65 },
-    TIU: { score: 0, max: 175, answered: 0, correct: 0, threshold: 80 },
-    TKP: { score: 0, max: 225, answered: 0, correct: 0, threshold: 166 }
+    TWK: { score: 0, max: 150, answered: 0, correct: 0 },
+    TIU: { score: 0, max: 175, answered: 0, correct: 0 },
+    TKP: { score: 0, max: 225, answered: 0, correct: 0 }
   };
   let totalScore = 0;
   let unanswered = 0;
@@ -375,6 +411,17 @@ function renderResults(timeExpired) {
 
   Object.values(totals).forEach(result => { totalScore += result.score; });
   const elapsedSeconds = Math.round(questionElapsedMs.reduce((sum, value) => sum + value, 0) / 1000);
+  const scorePercent = totalScore / 550 * 100;
+  const displayedPercent = scorePercent.toLocaleString("id-ID", { maximumFractionDigits: 1 });
+  const band = getPracticeBand(scorePercent);
+  const scorePanel = document.querySelector("#resultScorePanel");
+  const scoreRing = document.querySelector("#scoreRing");
+  scorePanel.dataset.band = band.key;
+  scoreRing.style.setProperty("--score-progress", `${scorePercent}%`);
+  scoreRing.setAttribute("aria-label", `Persentase skor ${displayedPercent}%`);
+  document.querySelector("#scorePercent").textContent = `${displayedPercent}%`;
+  document.querySelector("#resultBadge").textContent = band.label;
+  document.querySelector("#resultSupport").textContent = band.support;
   document.querySelector("#scoreValue").textContent = `${totalScore} / 550`;
   document.querySelector("#resultTitle").textContent = timeExpired ? "Waktu simulasi habis" : "Tryout selesai";
   document.querySelector("#resultSummary").textContent = `Waktu terpakai ${formatTime(elapsedSeconds)} · ${unanswered} soal belum dijawab. Hasil ini adalah skor latihan, bukan hasil seleksi resmi.`;
@@ -389,9 +436,9 @@ function renderResults(timeExpired) {
     title.textContent = `${category} · ${result.answered} dari ${expectedCounts[category]} dijawab`;
     const score = document.createElement("b");
     score.textContent = `${result.score} / ${result.max}`;
-    const threshold = document.createElement("small");
-    threshold.textContent = `Ambang umum resmi: ${result.threshold}`;
-    card.append(title, score, threshold);
+    const percent = document.createElement("small");
+    percent.textContent = `${(result.score / result.max * 100).toLocaleString("id-ID", { maximumFractionDigits: 1 })}% dari skor kategori`;
+    card.append(title, score, percent);
     breakdown.appendChild(card);
   });
 

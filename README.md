@@ -16,7 +16,7 @@ Parameter yang dapat diverifikasi merujuk pada [KepmenPANRB No. 674 Tahun 2026 d
 
 Bank menyediakan 110 soal orisinal untuk belajar pada area kompetensi dalam KepmenPANRB 674/2026. Soal, pilihan, urutan, kunci pembahasan, dan bobot setiap opsi TKP adalah materi prediksi buatan situs ini—bukan soal, kunci, atau hasil resmi CAT. Rumus umum dan parameter jumlah/waktu meniru ketentuan keputusan; skor simulasi tidak menentukan kelulusan. Tidak ada klaim bahwa pola, urutan, atau isi soal ini akan muncul dalam ujian.
 
-Hasil menampilkan skor per kategori, ambang umum sebagai pembanding, jawaban pengguna, koreksi, pembahasan singkat, tip cepat, waktu per soal, waktu total, dan jumlah soal yang belum dijawab. Pengguna dapat memilih 100 menit atau ketentuan akomodasi 130 menit; situs tidak meminta atau menyimpan informasi tentang alasan pilihan tersebut.
+Hasil menampilkan skor persentase dan kategori, status berdasarkan target latihan 60%, 80%, 90%, dan 100%, jawaban pengguna, koreksi, pembahasan singkat, tip cepat, waktu per soal, waktu total, dan jumlah soal yang belum dijawab. Target warna dan piagam adalah umpan balik latihan, bukan ambang kelulusan atau hasil resmi CPNS. Pengguna dapat memilih 100 menit atau ketentuan akomodasi 130 menit; situs tidak meminta atau menyimpan informasi tentang alasan pilihan tersebut.
 
 ## Menjalankan
 

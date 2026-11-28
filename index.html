@@ -63,10 +63,19 @@
       <section class="result" id="resultShell" aria-labelledby="resultTitle" hidden>
         <div class="result-head">
           <div><span class="kicker">HASIL SIMULASI</span><h2 id="resultTitle" tabindex="-1">Tryout selesai</h2><p id="resultSummary"></p></div>
-          <div class="total-score"><strong id="scoreValue">0 / 550</strong><span>skor latihan</span></div>
+          <div class="result-score" id="resultScorePanel" data-band="below">
+            <div class="score-ring" id="scoreRing" role="img" aria-label="Persentase skor 0%" style="--score-progress: 0%">
+              <strong id="scorePercent">0%</strong>
+            </div>
+            <div class="score-copy">
+              <span class="result-badge" id="resultBadge" aria-live="polite">Di bawah target latihan</span>
+              <p id="resultSupport">Try Again</p>
+              <div class="score-total"><strong id="scoreValue">0 / 550</strong><span>skor latihan</span></div>
+            </div>
+          </div>
         </div>
         <div class="breakdown" id="resultBreakdown"></div>
-        <p class="threshold-note"><strong>Ambang batas umum resmi:</strong> TWK 65 · TIU 80 · TKP 166. Ambang untuk kebutuhan khusus dapat berbeda. Skor dan soal simulasi ini tidak menentukan kelulusan.</p>
+        <p class="practice-target-note"><strong>Target latihan, bukan ambang resmi:</strong> di bawah 60% = Try Again; 60–&lt;80% = Good Job; 80% = Piagam 3; 90% = Piagam 2; 100% = Piagam 1. Status ini bukan penetapan kelulusan CPNS.</p>
         <details class="scoring-note">
           <summary>Catatan penilaian simulasi</summary>
           <p>TWK/TIU mengikuti bobot resmi: benar 5, salah atau kosong 0. TKP resmi menggunakan bobot pilihan 1–5 dan kosong 0; bobot opsi untuk soal orisinal di sini hanya model latihan. Skor simulasi tidak dapat dianggap sebagai hasil CAT resmi.</p>
