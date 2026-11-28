@@ -36,7 +36,16 @@ function finishQuiz(){
  document.querySelector("#resultTitle").textContent=percentage>=70?"Kemajuan yang baik":"Terus tingkatkan latihan";
  document.querySelector("#resultSummary").textContent=`${correct} jawaban benar dari ${activeQuestions.length}. Ini adalah latihan pembelajaran umum, bukan simulasi atau hasil resmi CPNS 2026.`;
  const breakdown=document.querySelector("#resultBreakdown");breakdown.innerHTML="";Object.entries(scores).forEach(([category,v])=>{if(!v.total)return;const c=document.createElement("div");c.className="breakdown-card";c.innerHTML=`<span>${category}</span><b>${v.correct} benar dari ${v.total} soal latihan</b>`;breakdown.appendChild(c)});
- const review=document.querySelector("#reviewList");review.innerHTML="";activeQuestions.forEach((q,i)=>{if(answers[i]===q.answer)return;const item=document.createElement("article");item.className="review-item wrong";item.innerHTML=`<b>Soal ${i+1} · ${q.category}</b><p><strong>Jawaban benar:</strong> ${q.options[q.answer]}<br>${q.explanation}</p>`;review.appendChild(item)});if(!review.children.length)review.innerHTML=`<article class="review-item correct"><b>Semua jawaban benar</b><p>Pertahankan konsistensi belajar dengan mengulang materi dan paket latihan lain.</p></article>`;resultShell.scrollIntoView({behavior:"smooth",block:"start"});
+ const review=document.querySelector("#reviewList");review.innerHTML="";
+ activeQuestions.forEach((q,i)=>{
+  const selected=answers[i]===null?"Belum dijawab":q.options[answers[i]];
+  const isCorrect=answers[i]===q.answer;
+  const item=document.createElement("article");
+  item.className=`review-item ${isCorrect?"correct":"wrong"}`;
+  item.innerHTML=`<b>Soal ${i+1} · ${q.category} · ${isCorrect?"Benar":"Perlu koreksi"}</b><p><strong>Jawaban Anda:</strong> ${selected}<br><strong>Jawaban benar:</strong> ${q.options[q.answer]}<br>${q.explanation}</p>`;
+  review.appendChild(item);
+ });
+ resultShell.scrollIntoView({behavior:"smooth",block:"start"});
 }
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>startQuiz(b.dataset.mode)));
 document.querySelector("#startHero").addEventListener("click",()=>document.querySelector("#simulasi").scrollIntoView({behavior:"smooth"}));

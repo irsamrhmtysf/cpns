@@ -1,6 +1,6 @@
-# ASNPro - Latihan CPNS
+# CPNS 2026 - Latihan Prediksi
 
-Situs latihan mandiri CPNS/ASN berbahasa Indonesia yang tidak memerlukan akun,
+Situs latihan mandiri CPNS 2026 berbahasa Indonesia yang tidak memerlukan akun,
 kode rahasia, atau pengumpulan data pribadi.
 
 ## Menjalankan
@@ -20,8 +20,9 @@ Buka `http://localhost:4173`.
 - [Kementerian PANRB](https://www.menpan.go.id/)
 - [JDIH PANRB](https://jdih.menpan.go.id/)
 
-Paket mini menggunakan 12 soal dan waktu contoh agar latihan dapat diselesaikan
-cepat. Ini bukan simulasi resmi dan bukan pengganti aturan yang berlaku.
+Paket prediksi menggunakan 12 soal latihan TWK, TIU, dan TKP agar dapat dipelajari
+tanpa akun. Ini bukan soal resmi, bukan simulasi resmi, dan bukan pengganti aturan
+yang berlaku. Setiap jawaban memiliki pembahasan koreksi dalam layar hasil.
 
 ## Status faktual CPNS/CASN 2026
 
