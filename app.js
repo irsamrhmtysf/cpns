@@ -34,7 +34,7 @@ function finishQuiz(){
  document.querySelector("#scoreValue").textContent=`${correct}/${activeQuestions.length}`;
  document.querySelector(".score-ring").style.borderColor=percentage>=70?"#a9d1c2":percentage>=50?"#ead29f":"#e5aaa6";
  document.querySelector("#resultTitle").textContent=percentage>=70?"Kemajuan yang baik":"Terus tingkatkan latihan";
- document.querySelector("#resultSummary").textContent=`${correct} jawaban benar dari ${activeQuestions.length}. Ini adalah latihan pembelajaran umum, bukan simulasi atau hasil resmi CPNS 2026.`;
+ document.querySelector("#resultSummary").textContent=`${correct} jawaban benar dari ${activeQuestions.length}. Koreksi ini adalah prediksi pembelajaran umum, bukan hasil resmi, bukan kelulusan, dan bukan simulasi resmi CPNS 2026.`;
  const breakdown=document.querySelector("#resultBreakdown");breakdown.innerHTML="";Object.entries(scores).forEach(([category,v])=>{if(!v.total)return;const c=document.createElement("div");c.className="breakdown-card";c.innerHTML=`<span>${category}</span><b>${v.correct} benar dari ${v.total} soal latihan</b>`;breakdown.appendChild(c)});
  const review=document.querySelector("#reviewList");review.innerHTML="";
  activeQuestions.forEach((q,i)=>{
