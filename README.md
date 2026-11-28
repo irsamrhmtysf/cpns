@@ -3,6 +3,10 @@
 Situs latihan mandiri CPNS 2026 berbahasa Indonesia yang tidak memerlukan akun,
 kode rahasia, atau pengumpulan data pribadi.
 
+Tampilan dimulai dalam mode terang. Tombol bulan di header mengaktifkan mode
+gelap dan berubah menjadi ikon matahari; preferensi tema hanya berlaku selama
+halaman terbuka dan tidak disimpan.
+
 ## Menjalankan
 
 Buka `index.html` langsung di browser atau jalankan server statis:

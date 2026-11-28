@@ -32,6 +32,15 @@ const questions=[
 ];
 const setupGrid=document.querySelector("#setupGrid"),quizShell=document.querySelector("#quizShell"),resultShell=document.querySelector("#resultShell"),questionMap=document.querySelector("#questionMap"),optionsEl=document.querySelector("#options");
 let activeQuestions=[],currentIndex=0,answers=[];
+const themeToggle=document.querySelector("#themeToggle");
+themeToggle.addEventListener("click",()=>{
+ const isDark=document.documentElement.dataset.theme!=="dark";
+ document.documentElement.dataset.theme=isDark?"dark":"light";
+ themeToggle.setAttribute("aria-pressed",String(isDark));
+ const label=isDark?"Aktifkan mode terang":"Aktifkan mode gelap";
+ themeToggle.setAttribute("aria-label",label);
+ themeToggle.title=label;
+});
 function startQuiz(mode){
  activeQuestions=mode==="mixed"?[...questions]:questions.filter(q=>q.category===mode);currentIndex=0;answers=new Array(activeQuestions.length).fill(null);
  setupGrid.hidden=true;resultShell.hidden=true;quizShell.hidden=false;document.querySelector("#quizCategory").textContent=mode==="mixed"?"Latihan Mini Umum":`Latihan ${mode}`;renderMap();renderQuestion();quizShell.scrollIntoView({behavior:"smooth",block:"start"});
