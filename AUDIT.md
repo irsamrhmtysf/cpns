@@ -1,53 +1,28 @@
-# Audit kelengkapan CPNS 2026
+# Audit ketentuan tryout CPNS 2026
 
-Tanggal audit: 28 November 2026
+## Sumber yang diperiksa
 
-## Status sumber resmi
+- [KepmenPANRB No. 674 Tahun 2026 — detail JDIH](https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140)
+- [PDF resmi KepmenPANRB No. 674 Tahun 2026](https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf)
+- [Portal SSCASN BKN](https://sscasn.bkn.go.id/)
 
-### Fakta resmi terverifikasi
+Keputusan JDIH berstatus berlaku dan ditetapkan 19 November 2026. Ketentuan materi dan SKD pada halaman 15–20 PDF menjadi rujukan angka dan cakupan materi di situs.
 
-- Pengumuman BKN 25 November 2026 memuat jadwal yang direncanakan:
-  portal/akun sejak 17 November 2026, pendaftaran mulai 27 November 2026,
-  administrasi pada minggu pertama Desember 2026, serta SKD/SKB pada Januari–Maret 2027.
-  https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/
-- Pengumuman BKN 23 November 2026 memuat persiapan portal dan penggunaan CAT,
-  face recognition, live score, serta kesempatan PPPK yang memenuhi syarat untuk melamar CPNS:
-  https://www.bkn.go.id/pemerintah-matangkan-kesiapan-seleksi-casn-2026-2027-prof-zudan-portal-bkn-sudah-dibuka-dan-pppk-bisa-ikut-daftar-cpns/
-- Pengumuman BKN 4 Juni 2026 memperingatkan bahwa poster pembukaan CPNS 2026 yang beredar adalah hoaks:
-  https://www.bkn.go.id/karo-komlik-bkn-wisudo-putro-nugroho-poster-pembukaan-cpns-2026-yang-beredar-dipastikan-hoaks/
-- Portal resmi pendaftaran:
-  https://sscasn.bkn.go.id/
-- Berita BKN 23 November menyatakan materi SKD/SKB sedang disiapkan dan dijadwalkan
-  diserahkan pada Desember 2026:
-  https://www.bkn.go.id/pemerintah-matangkan-kesiapan-seleksi-casn-2026-2027-prof-zudan-portal-bkn-sudah-dibuka-dan-pppk-bisa-ikut-daftar-cpns/
-- Halaman Dasar Hukum SSCASN saat diperiksa 28 November 2026 menampilkan
-  “Belum ada dasar hukum untuk seleksi ini”:
-  https://sscasn.bkn.go.id/dasar-hukum
+## Fakta resmi yang digunakan
 
-### Belum diumumkan lengkap dalam sumber yang terverifikasi
+- CAT BKN; 110 soal: 30 TWK, 35 TIU, 45 TKP.
+- Waktu 100 menit; 130 menit bagi pelamar disabilitas sensorik netra yang melamar pada kebutuhan khusus disabilitas.
+- TWK/TIU benar bernilai 5, salah atau kosong 0. TKP berbobot 1–5, kosong 0.
+- Nilai kumulatif maksimum 550. Ambang umum: TWK 65, TIU 80, TKP 166; ambang kebutuhan khusus dapat berbeda.
+- Materi mencakup kompetensi TWK, TIU, dan TKP yang dirinci pada keputusan.
 
-- Kisi-kisi/komposisi rinci SKD 2026 dan jumlah soal
-- Durasi pengerjaan resmi SKD 2026
-- Metode penilaian, passing grade, atau skor kelulusan resmi 2026
-- Rincian materi SKB 2026
-- Instrumen atau keputusan resmi yang secara eksplisit menetapkan format ujian 2026
-- Ketentuan dan kisi-kisi seleksi PPPK 2026 yang dapat digunakan untuk latihan tersendiri
+## Batas akurasi
 
-## Perubahan yang telah diterapkan
+Seluruh soal, pilihan, kunci pembahasan, urutan, dan pemetaan bobot per opsi TKP adalah prediksi orisinal untuk latihan. Pemetaan TKP menggunakan model pembelajaran 1–5; bukan kunci resmi per soal. Situs tidak mengklaim hasil simulasi sebagai nilai atau kelulusan CAT. Dokumen yang diperiksa tidak menetapkan soal atau susunan bank latihan ini.
 
-- Nama produk disamakan menjadi CPNS 2026 di judul, metadata, header, dan footer.
-- Semua tautan JDIH generik tanpa dokumen spesifik 2026 dihilangkan.
-- Simulasi CAT-style hanya berupa latihan mandiri, bukan tes CAT resmi; BKN menyatakan CAT akan digunakan pada seleksi.
-- Timer pilihan 15/30/45/60 menit dan 30 soal di bank adalah setelan produk yang dapat diubah, bukan batas waktu/jumlah soal resmi.
-- TWK/TIU/TKP disajikan sebagai kelompok materi latihan umum saja, bukan kisi-kisi atau komposisi resmi 2026.
-- Hasil mencantumkan waktu total dan waktu tiap soal, jawaban pengguna, koreksi soal TWK/TIU, pembahasan, dan tip singkat.
-- TKP diperlakukan sebagai refleksi situasi tanpa skor atau kunci jawaban resmi.
-- PPPK disebut hanya sebagai pelamar CPNS yang memenuhi syarat menurut berita BKN; tidak ada klaim tryout PPPK khusus.
-- Tidak ada akun, token rahasia, pengumpulan data pribadi, penyimpanan lokal, atau pelacak runtime.
-- Situs tidak menyediakan server preview permanen.
+## Pemeriksaan
 
-## Audit string repository
-
-Audit final mencari dan menolak referensi periode sebelumnya, nama lama, atau format
-ujian yang tidak didukung secara eksplisit. Audit harus dijalankan kembali setiap kali
-konten atau hasil pencarian resmi berubah.
+- Jumlah bank dan kategori divalidasi saat aplikasi dimuat: 110 soal dengan rincian 30/35/45.
+- Setiap soal memiliki lima pilihan dan kunci/model jawaban; skor maksimum divalidasi melalui hasil kategori.
+- Tidak ada login, penyimpanan lokal, pengumpulan data pribadi, atau pelacak eksternal.
+- Preview lokal tidak dijalankan untuk revisi ini.
