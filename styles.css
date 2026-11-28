@@ -85,10 +85,15 @@ button { cursor: pointer; }
 .primary span { margin-left: 8px; }
 .quiz { display: grid; grid-template-columns: 248px minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .quiz-sidebar { padding: 18px; border-right: 1px solid var(--line); background: var(--surface-soft); }
-.quiz-title { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 8px; }
-.quiz-title span { font-size: 12px; font-weight: 800; }
-.quiz-title strong { grid-column: 1; grid-row: 2; color: var(--blue); font-size: 28px; font-variant-numeric: tabular-nums; }
-.quiz-title small { grid-column: 2; grid-row: 2; color: var(--muted); font-size: 11px; }
+.timer-widget { margin-bottom: 15px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.timer-heading { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+.timer-layout { display: flex; align-items: center; gap: 11px; margin-top: 10px; }
+.timer-ring { position: relative; display: grid; flex: 0 0 84px; width: 84px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: conic-gradient(var(--timer-color) var(--timer-progress), var(--line) var(--timer-progress)); }
+.timer-ring::before { position: absolute; inset: 7px; border-radius: 50%; background: var(--surface); content: ""; }
+.timer-ring strong { position: relative; color: var(--ink); font-size: 20px; font-variant-numeric: tabular-nums; }
+.timer-copy { display: grid; min-width: 0; gap: 4px; }
+.timer-copy strong { color: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+.timer-copy span { color: var(--muted); font-size: 11px; line-height: 1.4; }
 .progress { height: 5px; margin: 14px 0 10px; overflow: hidden; border-radius: 5px; background: var(--line); }
 .progress i { display: block; width: 0; height: 100%; background: var(--blue); transition: width .15s ease; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 12px 0; color: var(--muted); font-size: 10px; }
@@ -119,8 +124,10 @@ button { cursor: pointer; }
 .nav:disabled { opacity: .45; cursor: not-allowed; }
 .result { margin-top: 24px; padding: 22px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .result-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.result-meta { flex: 1; min-width: 0; }
 .result-head h2 { margin: 4px 0; font-size: 25px; }
 .result-head p { margin: 0; color: var(--muted); font-size: 13px; }
+.result-head .result-disclaimer { margin-top: 6px; color: var(--ink); font-size: 12px; }
 .result-score { --result-accent: var(--result-red); --result-soft: var(--result-red-soft); --result-border: var(--result-red-line); display: flex; flex: 0 0 auto; align-items: center; gap: 13px; min-width: 290px; padding: 11px 14px; border: 1px solid var(--result-border); border-radius: 8px; background: var(--result-soft); }
 .result-score[data-band="target"] { --result-accent: var(--result-yellow); --result-soft: var(--result-yellow-soft); --result-border: var(--result-yellow-line); }
 .result-score[data-band^="piagam"] { --result-accent: var(--result-green); --result-soft: var(--result-green-soft); --result-border: var(--result-green-line); }
@@ -176,6 +183,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
   .quiz-main { order: 1; }
   .question-map { grid-template-columns: repeat(10, minmax(0, 1fr)); max-height: 150px; }
   .question-map button { height: 29px; }
+  .result-head { align-items: flex-start; flex-direction: column; }
+  .result-score { width: 100%; min-width: 0; }
   .sources { grid-template-columns: 1fr; gap: 12px; }
 }
 @media (max-width: 520px) {
@@ -194,9 +203,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
   .question-map { gap: 4px; }
   .question-map button { height: 27px; font-size: 9px; }
   .result { padding: 15px; }
-  .result-head { align-items: flex-start; flex-direction: column; }
   .result-head h2 { font-size: 21px; }
-  .result-score { width: 100%; min-width: 0; }
   .breakdown { grid-template-columns: 1fr; }
   .review-heading { display: block; }
   .review-heading span { display: block; margin-top: 3px; }

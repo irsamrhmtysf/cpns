@@ -46,7 +46,18 @@
       </div>
       <div class="quiz" id="quizShell" hidden>
         <aside class="quiz-sidebar">
-          <div class="quiz-title"><span>SKD CPNS 2026</span><strong id="timerDisplay" aria-live="off">100:00</strong><small>Sisa waktu</small></div>
+          <div class="timer-widget" role="group" aria-label="Timer simulasi">
+            <span class="timer-heading">SKD CPNS 2026</span>
+            <div class="timer-layout">
+              <div class="timer-ring" id="timerRing" role="img" aria-label="Waktu tersisa 100:00, 100%" style="--timer-progress: 100%; --timer-color: #237444">
+                <strong id="timerDisplay" aria-live="off">100:00</strong>
+              </div>
+              <div class="timer-copy">
+                <strong id="timerPercent" aria-live="off">100% waktu tersisa</strong>
+                <span id="timerLevel" aria-live="polite">Waktu masih longgar</span>
+              </div>
+            </div>
+          </div>
           <div class="progress" role="progressbar" aria-label="Kemajuan soal" aria-valuemin="0" aria-valuemax="110" aria-valuenow="0"><i id="progressBar"></i></div>
           <div class="map-legend"><span class="legend-current">Aktif</span><span class="legend-answered">Dijawab</span><span>Belum dijawab</span></div>
           <div class="question-map" id="questionMap" aria-label="Navigasi nomor soal"></div>
@@ -62,7 +73,12 @@
       </div>
       <section class="result" id="resultShell" aria-labelledby="resultTitle" hidden>
         <div class="result-head">
-          <div><span class="kicker">HASIL SIMULASI</span><h2 id="resultTitle" tabindex="-1">Tryout selesai</h2><p id="resultSummary"></p></div>
+          <div class="result-meta">
+            <span class="kicker">HASIL SIMULASI</span>
+            <h2 id="resultTitle" tabindex="-1">Hasil simulasi</h2>
+            <p id="resultSummary"></p>
+            <p class="result-disclaimer"><strong>Hasil ini skor latihan, bukan hasil seleksi resmi.</strong></p>
+          </div>
           <div class="result-score" id="resultScorePanel" data-band="below">
             <div class="score-ring" id="scoreRing" role="img" aria-label="Persentase skor 0%" style="--score-progress: 0%">
               <strong id="scorePercent">0%</strong>

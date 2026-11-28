@@ -197,6 +197,9 @@ const resultShell = document.querySelector("#resultShell");
 const questionMap = document.querySelector("#questionMap");
 const optionsEl = document.querySelector("#options");
 const timerDisplay = document.querySelector("#timerDisplay");
+const timerRing = document.querySelector("#timerRing");
+const timerPercent = document.querySelector("#timerPercent");
+const timerLevel = document.querySelector("#timerLevel");
 const totalQuestionCount = questions.length;
 let currentIndex = 0;
 let answers = [];
@@ -214,11 +217,60 @@ themeToggle.addEventListener("click", () => {
   const label = isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap";
   themeToggle.setAttribute("aria-label", label);
   themeToggle.title = label;
+  if (timerInterval !== null) updateTimer();
 });
 
 function formatTime(totalSeconds) {
   const seconds = Math.max(0, Math.floor(totalSeconds));
   return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+const timerColorStops = {
+  light: [
+    [0, [112, 23, 25]], [10, [112, 23, 25]], [30, [172, 62, 31]],
+    [50, [130, 98, 0]], [75, [93, 118, 32]], [100, [35, 116, 68]]
+  ],
+  dark: [
+    [0, [255, 101, 91]], [10, [255, 101, 91]], [30, [240, 119, 76]],
+    [50, [239, 195, 72]], [75, [188, 210, 99]], [100, [103, 205, 137]]
+  ]
+};
+
+function getTimerColor(remainingPercent) {
+  const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  const stops = timerColorStops[theme];
+  for (let index = 1; index < stops.length; index++) {
+    const [upperPercent, upperColor] = stops[index];
+    if (remainingPercent <= upperPercent) {
+      const [lowerPercent, lowerColor] = stops[index - 1];
+      const position = (remainingPercent - lowerPercent) / (upperPercent - lowerPercent);
+      const color = lowerColor.map((channel, channelIndex) =>
+        Math.round(channel + (upperColor[channelIndex] - channel) * position)
+      );
+      return `rgb(${color.join(", ")})`;
+    }
+  }
+  const finalColor = stops[stops.length - 1][1];
+  return `rgb(${finalColor.join(", ")})`;
+}
+
+function getTimerLevel(remainingPercent) {
+  if (remainingPercent > 75) return "Waktu masih longgar";
+  if (remainingPercent > 50) return "Waktu mulai berkurang";
+  if (remainingPercent > 30) return "Sisa waktu setengah atau kurang";
+  if (remainingPercent > 10) return "Waktu menipis";
+  return "Waktu kritis";
+}
+
+function updateTimerIndicator(remainingMs) {
+  const totalMs = activeDurationMinutes * 60 * 1000;
+  const remainingPercent = Math.min(100, Math.max(0, remainingMs / totalMs * 100));
+  const displayedPercent = remainingPercent.toLocaleString("id-ID", { maximumFractionDigits: 1 });
+  timerRing.style.setProperty("--timer-progress", `${remainingPercent}%`);
+  timerRing.style.setProperty("--timer-color", getTimerColor(remainingPercent));
+  timerRing.setAttribute("aria-label", `Waktu tersisa ${timerDisplay.textContent}, ${displayedPercent}%`);
+  timerPercent.textContent = `${displayedPercent}% waktu tersisa`;
+  timerLevel.textContent = getTimerLevel(remainingPercent);
 }
 
 function stopTimer() {
@@ -313,9 +365,10 @@ function updateTimer() {
   const now = performance.now();
   const remainingMs = quizDeadline - now;
   timerDisplay.textContent = formatTime(Math.ceil(Math.max(0, remainingMs) / 1000));
+  updateTimerIndicator(remainingMs);
   const currentElapsed = questionElapsedMs[currentIndex] + (questionStartedAt === null ? 0 : now - questionStartedAt);
   document.querySelector("#currentQuestionTime").textContent = formatTime(currentElapsed / 1000);
-  if (remainingMs <= 0) finishQuiz(true);
+  if (remainingMs <= 0) finishQuiz();
 }
 
 function startQuiz() {
@@ -335,7 +388,7 @@ function startQuiz() {
   renderMap();
   renderQuestion();
   updateTimer();
-  timerInterval = setInterval(updateTimer, 250);
+  timerInterval = setInterval(updateTimer, 1000);
   document.querySelector("#questionText").focus();
   quizShell.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -384,7 +437,7 @@ function getPracticeBand(scorePercent) {
   };
 }
 
-function renderResults(timeExpired) {
+function renderResults() {
   const totals = {
     TWK: { score: 0, max: 150, answered: 0, correct: 0 },
     TIU: { score: 0, max: 175, answered: 0, correct: 0 },
@@ -423,8 +476,7 @@ function renderResults(timeExpired) {
   document.querySelector("#resultBadge").textContent = band.label;
   document.querySelector("#resultSupport").textContent = band.support;
   document.querySelector("#scoreValue").textContent = `${totalScore} / 550`;
-  document.querySelector("#resultTitle").textContent = timeExpired ? "Waktu simulasi habis" : "Tryout selesai";
-  document.querySelector("#resultSummary").textContent = `Waktu terpakai ${formatTime(elapsedSeconds)} · ${unanswered} soal belum dijawab. Hasil ini adalah skor latihan, bukan hasil seleksi resmi.`;
+  document.querySelector("#resultSummary").textContent = `Waktu terpakai ${formatTime(elapsedSeconds)} · ${unanswered} soal belum dijawab.`;
 
   const breakdown = document.querySelector("#resultBreakdown");
   breakdown.innerHTML = "";
@@ -474,14 +526,14 @@ function renderResults(timeExpired) {
   });
 }
 
-function finishQuiz(timeExpired = false) {
+function finishQuiz() {
   if (quizFinished) return;
   stopTimer();
   recordQuestionTime();
   quizFinished = true;
   quizShell.hidden = true;
   resultShell.hidden = false;
-  renderResults(timeExpired);
+  renderResults();
   resultShell.scrollIntoView({ behavior: "smooth", block: "start" });
   document.querySelector("#resultTitle").focus?.();
 }
@@ -490,9 +542,9 @@ document.querySelector("#startQuiz").addEventListener("click", startQuiz);
 document.querySelector("#prevQuestion").addEventListener("click", () => enterQuestion(currentIndex - 1));
 document.querySelector("#nextQuestion").addEventListener("click", () => {
   if (currentIndex < totalQuestionCount - 1) enterQuestion(currentIndex + 1);
-  else finishQuiz(false);
+  else finishQuiz();
 });
-document.querySelector("#finishEarly").addEventListener("click", () => finishQuiz(false));
+document.querySelector("#finishEarly").addEventListener("click", () => finishQuiz());
 document.querySelector("#retryQuiz").addEventListener("click", startQuiz);
 document.querySelector("#backToSetup").addEventListener("click", () => {
   resultShell.hidden = true;
