@@ -51,7 +51,7 @@ aturan periode sebelumnya sebagai ketentuan CPNS 2026.
 | Diterbitkan BKN | Portal akun dibuka 17 November 2026; pendaftaran dijadwalkan mulai 27 November 2026; administrasi pada minggu pertama Desember; SKD/SKB direncanakan Januari–Maret 2027 |
 | Diterbitkan BKN | Pengadaan CASN 2026–2027 mencatat 167.113 kebutuhan ASN dan 154.052 formasi CPNS |
 | Belum dipublikasikan lengkap | Jumlah soal, durasi, kriteria kelulusan, dan rincian materi SKD/SKB khusus 2026 |
-| Praktik aplikasi | 12 soal prediksi, tanpa timer resmi, TWK/TIU/TKP terpisah, koreksi jawaban lengkap |
+| Praktik aplikasi | 30 soal prediksi, tanpa timer resmi, TWK/TIU/TKP terpisah, koreksi jawaban lengkap |
 
 Sumber resmi yang digunakan:
 
