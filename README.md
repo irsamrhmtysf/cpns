@@ -18,11 +18,12 @@ Buka `http://localhost:4173`.
 - [Portal SSCASN BKN](https://sscasn.bkn.go.id/)
 - [BKN](https://www.bkn.go.id/)
 - [Kementerian PANRB](https://www.menpan.go.id/)
-- [JDIH PANRB](https://jdih.menpan.go.id/)
 
-Paket prediksi menggunakan 12 soal latihan TWK, TIU, dan TKP agar dapat dipelajari
+Paket prediksi menggunakan 30 soal latihan TWK, TIU, dan TKP agar dapat dipelajari
 tanpa akun. Ini bukan soal resmi, bukan simulasi resmi, dan bukan pengganti aturan
 yang berlaku. Setiap jawaban memiliki pembahasan koreksi dalam layar hasil.
+Untuk TKP, pilihan diberi bobot belajar 1–5 dalam aplikasi; ini bukan sistem penilaian
+resmi dan tidak menyatakan satu jawaban sebagai kunci pemerintahan.
 
 ## Status faktual CPNS/CASN 2026
 
@@ -58,4 +59,3 @@ Sumber resmi yang digunakan:
 - [Persiapan Seleksi CASN 2026–2027 oleh BKN](https://www.bkn.go.id/pemerintah-matangkan-kesiapan-seleksi-casn-2026-2027-prof-zudan-portal-bkn-sudah-dibuka-dan-pppk-bisa-ikut-daftar-cpns/)
 - [Peringatan hoaks pembukaan CPNS 2026 oleh BKN](https://www.bkn.go.id/karo-komlik-bkn-wisudo-putro-nugroho-poster-pembukaan-cpns-2026-yang-beredar-dipastikan-hoaks/)
 - [Portal SSCASN](https://sscasn.bkn.go.id/)
-- [JDIH PANRB](https://jdih.menpan.go.id/)
