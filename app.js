@@ -27,10 +27,24 @@ function renderQuestion(){
 function startTimer(){clearInterval(timerId);updateTimer();timerId=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0)finishQuiz()},1000)}
 function updateTimer(){const m=Math.floor(Math.max(0,secondsLeft)/60),s=Math.max(0,secondsLeft)%60;document.querySelector("#timer").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`}
 function finishQuiz(){
- clearInterval(timerId);quizShell.hidden=true;resultShell.hidden=false;let correct=0;const scores={TWK:{correct:0,total:0},TIU:{correct:0,total:0},TKP:{correct:0,total:0}};
- activeQuestions.forEach((q,i)=>{scores[q.category].total++;if(answers[i]===q.answer){correct++;scores[q.category].correct++}});
- const percentage=Math.round(correct/activeQuestions.length*100);document.querySelector("#scoreValue").textContent=percentage;document.querySelector(".score-ring").style.borderColor=percentage>=70?"#a9d1c2":percentage>=50?"#ead29f":"#e5aaa6";document.querySelector("#resultTitle").textContent=percentage>=70?"Kemajuan yang baik":"Terus tingkatkan latihan";document.querySelector("#resultSummary").textContent=`${correct} dari ${activeQuestions.length} soal dijawab benar. Ini adalah hasil latihan mini, bukan penilaian resmi.`;
- const breakdown=document.querySelector("#resultBreakdown");breakdown.innerHTML="";Object.entries(scores).forEach(([category,v])=>{if(!v.total)return;const c=document.createElement("div");c.className="breakdown-card";c.innerHTML=`<span>${category}</span><b>${v.correct} benar / ${v.total} soal</b>`;breakdown.appendChild(c)});
+ clearInterval(timerId);quizShell.hidden=true;resultShell.hidden=false;let rawScore=0;let correct=0;const scores={TWK:{correct:0,total:0,raw:0,max:0},TIU:{correct:0,total:0,raw:0,max:0},TKP:{correct:0,total:0,raw:0,max:0}};
+ activeQuestions.forEach((q,i)=>{
+  scores[q.category].total++;scores[q.category].max+=q.category==="TKP"?5:5;
+  if(q.category==="TKP"){
+   const selected=answers[i];
+   const points=selected===null?1:Math.max(1,5-Math.abs(selected-q.answer));
+   rawScore+=points;scores[q.category].raw+=points;
+  }else if(answers[i]===q.answer){
+   correct++;rawScore+=5;scores[q.category].correct++;scores[q.category].raw+=5;
+  }
+ });
+ const maximum=activeQuestions.length*5;
+ const percentage=Math.round(rawScore/maximum*100);
+ document.querySelector("#scoreValue").textContent=`${rawScore}/${maximum}`;
+ document.querySelector(".score-ring").style.borderColor=percentage>=70?"#a9d1c2":percentage>=50?"#ead29f":"#e5aaa6";
+ document.querySelector("#resultTitle").textContent=percentage>=70?"Kemajuan yang baik":"Terus tingkatkan latihan";
+ document.querySelector("#resultSummary").textContent=`Skor mini ${rawScore} dari ${maximum}. TWK/TIU memakai 5 untuk jawaban benar dan 0 salah; TKP memakai skala 1–5 pada paket contoh. Ini bukan hasil resmi 2026.`;
+ const breakdown=document.querySelector("#resultBreakdown");breakdown.innerHTML="";Object.entries(scores).forEach(([category,v])=>{if(!v.total)return;const c=document.createElement("div");c.className="breakdown-card";c.innerHTML=`<span>${category}</span><b>${v.raw} dari ${v.max} poin mini</b>`;breakdown.appendChild(c)});
  const review=document.querySelector("#reviewList");review.innerHTML="";activeQuestions.forEach((q,i)=>{if(answers[i]===q.answer)return;const item=document.createElement("article");item.className="review-item wrong";item.innerHTML=`<b>Soal ${i+1} · ${q.category}</b><p><strong>Jawaban benar:</strong> ${q.options[q.answer]}<br>${q.explanation}</p>`;review.appendChild(item)});if(!review.children.length)review.innerHTML=`<article class="review-item correct"><b>Semua jawaban benar</b><p>Pertahankan konsistensi belajar dengan mengulang materi dan paket latihan lain.</p></article>`;resultShell.scrollIntoView({behavior:"smooth",block:"start"});
 }
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>startQuiz(b.dataset.mode)));
