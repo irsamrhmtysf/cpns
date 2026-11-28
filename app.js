@@ -218,6 +218,7 @@ themeToggle.addEventListener("click", () => {
   themeToggle.setAttribute("aria-label", label);
   themeToggle.title = label;
   if (timerInterval !== null) updateTimer();
+  updateCategoryProgressColors();
 });
 
 function formatTime(totalSeconds) {
@@ -225,7 +226,7 @@ function formatTime(totalSeconds) {
   return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-const timerColorStops = {
+const progressColorStops = {
   light: [
     [0, [112, 23, 25]], [10, [112, 23, 25]], [30, [172, 62, 31]],
     [50, [130, 98, 0]], [75, [93, 118, 32]], [100, [35, 116, 68]]
@@ -236,9 +237,9 @@ const timerColorStops = {
   ]
 };
 
-function getTimerColor(remainingPercent) {
+function getProgressColor(remainingPercent) {
   const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-  const stops = timerColorStops[theme];
+  const stops = progressColorStops[theme];
   for (let index = 1; index < stops.length; index++) {
     const [upperPercent, upperColor] = stops[index];
     if (remainingPercent <= upperPercent) {
@@ -262,12 +263,28 @@ function getTimerLevel(remainingPercent) {
   return "Waktu kritis";
 }
 
+function getCategoryScoreLabel(scorePercent) {
+  if (scorePercent >= 100) return "Maksimal";
+  if (scorePercent >= 75) return "Kuat";
+  if (scorePercent >= 50) return "Berkembang";
+  if (scorePercent >= 30) return "Perlu ditingkatkan";
+  if (scorePercent >= 10) return "Perlu fokus";
+  return "Perlu latihan lagi";
+}
+
+function updateCategoryProgressColors() {
+  document.querySelectorAll(".breakdown-card").forEach(card => {
+    const scorePercent = Number(card.dataset.scorePercent);
+    card.style.setProperty("--category-color", getProgressColor(scorePercent));
+  });
+}
+
 function updateTimerIndicator(remainingMs) {
   const totalMs = activeDurationMinutes * 60 * 1000;
   const remainingPercent = Math.min(100, Math.max(0, remainingMs / totalMs * 100));
   const displayedPercent = remainingPercent.toLocaleString("id-ID", { maximumFractionDigits: 1 });
   timerRing.style.setProperty("--timer-progress", `${remainingPercent}%`);
-  timerRing.style.setProperty("--timer-color", getTimerColor(remainingPercent));
+  timerRing.style.setProperty("--timer-color", getProgressColor(remainingPercent));
   timerRing.setAttribute("aria-label", `Waktu tersisa ${timerDisplay.textContent}, ${displayedPercent}%`);
   timerPercent.textContent = `${displayedPercent}% waktu tersisa`;
   timerLevel.textContent = getTimerLevel(remainingPercent);
@@ -484,13 +501,38 @@ function renderResults() {
     const result = totals[category];
     const card = document.createElement("article");
     card.className = "breakdown-card";
+    const categoryPercent = result.score / result.max * 100;
+    const displayedCategoryPercent = categoryPercent.toLocaleString("id-ID", { maximumFractionDigits: 1 });
+    const categoryStatus = getCategoryScoreLabel(categoryPercent);
+    card.dataset.scorePercent = String(categoryPercent);
+    card.style.setProperty("--category-color", getProgressColor(categoryPercent));
     const title = document.createElement("span");
+    title.className = "breakdown-title";
     title.textContent = `${category} · ${result.answered} dari ${expectedCounts[category]} dijawab`;
+    const scoreLine = document.createElement("div");
+    scoreLine.className = "breakdown-score";
     const score = document.createElement("b");
     score.textContent = `${result.score} / ${result.max}`;
-    const percent = document.createElement("small");
-    percent.textContent = `${(result.score / result.max * 100).toLocaleString("id-ID", { maximumFractionDigits: 1 })}% dari skor kategori`;
-    card.append(title, score, percent);
+    const percent = document.createElement("span");
+    percent.className = "breakdown-percent";
+    percent.textContent = `${displayedCategoryPercent}%`;
+    scoreLine.append(score, percent);
+    const progress = document.createElement("div");
+    progress.className = "category-progress";
+    progress.setAttribute("role", "progressbar");
+    progress.setAttribute("aria-label", `Skor kategori ${category}`);
+    progress.setAttribute("aria-valuemin", "0");
+    progress.setAttribute("aria-valuemax", "100");
+    progress.setAttribute("aria-valuenow", String(Math.round(categoryPercent * 10) / 10));
+    progress.setAttribute("aria-valuetext", `${displayedCategoryPercent}% · ${categoryStatus}`);
+    const fill = document.createElement("i");
+    fill.className = "category-progress-fill";
+    fill.style.width = `${Math.min(100, Math.max(0, categoryPercent))}%`;
+    progress.appendChild(fill);
+    const status = document.createElement("span");
+    status.className = "breakdown-status";
+    status.textContent = categoryStatus;
+    card.append(title, scoreLine, progress, status);
     breakdown.appendChild(card);
   });
 
