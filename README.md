@@ -23,11 +23,16 @@ Buka `http://localhost:4173`.
 - [BKN](https://www.bkn.go.id/)
 - [Kementerian PANRB](https://www.menpan.go.id/)
 
-Paket prediksi menggunakan 30 soal latihan TWK, TIU, dan TKP agar dapat dipelajari
-tanpa akun. Ini bukan soal resmi, bukan simulasi resmi, dan bukan pengganti aturan
-yang berlaku. Setiap jawaban memiliki pembahasan koreksi dalam layar hasil.
-Untuk TKP, pilihan diberi bobot belajar 1–5 dalam aplikasi; ini bukan sistem penilaian
-resmi dan tidak menyatakan satu jawaban sebagai kunci pemerintahan.
+Tryout CAT-style ini memakai 30 soal orisinal untuk latihan umum dengan batas waktu
+yang dapat dipilih (15, 30, 45, atau 60 menit). Timer dan jumlah soal hanya pengaturan
+produk latihan; keduanya bukan format, kuota, atau waktu resmi seleksi 2026. TWK/TIU/TKP
+hanya pengelompokan belajar dan bukan kisi-kisi resmi 2026. Jawaban pengguna, waktu
+per soal, pembahasan, dan tip singkat tampil setelah latihan. Soal TKP ditinjau sebagai
+refleksi respons; tidak diberi skor atau kunci jawaban resmi.
+
+BKN menyatakan PPPK yang memenuhi syarat dapat melamar CPNS. Situs ini tidak mengklaim
+menyediakan simulasi seleksi PPPK tersendiri, karena sumber resmi yang ditinjau belum
+menetapkan format atau kisi-kisi PPPK 2026 di sini.
 
 ## Status faktual CPNS/CASN 2026
 
@@ -45,8 +50,11 @@ BKN juga menyatakan pada 23 November 2026 bahwa PPPK tidak terkunci oleh NIP
 dan, sepanjang memenuhi syarat serta ketentuan yang berlaku, dapat melamar CPNS.
 
 Belum ada keputusan atau pengumuman resmi yang dikutip situs ini untuk jumlah soal,
-durasi, kriteria kelulusan, atau rincian materi SKB khusus 2026. Situs tidak memakai
-aturan periode sebelumnya sebagai ketentuan CPNS 2026.
+durasi, kriteria kelulusan, atau kisi-kisi SKD/SKB khusus 2026. Pada saat diperiksa
+28 November 2026, halaman Dasar Hukum SSCASN menampilkan “Belum ada dasar hukum untuk
+seleksi ini”, sedangkan berita BKN 23 November menyatakan materi SKD/SKB dijadwalkan
+diserahkan pada Desember 2026. Ini tidak meniadakan pengumuman baru di kemudian hari.
+Situs tidak memakai aturan periode sebelumnya sebagai ketentuan CPNS 2026.
 
 ## Status data resmi
 
@@ -54,8 +62,9 @@ aturan periode sebelumnya sebagai ketentuan CPNS 2026.
 |---|---|
 | Diterbitkan BKN | Portal akun dibuka 17 November 2026; pendaftaran dijadwalkan mulai 27 November 2026; administrasi pada minggu pertama Desember; SKD/SKB direncanakan Januari–Maret 2027 |
 | Diterbitkan BKN | Pengadaan CASN 2026–2027 mencatat 167.113 kebutuhan ASN dan 154.052 formasi CPNS |
-| Belum dipublikasikan lengkap | Jumlah soal, durasi, kriteria kelulusan, dan rincian materi SKD/SKB khusus 2026 |
-| Praktik aplikasi | 30 soal prediksi, tanpa timer resmi, TWK/TIU/TKP terpisah, koreksi jawaban lengkap |
+| Belum dipublikasikan lengkap | Halaman Dasar Hukum SSCASN saat diperiksa menyatakan belum ada dasar hukum seleksi; materi SKD/SKB masih disiapkan menurut BKN |
+| Belum terverifikasi | Kisi-kisi rinci, jumlah soal, batas waktu resmi, metode/skor kelulusan, dan rincian seleksi PPPK khusus 2026 |
+| Praktik aplikasi saja | 30 soal orisinal, pilihan timer 15–60 menit, waktu per soal, jawaban dan pembahasan; bukan tes atau aturan resmi |
 
 Sumber resmi yang digunakan:
 
@@ -63,3 +72,8 @@ Sumber resmi yang digunakan:
 - [Persiapan Seleksi CASN 2026–2027 oleh BKN](https://www.bkn.go.id/pemerintah-matangkan-kesiapan-seleksi-casn-2026-2027-prof-zudan-portal-bkn-sudah-dibuka-dan-pppk-bisa-ikut-daftar-cpns/)
 - [Peringatan hoaks pembukaan CPNS 2026 oleh BKN](https://www.bkn.go.id/karo-komlik-bkn-wisudo-putro-nugroho-poster-pembukaan-cpns-2026-yang-beredar-dipastikan-hoaks/)
 - [Portal SSCASN](https://sscasn.bkn.go.id/)
+- [Dasar Hukum di SSCASN](https://sscasn.bkn.go.id/dasar-hukum) — saat diperiksa 28 November 2026 menampilkan “Belum ada dasar hukum untuk seleksi ini”.
+
+Semua setelan timer dan panjang paket adalah pengaturan simulasi latihan dan dapat
+diubah pengguna; bukan klaim durasi/jumlah soal resmi. PPPK hanya disebut dalam konteks
+kesempatan melamar CPNS yang diberitakan BKN, bukan sebagai jalur tryout tersendiri.

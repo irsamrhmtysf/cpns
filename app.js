@@ -1,5 +1,5 @@
 const questions=[
-{category:"TWK",text:"Dalam kehidupan bernegara, gotong royong mencerminkan pengamalan Pancasila pada sila ke-...",options:["Pertama","Kedua","Ketiga","Kelima"],answer:3,explanation:"Gotong royong mencerminkan keadilan sosial bagi seluruh rakyat Indonesia, yaitu sila kelima."},
+{category:"TWK",text:"Contoh kebijakan yang paling langsung mewujudkan sila kelima Pancasila adalah...",options:["Menjamin akses layanan publik yang adil bagi seluruh warga","Membatasi bantuan hanya bagi kelompok tertentu","Mengutamakan kepentingan pribadi pejabat","Menyeragamkan seluruh budaya daerah"],answer:0,explanation:"Sila kelima menekankan keadilan sosial; akses layanan publik yang adil bagi seluruh warga paling langsung mencerminkannya."},
 {category:"TWK",text:"Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 telah mengalami perubahan atau amandemen sebanyak...",options:["Dua kali","Tiga kali","Empat kali","Lima kali"],answer:2,explanation:"UUD 1945 diubah dalam empat rangkaian amandemen pada periode 1999–2002."},
 {category:"TWK",text:"Bela negara merupakan hak dan kewajiban warga negara yang dapat diwujudkan terutama melalui...",options:["Sikap pasif terhadap negara","Pengabdian sesuai profesi","Mengikuti satu kelompok saja","Menolak kerja sama lintas daerah"],answer:1,explanation:"Bela negara dapat dilakukan melalui berbagai cara, salah satunya pengabdian sesuai profesi."},
 {category:"TWK",text:"Bhinneka Tunggal Ika digunakan sebagai semboyan untuk menegaskan bahwa...",options:["Seluruh daerah harus seragam","Keberagaman tetap dalam satu Indonesia","Pemerintah menggantikan budaya daerah","Hanya satu agama yang diakui"],answer:1,explanation:"Semboyan Bhinneka Tunggal Ika menegaskan persatuan dalam keberagaman."},
@@ -16,7 +16,7 @@ const questions=[
 {category:"TIU",text:"Jika A lebih tua dari B dan B lebih tua dari C, maka pernyataan yang benar adalah...",options:["C lebih tua dari A","A lebih tua dari C","B lebih muda dari C","A sebaya dengan C"],answer:1,explanation:"Urutan A lebih tua daripada B dan B lebih tua daripada C menghasilkan A lebih tua daripada C."},
 {category:"TIU",text:"Harga sebuah buku adalah Rp40.000 dan toko memberi diskon 15%. Harga setelah diskon adalah...",options:["Rp34.000","Rp35.000","Rp36.000","Rp38.000"],answer:0,explanation:"Diskon 15% sama dengan Rp6.000, sehingga Rp40.000 dikurangi Rp6.000 menjadi Rp34.000."},
 {category:"TIU",text:"Sinonim paling tepat untuk kata “adaptif” adalah...",options:["Mudah menyesuaikan","Sulit berubah","Tertutup","Pasif"],answer:0,explanation:"Adaptif berarti memiliki kemampuan menyesuaikan diri terhadap perubahan."},
-{category:"TIU",text:"Semua peserta lulus seleksi administrasi dapat mengikuti ujian. Sebagian peserta berasal dari luar kota. Kesimpulan yang tepat adalah...",options:["Semua peserta luar kota otomatis lulus","Sebagian peserta luar kota yang lulus administrasi dapat mengikuti ujian","Peserta dalam kota tidak boleh ujian","Tidak ada peserta yang mengikuti ujian"],answer:1,explanation:"Hanya sebagian peserta luar kota yang lulus administrasi merupakan irisan dari kedua kelompok."},
+{category:"TIU",text:"Peserta luar kota yang lulus administrasi dapat mengikuti ujian. Nia berasal dari luar kota dan lulus administrasi. Kesimpulan yang tepat adalah...",options:["Nia dapat mengikuti ujian","Nia pasti lulus ujian","Semua peserta dari luar kota lulus administrasi","Nia tidak perlu mengikuti ujian"],answer:0,explanation:"Nia memenuhi kedua syarat pada premis—berasal dari luar kota dan lulus administrasi—sehingga dapat mengikuti ujian."},
 {category:"TIU",text:"Lengkapi pola huruf: A, C, F, J, ...",options:["O","N","M","L"],answer:0,explanation:"Pola kenaikan huruf adalah +2, +3, +4, sehingga berikutnya +5 yaitu O."},
 {category:"TIU",text:"Seorang pegawai bekerja 8 jam sehari selama 5 hari. Total jam kerjanya dalam 4 minggu adalah...",options:["160 jam","180 jam","200 jam","240 jam"],answer:0,explanation:"5 hari × 8 jam = 40 jam per minggu; 4 minggu × 40 = 160 jam."},
 {category:"TKP",text:"Anda menemukan rekan kerja kesulitan menyelesaikan tugas mendesak. Tindakan paling tepat adalah...",options:["Menyuruhnya meminta bantuan atasan","Membiarkan karena bukan tugas Anda","Menawarkan bantuan sesuai kemampuan","Menyebarkan kesulitannya kepada rekan lain"],answer:2,explanation:"Membantu secara proporsional sekaligus menjaga tanggung jawab dan kerahasiaan adalah pilihan yang seimbang."},
@@ -30,9 +30,51 @@ const questions=[
 {category:"TKP",text:"Atasan meminta laporan yang rumit dalam tenggat singkat. Langkah paling efektif adalah...",options:["Menolak tanpa mencoba","Memprioritaskan data penting dan mengomunikasikan kendala","Mengerjakan tanpa verifikasi","Menunda tanpa pemberitahuan"],answer:1,explanation:"Perencanaan, prioritas, dan komunikasi kendala merupakan respons profesional terhadap tenggat."},
 {category:"TKP",text:"Anda melihat kesempatan menggunakan teknologi untuk mempercepat pekerjaan tim. Tindakan tepat adalah...",options:["Menggunakan alat tanpa izin data","Menguji dengan aman dan meminta persetujuan yang diperlukan","Mengabaikan keamanan","Memproses data secara sembarangan"],answer:1,explanation:"Inovasi perlu dipadukan dengan izin, keamanan data, dan uji coba yang bertanggung jawab."}
 ];
-const setupGrid=document.querySelector("#setupGrid"),quizShell=document.querySelector("#quizShell"),resultShell=document.querySelector("#resultShell"),questionMap=document.querySelector("#questionMap"),optionsEl=document.querySelector("#options");
-let activeQuestions=[],currentIndex=0,answers=[];
+const tips=[
+ "Uji tiap opsi dengan kata kunci “adil bagi seluruh warga”; hindari jawaban yang menguntungkan kelompok tertentu.",
+ "Ingat urutan perubahan UUD 1945 berlangsung empat kali pada rentang 1999–2002.",
+ "Pilih bentuk kontribusi nyata melalui tugas dan profesi, bukan sikap pasif atau eksklusif.",
+ "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu; jangan samakan persatuan dengan keseragaman.",
+ "Hafalkan empat tujuan negara di Pembukaan UUD 1945, lalu cocokkan frasa pada opsi.",
+ "Dalam sistem presidensial, Presiden memimpin negara sekaligus pemerintahan; parlemen punya fungsi berbeda.",
+ "Cari prinsip netral: layanan setara kepada semua warga tanpa melihat kedekatan pribadi.",
+ "Untuk soal kedaulatan, ingat rumusan Pasal 1 ayat (2): dilaksanakan menurut UUD.",
+ "Bedakan dasar negara/pandangan hidup dari lambang atau alat organisasi.",
+ "Jika soal menanyakan bela negara dalam profesi, utamakan tugas yang kompeten, taat aturan, dan bertanggung jawab.",
+ "Gunakan perbandingan: 36 ÷ 12 = 3 periode, lalu kalikan hasil per periode.",
+ "Tentukan makna kata lebih dulu; lawan “tetap/taat asas” adalah “berubah-ubah”.",
+ "Tuliskan bentuk logika: semua ASN → integritas; Raka ASN → terapkan sifat itu pada Raka.",
+ "Cek rasio antarangka: setiap suku dikali 2.",
+ "Susun relasi berantai A > B > C; simpulkan A > C.",
+ "Hitung 10% lalu 5% dari harga awal (Rp4.000 + Rp2.000), kemudian kurangi.",
+ "Gunakan konteks kalimat; adaptif berarti mampu menyesuaikan diri.",
+ "Pastikan orang yang disebut memenuhi seluruh syarat dalam premis sebelum menarik kesimpulan.",
+ "Ubah huruf ke nomor alfabet; selisihnya +2, +3, +4, sehingga berikutnya +5.",
+ "Selesaikan satu minggu dulu (hari × jam), baru kalikan jumlah minggu.",
+ "Bantu sesuai kapasitas dan prioritas; jangan meninggalkan tugas utama tanpa koordinasi.",
+ "Pahami keluhan, jelaskan langkah berikutnya, dan tawarkan solusi sesuai prosedur.",
+ "Untuk alat baru, cari panduan resmi dan praktikkan pada data/lingkungan yang aman.",
+ "Samakan tujuan tim dahulu; pecah perbedaan menjadi opsi dan sepakati langkah yang realistis.",
+ "Jaga alur layanan tetap tertib dan sampaikan estimasi dengan jujur, bukan janji tanpa dasar.",
+ "Koreksi sumber informasi, beri tahu penerima, dan catat revisi agar tidak memakai versi lama.",
+ "Jangan kirim data sensitif sebelum memverifikasi identitas, kewenangan, dan kanal permintaan.",
+ "Sampaikan umpan balik secara privat, spesifik, dan berfokus pada perbaikan.",
+ "Bagi tugas menjadi prioritas, cek fakta penting, dan kabarkan risiko tenggat lebih awal.",
+ "Uji manfaat dan keamanan terlebih dahulu; minta izin sebelum memakai atau memindahkan data."
+];
+questions.forEach((question,index)=>{question.tip=tips[index]});
+
+const setupGrid=document.querySelector("#setupGrid");
+const quizShell=document.querySelector("#quizShell");
+const resultShell=document.querySelector("#resultShell");
+const questionMap=document.querySelector("#questionMap");
+const optionsEl=document.querySelector("#options");
+const timerDisplay=document.querySelector("#timerDisplay");
+const durationSelect=document.querySelector("#practiceDuration");
+let activeQuestions=[],currentIndex=0,answers=[],questionElapsedMs=[],questionStartedAt=null;
+let quizStartedAt=0,quizDeadline=0,timerInterval=null,quizFinished=false,activeMode="mixed";
 const themeToggle=document.querySelector("#themeToggle");
+
 themeToggle.addEventListener("click",()=>{
  const isDark=document.documentElement.dataset.theme!=="dark";
  document.documentElement.dataset.theme=isDark?"dark":"light";
@@ -41,52 +83,181 @@ themeToggle.addEventListener("click",()=>{
  themeToggle.setAttribute("aria-label",label);
  themeToggle.title=label;
 });
-function startQuiz(mode){
- activeQuestions=mode==="mixed"?[...questions]:questions.filter(q=>q.category===mode);currentIndex=0;answers=new Array(activeQuestions.length).fill(null);
- setupGrid.hidden=true;resultShell.hidden=true;quizShell.hidden=false;document.querySelector("#quizCategory").textContent=mode==="mixed"?"Latihan Mini Umum":`Latihan ${mode}`;renderMap();renderQuestion();quizShell.scrollIntoView({behavior:"smooth",block:"start"});
+
+function formatTime(totalSeconds){
+ const seconds=Math.max(0,Math.floor(totalSeconds));
+ return `${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}`;
 }
-function renderMap(){questionMap.innerHTML="";activeQuestions.forEach((_,i)=>{const b=document.createElement("button");b.textContent=i+1;b.setAttribute("aria-label",`Ke soal nomor ${i+1}`);b.className=i===currentIndex?"active":answers[i]!==null?"answered":"";b.addEventListener("click",()=>{currentIndex=i;renderQuestion()});questionMap.appendChild(b)})}
-function renderQuestion(){
- const q=activeQuestions[currentIndex];document.querySelector("#questionNumber").textContent=`Soal ${currentIndex+1} dari ${activeQuestions.length}`;document.querySelector("#questionCategory").textContent=q.category;document.querySelector("#questionText").textContent=q.text;document.querySelector("#progressBar").style.width=`${((currentIndex+1)/activeQuestions.length)*100}%`;optionsEl.innerHTML="";
- q.options.forEach((option,i)=>{const b=document.createElement("button");b.className=`option${answers[currentIndex]===i?" selected":""}`;b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span>${option}</span>`;b.setAttribute("aria-pressed",answers[currentIndex]===i?"true":"false");b.addEventListener("click",()=>{answers[currentIndex]=i;renderMap();renderQuestion()});optionsEl.appendChild(b)});
- document.querySelector("#prevQuestion").disabled=currentIndex===0;document.querySelector("#nextQuestion").innerHTML=currentIndex===activeQuestions.length-1?`Lihat hasil <span>→</span>`:`Berikutnya <span>→</span>`;renderMap();
+function stopTimer(){
+ if(timerInterval!==null){clearInterval(timerInterval);timerInterval=null}
 }
-function finishQuiz(){
- quizShell.hidden=true;resultShell.hidden=false;let correct=0;let learningScore=0;const scores={TWK:{correct:0,total:0,model:0,modelMax:0},TIU:{correct:0,total:0,model:0,modelMax:0},TKP:{correct:0,total:0,model:0,modelMax:0}};
- activeQuestions.forEach((q,i)=>{
-  scores[q.category].total++;
-  if(q.category==="TKP"){
-   const points=answers[i]===null?1:Math.max(1,5-Math.abs(answers[i]-q.answer));
-   scores[q.category].model+=points;scores[q.category].modelMax+=5;learningScore+=points;
-  }else{
-   if(answers[i]===q.answer){correct++;scores[q.category].correct++;learningScore+=5;}
-   scores[q.category].model= scores[q.category].correct*5;
-   scores[q.category].modelMax=scores[q.category].total*5;
-  }
+function recordQuestionTime(){
+ if(questionStartedAt===null)return;
+ questionElapsedMs[currentIndex]+=performance.now()-questionStartedAt;
+ questionStartedAt=null;
+}
+function updateMapButton(index){
+ const button=questionMap.querySelector(`[data-question-index="${index}"]`);
+ if(!button)return;
+ const isCurrent=index===currentIndex;
+ const answered=answers[index]!==null;
+ button.className=isCurrent?"active":answered?"answered":"";
+ button.setAttribute("aria-current",isCurrent?"step":"false");
+ button.setAttribute("aria-label",`Ke soal ${index+1}${answered?", sudah dijawab":", belum dijawab"}${isCurrent?", sedang dibuka":""}`);
+}
+function renderMap(){
+ questionMap.innerHTML="";
+ activeQuestions.forEach((_,index)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.textContent=index+1;
+  button.dataset.questionIndex=index;
+  button.addEventListener("click",()=>enterQuestion(index,true));
+  questionMap.appendChild(button);
+  updateMapButton(index);
  });
- const percentage=Math.round(correct/activeQuestions.length*100);
- const modelMaximum=activeQuestions.filter(q=>q.category==="TKP").length*5+activeQuestions.filter(q=>q.category!=="TKP").length*5;
- document.querySelector("#scoreValue").textContent=`${learningScore}/${modelMaximum}`;
- document.querySelector(".score-ring").style.borderColor=percentage>=70?"#a9d1c2":percentage>=50?"#ead29f":"#e5aaa6";
- document.querySelector("#resultTitle").textContent=percentage>=70?"Kemajuan yang baik":"Terus tingkatkan latihan";
- document.querySelector("#resultSummary").textContent=`TWK/TIU: ${correct} jawaban benar. Skor seluruh paket memakai model belajar: TWK/TIU 5 poin untuk jawaban tepat dan TKP bobot 1–5. Ini bukan nilai resmi atau kelulusan CPNS 2026.`;
- const breakdown=document.querySelector("#resultBreakdown");breakdown.innerHTML="";Object.entries(scores).forEach(([category,v])=>{if(!v.total)return;const c=document.createElement("div");c.className="breakdown-card";c.innerHTML=category==="TKP"?`<span>${category}</span><b>${v.model} dari ${v.modelMax} poin model belajar</b>`:`<span>${category}</span><b>${v.correct} benar dari ${v.total} soal latihan</b>`;breakdown.appendChild(c)});
- const review=document.querySelector("#reviewList");review.innerHTML="";
- activeQuestions.forEach((q,i)=>{
-  const selected=answers[i]===null?"Belum dijawab":q.options[answers[i]];
-  const isCorrect=q.category==="TKP"?(answers[i]===q.answer):answers[i]===q.answer;
+}
+function renderQuestion(){
+ const question=activeQuestions[currentIndex];
+ document.querySelector("#questionNumber").textContent=`Soal ${currentIndex+1} dari ${activeQuestions.length}`;
+ document.querySelector("#questionCategory").textContent=question.category;
+ document.querySelector("#questionText").textContent=question.text;
+ const progress=document.querySelector(".progress");
+ progress.setAttribute("aria-valuemax",String(activeQuestions.length));
+ progress.setAttribute("aria-valuenow",String(currentIndex+1));
+ document.querySelector("#progressBar").style.width=`${((currentIndex+1)/activeQuestions.length)*100}%`;
+ optionsEl.innerHTML="";
+ question.options.forEach((option,index)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className=`option${answers[currentIndex]===index?" selected":""}`;
+  button.innerHTML=`<span class="letter">${String.fromCharCode(65+index)}</span><span>${option}</span>`;
+  button.setAttribute("aria-pressed",answers[currentIndex]===index?"true":"false");
+  button.addEventListener("click",()=>{
+   answers[currentIndex]=index;
+   Array.from(optionsEl.querySelectorAll(".option")).forEach((choice,choiceIndex)=>{
+    const selected=choiceIndex===index;
+    choice.classList.toggle("selected",selected);
+    choice.setAttribute("aria-pressed",String(selected));
+   });
+   updateMapButton(currentIndex);
+  });
+  optionsEl.appendChild(button);
+ });
+ document.querySelector("#prevQuestion").disabled=currentIndex===0;
+ document.querySelector("#nextQuestion").innerHTML=currentIndex===activeQuestions.length-1?"Selesaikan simulasi <span>→</span>":"Berikutnya <span>→</span>";
+}
+function enterQuestion(index,focusMap){
+ if(index===currentIndex||quizFinished)return;
+ recordQuestionTime();
+ currentIndex=index;
+ questionStartedAt=performance.now();
+ renderMap();
+ renderQuestion();
+ if(focusMap){
+  const button=questionMap.querySelector(`[data-question-index="${index}"]`);
+  if(button)button.focus();
+ }
+}
+function updateTimer(){
+ if(quizFinished)return;
+ const now=performance.now();
+ const remainingMs=quizDeadline-now;
+ timerDisplay.textContent=formatTime(Math.ceil(remainingMs/1000));
+ document.querySelector("#currentQuestionTime").textContent=formatTime((questionElapsedMs[currentIndex]+(questionStartedAt===null?0:now-questionStartedAt))/1000);
+ if(remainingMs<=0)finishQuiz(true);
+}
+function startQuiz(mode){
+ stopTimer();
+ activeMode=mode;
+ activeQuestions=mode==="mixed"?questions.slice():questions.filter(question=>question.category===mode);
+ currentIndex=0;
+ answers=new Array(activeQuestions.length).fill(null);
+ questionElapsedMs=new Array(activeQuestions.length).fill(0);
+ quizFinished=false;
+ const durationMinutes=Number(durationSelect.value);
+ const durationMs=durationMinutes*60*1000;
+ quizStartedAt=performance.now();
+ quizDeadline=quizStartedAt+durationMs;
+ questionStartedAt=quizStartedAt;
+ setupGrid.hidden=true;
+ resultShell.hidden=true;
+ quizShell.hidden=false;
+ document.querySelector("#quizCategory").textContent=mode==="mixed"?"Latihan Campuran":`Latihan ${mode}`;
+ renderMap();
+ renderQuestion();
+ updateTimer();
+ timerInterval=setInterval(updateTimer,250);
+ quizShell.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function finishQuiz(timeExpired){
+ if(quizFinished)return;
+ stopTimer();
+ recordQuestionTime();
+ quizFinished=true;
+ quizShell.hidden=true;
+ resultShell.hidden=false;
+ const totals={TWK:{correct:0,total:0},TIU:{correct:0,total:0},TKP:{answered:0,total:0}};
+ let correct=0,objectiveTotal=0;
+ activeQuestions.forEach((question,index)=>{
+  if(question.category==="TKP"){
+   totals.TKP.total++;
+   if(answers[index]!==null)totals.TKP.answered++;
+   return;
+  }
+  objectiveTotal++;
+  totals[question.category].total++;
+  if(answers[index]===question.answer){correct++;totals[question.category].correct++}
+ });
+ document.querySelector("#scoreValue").textContent=objectiveTotal?`${correct}/${objectiveTotal}`:"—";
+ document.querySelector(".score-ring small").textContent=objectiveTotal?"benar TWK/TIU":"tanpa skor resmi";
+ const elapsedSeconds=Math.round(questionElapsedMs.reduce((sum,milliseconds)=>sum+milliseconds,0)/1000);
+ document.querySelector("#resultTitle").textContent=timeExpired?"Waktu simulasi habis":"Simulasi selesai";
+ document.querySelector("#resultSummary").textContent=`Waktu terpakai ${formatTime(elapsedSeconds)}. Ringkasan TWK/TIU menghitung jawaban benar pada soal latihan saja; TKP ditinjau sebagai refleksi, tanpa skor atau kunci resmi. Ini bukan nilai kelulusan CPNS/PPPK.`;
+ const breakdown=document.querySelector("#resultBreakdown");
+ breakdown.innerHTML="";
+ ["TWK","TIU","TKP"].forEach(category=>{
+  const result=totals[category];
+  if(!result.total)return;
+  const card=document.createElement("div");
+  card.className="breakdown-card";
+  card.innerHTML=category==="TKP"
+   ?`<span>TKP · refleksi, tanpa skor</span><b>${result.answered} dijawab dari ${result.total}</b>`
+   :`<span>${category} · hasil latihan</span><b>${result.correct} benar dari ${result.total}</b>`;
+  breakdown.appendChild(card);
+ });
+ const review=document.querySelector("#reviewList");
+ review.innerHTML="";
+ activeQuestions.forEach((question,index)=>{
+  const selected=answers[index]===null?"Belum dijawab":question.options[answers[index]];
+  const objective=question.category!=="TKP";
+  const isCorrect=objective&&answers[index]===question.answer;
+  const status=objective?(answers[index]===null?"Belum dijawab":isCorrect?"Tepat":"Perlu koreksi"):"Refleksi · tanpa kunci resmi";
+  const answerLabel=objective?"Jawaban latihan":"Respons yang paling selaras dalam contoh ini (bukan kunci resmi)";
+  const elapsed=formatTime(questionElapsedMs[index]/1000);
   const item=document.createElement("article");
-  item.className=`review-item ${isCorrect?"correct":"wrong"}`;
-  const answerLabel=q.category==="TKP"?"Pilihan paling tepat dalam model belajar":"Jawaban benar";
-  item.innerHTML=`<b>Soal ${i+1} · ${q.category} · ${isCorrect?"Pilihan terbaik":"Perlu koreksi"}</b><p><strong>Jawaban Anda:</strong> ${selected}<br><strong>${answerLabel}:</strong> ${q.options[q.answer]}<br>${q.explanation}</p>`;
+  item.className=`review-item ${objective?(isCorrect?"correct":"wrong"):"reflection"}`;
+  item.innerHTML=`<b>Soal ${index+1} · ${question.category} · ${status}</b><p><strong>Waktu menjawab:</strong> ${elapsed}<br><strong>Jawaban Anda:</strong> ${selected}<br><strong>${answerLabel}:</strong> ${question.options[question.answer]}<br><strong>Pembahasan:</strong> ${question.explanation}</p><p class="review-tip"><strong>Tip cepat:</strong> ${question.tip}</p>`;
   review.appendChild(item);
  });
  resultShell.scrollIntoView({behavior:"smooth",block:"start"});
 }
-document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>startQuiz(b.dataset.mode)));
+
+document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>startQuiz(button.dataset.mode)));
 document.querySelector("#startHero").addEventListener("click",()=>document.querySelector("#simulasi").scrollIntoView({behavior:"smooth"}));
-document.querySelector("#prevQuestion").addEventListener("click",()=>{if(currentIndex>0){currentIndex--;renderQuestion()}});
-document.querySelector("#nextQuestion").addEventListener("click",()=>{if(currentIndex<activeQuestions.length-1){currentIndex++;renderQuestion()}else finishQuiz()});
-document.querySelector("#quitQuiz").addEventListener("click",()=>{quizShell.hidden=true;setupGrid.hidden=false;document.querySelector("#simulasi").scrollIntoView({behavior:"smooth"})});
-document.querySelector("#retryQuiz").addEventListener("click",()=>startQuiz(activeQuestions.length===30?"mixed":activeQuestions[0].category));
-document.querySelector("#backToPacks").addEventListener("click",()=>{resultShell.hidden=true;setupGrid.hidden=false;document.querySelector("#simulasi").scrollIntoView({behavior:"smooth"})});
+document.querySelector("#prevQuestion").addEventListener("click",()=>enterQuestion(currentIndex-1,false));
+document.querySelector("#nextQuestion").addEventListener("click",()=>currentIndex<activeQuestions.length-1?enterQuestion(currentIndex+1,false):finishQuiz(false));
+document.querySelector("#quitQuiz").addEventListener("click",()=>{
+ stopTimer();
+ quizFinished=true;
+ questionStartedAt=null;
+ quizShell.hidden=true;
+ setupGrid.hidden=false;
+ document.querySelector("#simulasi").scrollIntoView({behavior:"smooth"});
+});
+document.querySelector("#retryQuiz").addEventListener("click",()=>startQuiz(activeMode));
+document.querySelector("#backToPacks").addEventListener("click",()=>{
+ resultShell.hidden=true;
+ setupGrid.hidden=false;
+ document.querySelector("#simulasi").scrollIntoView({behavior:"smooth"});
+});

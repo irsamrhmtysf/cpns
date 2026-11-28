@@ -58,3 +58,20 @@ footer{height:90px;border-top:1px solid var(--line);background:white;display:fle
 [data-theme="dark"] .review-item.wrong{border-left-color:#ef9a92}
 [data-theme="dark"] button:focus-visible,[data-theme="dark"] a:focus-visible{outline:3px solid #9ed5e4;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+.practice-settings{display:grid;grid-template-columns:minmax(230px,1fr) 180px;gap:8px 16px;align-items:center;margin:0 0 24px;padding:16px 18px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.practice-settings label{font-size:13px;font-weight:800}
+.practice-settings select{min-height:42px;padding:0 12px;border:1px solid #cbd5dc;border-radius:7px;background:#fff;color:var(--ink);font:inherit}
+.practice-settings>span{grid-column:1/-1;color:var(--muted);font-size:12px;line-height:1.5}
+.quiz-timer{display:grid;gap:5px;margin:20px 0;padding:14px;border:1px solid #d5e0e5;border-radius:8px;background:#f3f7f8}
+.quiz-timer>span,.quiz-timer small{color:var(--muted);font-size:11px}
+.quiz-timer strong{font-family:"Manrope",Arial,sans-serif;font-size:30px;font-variant-numeric:tabular-nums;color:var(--blue)}
+.question-time{margin:18px 0 -12px;color:var(--muted);font-size:12px}
+.question-time strong{font-variant-numeric:tabular-nums;color:var(--blue)}
+.review-item.reflection{border-left:4px solid var(--blue)}
+.review-tip{padding:9px 11px;border-radius:6px;background:var(--blue-soft)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #4d94a6;outline-offset:3px}
+[data-theme="dark"] .practice-settings,[data-theme="dark"] .quiz-timer{background:#18252e;border-color:#3a4b56}
+[data-theme="dark"] .practice-settings select{background:#1c2832;border-color:#4a5a64;color:var(--ink)}
+[data-theme="dark"] .review-tip{background:#203741}
+[data-theme="dark"] button:focus-visible,[data-theme="dark"] a:focus-visible,[data-theme="dark"] select:focus-visible{outline-color:#9ed5e4}
+@media(max-width:620px){.practice-settings{grid-template-columns:1fr}.practice-settings select{width:100%}.practice-settings>span{grid-column:1}}
