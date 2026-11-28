@@ -35,10 +35,9 @@ surat pernyataan digabung, dokumen akademik dipersingkat menjadi unggahan transk
 dan pasfoto tidak lagi menjadi dokumen wajib. Ketentuan meterai dan tanda tangan
 tetap mengikuti aturan yang berlaku.
 
-Belum ada keputusan atau pengumuman resmi yang dikutip situs ini untuk:
-jumlah soal SKD 2026, durasi pengerjaan SKD 2026, nilai ambang/passing grade 2026,
-atau rincian materi SKB 2026. Ketentuan 2024 digunakan hanya sebagai referensi
-periode sebelumnya dan tidak ditampilkan sebagai aturan 2026.
+Belum ada keputusan atau pengumuman resmi yang dikutip situs ini untuk jumlah soal,
+durasi, kriteria kelulusan, atau rincian materi SKB khusus 2026. Situs tidak memakai
+aturan periode sebelumnya sebagai ketentuan CPNS 2026.
 
 Sumber resmi yang digunakan:
 
@@ -46,6 +45,4 @@ Sumber resmi yang digunakan:
 - [Persiapan Seleksi CASN 2026–2027 oleh BKN](https://www.bkn.go.id/pemerintah-matangkan-kesiapan-seleksi-casn-2026-2027-prof-zudan-portal-bkn-sudah-dibuka-dan-pppk-bisa-ikut-daftar-cpns/)
 - [Peringatan hoaks pembukaan CPNS 2026 oleh BKN](https://www.bkn.go.id/karo-komlik-bkn-wisudo-putro-nugroho-poster-pembukaan-cpns-2026-yang-beredar-dipastikan-hoaks/)
 - [Portal SSCASN](https://sscasn.bkn.go.id/)
-- [CAT dan SKD CPNS 2024](https://www.bkn.go.id/3-juta-pelamar-cpns-2024-berkompetisi-di-tahap-skd-2/)
-- [KepmenPANRB 321/2024](https://www.bkn.go.id/regulasi/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-republik-indonesia-nomor-321-tahun-2024/)
 - [JDIH PANRB](https://jdih.menpan.go.id/)

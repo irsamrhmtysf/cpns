@@ -13,10 +13,10 @@ const questions=[
 {category:"TKP",text:"Tim Anda menemukan perbedaan pendapat menjelang tenggat kerja. Tindakan paling tepat adalah...",options:["Memutuskan sendiri tanpa diskusi","Membahas tujuan bersama dan mencari jalan tengah","Menyalahkan pihak yang berbeda pendapat","Menunda pekerjaan"],answer:1,explanation:"Komunikasi terbuka dan pencarian solusi bersama mendukung koordinasi serta penyelesaian tujuan tim."}
 ];
 const setupGrid=document.querySelector("#setupGrid"),quizShell=document.querySelector("#quizShell"),resultShell=document.querySelector("#resultShell"),questionMap=document.querySelector("#questionMap"),optionsEl=document.querySelector("#options");
-let activeQuestions=[],currentIndex=0,answers=[],timerId=null,secondsLeft=1800;
+let activeQuestions=[],currentIndex=0,answers=[];
 function startQuiz(mode){
- activeQuestions=mode==="mixed"?[...questions]:questions.filter(q=>q.category===mode);currentIndex=0;answers=new Array(activeQuestions.length).fill(null);secondsLeft=activeQuestions.length===12?1800:600;
- setupGrid.hidden=true;resultShell.hidden=true;quizShell.hidden=false;document.querySelector("#quizCategory").textContent=mode==="mixed"?"Latihan Mini SKD":`Latihan ${mode}`;renderMap();renderQuestion();startTimer();quizShell.scrollIntoView({behavior:"smooth",block:"start"});
+ activeQuestions=mode==="mixed"?[...questions]:questions.filter(q=>q.category===mode);currentIndex=0;answers=new Array(activeQuestions.length).fill(null);
+ setupGrid.hidden=true;resultShell.hidden=true;quizShell.hidden=false;document.querySelector("#quizCategory").textContent=mode==="mixed"?"Latihan Mini Umum":`Latihan ${mode}`;renderMap();renderQuestion();quizShell.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function renderMap(){questionMap.innerHTML="";activeQuestions.forEach((_,i)=>{const b=document.createElement("button");b.textContent=i+1;b.setAttribute("aria-label",`Ke soal nomor ${i+1}`);b.className=i===currentIndex?"active":answers[i]!==null?"answered":"";b.addEventListener("click",()=>{currentIndex=i;renderQuestion()});questionMap.appendChild(b)})}
 function renderQuestion(){
@@ -24,33 +24,24 @@ function renderQuestion(){
  q.options.forEach((option,i)=>{const b=document.createElement("button");b.className=`option${answers[currentIndex]===i?" selected":""}`;b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span>${option}</span>`;b.setAttribute("aria-pressed",answers[currentIndex]===i?"true":"false");b.addEventListener("click",()=>{answers[currentIndex]=i;renderMap();renderQuestion()});optionsEl.appendChild(b)});
  document.querySelector("#prevQuestion").disabled=currentIndex===0;document.querySelector("#nextQuestion").innerHTML=currentIndex===activeQuestions.length-1?`Lihat hasil <span>→</span>`:`Berikutnya <span>→</span>`;renderMap();
 }
-function startTimer(){clearInterval(timerId);updateTimer();timerId=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0)finishQuiz()},1000)}
-function updateTimer(){const m=Math.floor(Math.max(0,secondsLeft)/60),s=Math.max(0,secondsLeft)%60;document.querySelector("#timer").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`}
 function finishQuiz(){
- clearInterval(timerId);quizShell.hidden=true;resultShell.hidden=false;let rawScore=0;let correct=0;const scores={TWK:{correct:0,total:0,raw:0,max:0},TIU:{correct:0,total:0,raw:0,max:0},TKP:{correct:0,total:0,raw:0,max:0}};
+ quizShell.hidden=true;resultShell.hidden=false;let correct=0;const scores={TWK:{correct:0,total:0},TIU:{correct:0,total:0},TKP:{correct:0,total:0}};
  activeQuestions.forEach((q,i)=>{
-  scores[q.category].total++;scores[q.category].max+=q.category==="TKP"?5:5;
-  if(q.category==="TKP"){
-   const selected=answers[i];
-   const points=selected===null?1:Math.max(1,5-Math.abs(selected-q.answer));
-   rawScore+=points;scores[q.category].raw+=points;
-  }else if(answers[i]===q.answer){
-   correct++;rawScore+=5;scores[q.category].correct++;scores[q.category].raw+=5;
-  }
+  scores[q.category].total++;
+  if(answers[i]===q.answer){correct++;scores[q.category].correct++;}
  });
- const maximum=activeQuestions.length*5;
- const percentage=Math.round(rawScore/maximum*100);
- document.querySelector("#scoreValue").textContent=`${rawScore}/${maximum}`;
+ const percentage=Math.round(correct/activeQuestions.length*100);
+ document.querySelector("#scoreValue").textContent=`${correct}/${activeQuestions.length}`;
  document.querySelector(".score-ring").style.borderColor=percentage>=70?"#a9d1c2":percentage>=50?"#ead29f":"#e5aaa6";
  document.querySelector("#resultTitle").textContent=percentage>=70?"Kemajuan yang baik":"Terus tingkatkan latihan";
- document.querySelector("#resultSummary").textContent=`Skor mini ${rawScore} dari ${maximum}. TWK/TIU memakai 5 untuk jawaban benar dan 0 salah; TKP memakai skala 1–5 pada paket contoh. Ini bukan hasil resmi 2026.`;
- const breakdown=document.querySelector("#resultBreakdown");breakdown.innerHTML="";Object.entries(scores).forEach(([category,v])=>{if(!v.total)return;const c=document.createElement("div");c.className="breakdown-card";c.innerHTML=`<span>${category}</span><b>${v.raw} dari ${v.max} poin mini</b>`;breakdown.appendChild(c)});
+ document.querySelector("#resultSummary").textContent=`${correct} jawaban benar dari ${activeQuestions.length}. Ini adalah latihan pembelajaran umum, bukan simulasi atau hasil resmi CPNS 2026.`;
+ const breakdown=document.querySelector("#resultBreakdown");breakdown.innerHTML="";Object.entries(scores).forEach(([category,v])=>{if(!v.total)return;const c=document.createElement("div");c.className="breakdown-card";c.innerHTML=`<span>${category}</span><b>${v.correct} benar dari ${v.total} soal latihan</b>`;breakdown.appendChild(c)});
  const review=document.querySelector("#reviewList");review.innerHTML="";activeQuestions.forEach((q,i)=>{if(answers[i]===q.answer)return;const item=document.createElement("article");item.className="review-item wrong";item.innerHTML=`<b>Soal ${i+1} · ${q.category}</b><p><strong>Jawaban benar:</strong> ${q.options[q.answer]}<br>${q.explanation}</p>`;review.appendChild(item)});if(!review.children.length)review.innerHTML=`<article class="review-item correct"><b>Semua jawaban benar</b><p>Pertahankan konsistensi belajar dengan mengulang materi dan paket latihan lain.</p></article>`;resultShell.scrollIntoView({behavior:"smooth",block:"start"});
 }
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>startQuiz(b.dataset.mode)));
 document.querySelector("#startHero").addEventListener("click",()=>document.querySelector("#simulasi").scrollIntoView({behavior:"smooth"}));
 document.querySelector("#prevQuestion").addEventListener("click",()=>{if(currentIndex>0){currentIndex--;renderQuestion()}});
 document.querySelector("#nextQuestion").addEventListener("click",()=>{if(currentIndex<activeQuestions.length-1){currentIndex++;renderQuestion()}else finishQuiz()});
-document.querySelector("#quitQuiz").addEventListener("click",()=>{clearInterval(timerId);quizShell.hidden=true;setupGrid.hidden=false;document.querySelector("#simulasi").scrollIntoView({behavior:"smooth"})});
+document.querySelector("#quitQuiz").addEventListener("click",()=>{quizShell.hidden=true;setupGrid.hidden=false;document.querySelector("#simulasi").scrollIntoView({behavior:"smooth"})});
 document.querySelector("#retryQuiz").addEventListener("click",()=>startQuiz(activeQuestions.length===12?"mixed":activeQuestions[0].category));
 document.querySelector("#backToPacks").addEventListener("click",()=>{resultShell.hidden=true;setupGrid.hidden=false;document.querySelector("#simulasi").scrollIntoView({behavior:"smooth"})});
