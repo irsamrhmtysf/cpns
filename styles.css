@@ -51,6 +51,17 @@ a, button, select { font: inherit; }
 a { color: inherit; text-decoration: none; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
+.focus-mode { min-height: 100vh; }
+.focus-mode .topbar,
+.focus-mode .hero,
+.focus-mode .section-heading,
+.focus-mode .notice,
+.focus-mode .setup,
+.focus-mode .sources,
+.focus-mode footer { display: none !important; }
+.focus-mode main { width: 100%; }
+.focus-mode .test-section { width: 100%; max-width: none; min-height: 100vh; margin: 0; padding: 12px; }
+.focus-mode .quiz:not([hidden]) { min-height: calc(100vh - 24px); }
 .topbar { height: 68px; padding: 0 max(22px, calc((100% - 1160px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 20px; position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: var(--surface); }
 .brand { font-size: 19px; letter-spacing: -.03em; }
 .brand span { color: var(--blue); }
@@ -183,6 +194,9 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
   .quiz { grid-template-columns: 1fr; }
   .quiz-sidebar { order: 2; border-top: 1px solid var(--line); border-right: 0; }
   .quiz-main { order: 1; }
+  .focus-mode .quiz:not([hidden]) { min-height: calc(100vh - 16px); }
+  .focus-mode .quiz-sidebar { order: 0; border-top: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .focus-mode .quiz-main { order: 1; }
   .question-map { grid-template-columns: repeat(10, minmax(0, 1fr)); max-height: 150px; }
   .question-map button { height: 29px; }
   .result-head { align-items: flex-start; flex-direction: column; }
@@ -203,6 +217,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
   .section-heading h2 { font-size: 23px; }
   .practice-label { font-size: 9px; }
   .quiz-main { padding: 22px 14px; }
+  .focus-mode .test-section { padding: 8px; }
+  .focus-mode .quiz:not([hidden]) { min-height: calc(100vh - 16px); }
   .quiz-main h3 { min-height: 0; font-size: 17px; }
   .quiz-sidebar { padding: 14px; }
   .question-map { gap: 4px; }

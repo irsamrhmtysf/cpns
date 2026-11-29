@@ -398,6 +398,7 @@ function startQuiz() {
   const startTime = performance.now();
   quizDeadline = startTime + activeDurationMinutes * 60 * 1000;
   questionStartedAt = startTime;
+  document.body.classList.add("focus-mode");
   setupPanel.hidden = true;
   resultShell.hidden = true;
   quizShell.hidden = false;
@@ -573,6 +574,7 @@ function finishQuiz() {
   stopTimer();
   recordQuestionTime();
   quizFinished = true;
+  document.body.classList.remove("focus-mode");
   quizShell.hidden = true;
   resultShell.hidden = false;
   renderResults();
@@ -589,6 +591,7 @@ document.querySelector("#nextQuestion").addEventListener("click", () => {
 document.querySelector("#finishEarly").addEventListener("click", () => finishQuiz());
 document.querySelector("#retryQuiz").addEventListener("click", startQuiz);
 document.querySelector("#backToSetup").addEventListener("click", () => {
+  document.body.classList.remove("focus-mode");
   resultShell.hidden = true;
   setupPanel.hidden = false;
   setupPanel.scrollIntoView({ behavior: "smooth", block: "center" });
