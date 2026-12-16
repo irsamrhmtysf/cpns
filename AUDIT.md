@@ -4,9 +4,11 @@
 
 - [KepmenPANRB No. 674 Tahun 2026 — detail JDIH](https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140)
 - [PDF resmi KepmenPANRB No. 674 Tahun 2026](https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf)
+- [BKN, 25 November 2026 — jadwal seleksi CASN 2026–2027](https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/)
+- [BKN, 15 Desember 2026 — simulasi CAT resmi dan peringatan bimbel](https://www.bkn.go.id/bkn-tegaskan-tidak-ada-bimbel-cpns-yang-terkait-dengan-bkn-jangan-percaya-janji-kelulusan/)
 - [Portal SSCASN BKN](https://sscasn.bkn.go.id/)
 
-Keputusan JDIH berstatus berlaku dan ditetapkan 19 November 2026. Ketentuan materi dan SKD pada halaman 15–20 PDF menjadi rujukan angka dan cakupan materi di situs.
+Audit diperbarui 16 Desember 2026. JDIH menyatakan KepmenPANRB No. 674 Tahun 2026 berstatus berlaku dan mencatat tanggal penetapan 19 November 2026; halaman 22 salinan PDF menyatakan tanggal penetapan 20 November 2026. Keduanya dicatat sesuai sumber, tidak disatukan menjadi satu tanggal. Aturan pada halaman 15–20 PDF menjadi rujukan materi dan SKD; ambang batas ada pada halaman 23–24. Kepmen ini secara spesifik mengatur pengadaan PNS/CPNS.
 
 ## Fakta resmi yang digunakan
 
@@ -14,15 +16,21 @@ Keputusan JDIH berstatus berlaku dan ditetapkan 19 November 2026. Ketentuan mate
 - Waktu 100 menit; 130 menit bagi pelamar disabilitas sensorik netra yang melamar pada kebutuhan khusus disabilitas.
 - TWK/TIU benar bernilai 5, salah atau kosong 0. TKP berbobot 1–5, kosong 0.
 - Nilai kumulatif maksimum 550. Ambang umum: TWK 65, TIU 80, TKP 166; ambang kebutuhan khusus dapat berbeda.
-- Materi mencakup kompetensi TWK, TIU, dan TKP yang dirinci pada keputusan.
+- Materi TWK mencakup nasionalisme, integritas, bela negara, empat konsensus kebangsaan, dan Bahasa Indonesia; TIU mencakup verbal, numerik, dan figural; TKP mencakup enam area yang dirinci pada keputusan.
+- BKN pada 25 November 2026 menyebut pendaftaran mulai 27 November, administrasi pada minggu pertama Desember, dan SKD/SKB **direncanakan** Januari–Maret 2027. Jadwal tersebut adalah pengumuman BKN, bukan ketentuan dalam Kepmen.
+- BKN pada 15 Desember 2026 menyatakan simulasi CAT resminya tersedia di [cat.bkn.go.id](https://cat.bkn.go.id/) dan tidak berafiliasi dengan bimbel mana pun. Saat diperiksa, simulator meminta login atau pendaftaran; ini terpisah dari situs latihan yang tidak memerlukan akun.
 
 ## Batas akurasi
 
 Seluruh soal, pilihan, kunci pembahasan, urutan, dan pemetaan bobot per opsi TKP adalah prediksi orisinal untuk latihan. Pemetaan TKP menggunakan model pembelajaran 1–5; bukan kunci resmi per soal. Situs tidak mengklaim hasil simulasi sebagai nilai atau kelulusan CAT. Dokumen yang diperiksa tidak menetapkan soal atau susunan bank latihan ini.
+
+Saat dicek pada 16 Desember 2026, halaman [Dasar Hukum SSCASN](https://sscasn.bkn.go.id/dasar-hukum) menampilkan “Belum ada dasar hukum untuk seleksi ini”, meskipun halaman detail JDIH menyatakan KepmenPANRB No. 674 Tahun 2026 berlaku. Karena itu angka SKD dan ambang batas dirujuk ke dokumen JDIH, bukan ke halaman SSCASN yang belum berisi dokumen.
+
+Jadwal sesi individual/per instansi dan perubahan terbaru setelah siaran BKN 25 November perlu dicek langsung pada SSCASN atau pengumuman instansi. Soal resmi, susunan bank resmi, dan kunci soal latihan orisinal ini tidak ditentukan dalam sumber yang diperiksa.
 
 ## Pemeriksaan
 
 - Jumlah bank dan kategori divalidasi saat aplikasi dimuat: 110 soal dengan rincian 30/35/45.
 - Setiap soal memiliki lima pilihan dan kunci/model jawaban; skor maksimum divalidasi melalui hasil kategori.
 - Tidak ada login, penyimpanan lokal, pengumpulan data pribadi, atau pelacak eksternal.
-- Preview lokal tidak dijalankan untuk revisi ini.
+- Tidak ada server preview yang dijalankan; UI sumber diperiksa melalui file lokal di browser.

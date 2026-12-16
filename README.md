@@ -4,7 +4,7 @@ Situs latihan mandiri SKD CPNS 2026. Tidak ada akun, login, kode akses, penyimpa
 
 ## Aturan simulasi
 
-Parameter yang dapat diverifikasi merujuk pada [KepmenPANRB No. 674 Tahun 2026 di JDIH](https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140), ditetapkan pada 19 November 2026 dan berstatus berlaku:
+Parameter SKD merujuk pada [KepmenPANRB No. 674 Tahun 2026 di JDIH](https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140), yang berstatus **Berlaku**. Metadata JDIH mencatat tanggal penetapan 19 November 2026, sementara halaman 22 salinan PDF mencantumkan penetapan 20 November 2026; kedua tanggal dicatat apa adanya. Aturan ini adalah dasar spesifik untuk CPNS, bukan aturan PPPK.
 
 - SKD menggunakan CAT BKN dan terdiri dari 110 soal: 30 TWK, 35 TIU, dan 45 TKP.
 - Durasi umum 100 menit. Durasi 130 menit berlaku bagi pelamar penyandang disabilitas sensorik netra yang melamar pada kebutuhan khusus penyandang disabilitas.
@@ -14,18 +14,22 @@ Parameter yang dapat diverifikasi merujuk pada [KepmenPANRB No. 674 Tahun 2026 d
 
 ## Batas simulasi
 
-Bank menyediakan 110 soal orisinal untuk belajar pada area kompetensi dalam KepmenPANRB 674/2026. Soal, pilihan, urutan, kunci pembahasan, dan bobot setiap opsi TKP adalah materi prediksi buatan situs ini—bukan soal, kunci, atau hasil resmi CAT. Rumus umum dan parameter jumlah/waktu meniru ketentuan keputusan; skor simulasi tidak menentukan kelulusan. Tidak ada klaim bahwa pola, urutan, atau isi soal ini akan muncul dalam ujian.
+Bank menyediakan 110 soal orisinal untuk belajar pada area kompetensi dalam KepmenPANRB 674/2026. Cakupan mengikuti area yang disebut keputusan: TWK (nasionalisme, integritas, bela negara, empat konsensus kebangsaan, Bahasa Indonesia); TIU (verbal, numerik, figural); dan TKP (enam area kompetensi). Soal, pilihan, urutan, kunci pembahasan, dan bobot setiap opsi TKP adalah materi latihan buatan situs ini—bukan soal, kunci, atau hasil resmi CAT. Bobot TKP per opsi adalah model belajar dalam rentang 1–5, bukan skor resmi untuk soal orisinal ini. Skor simulasi tidak menentukan kelulusan.
 
-Hasil menampilkan skor persentase dan kategori, status berdasarkan target latihan 60%, 80%, 90%, dan 100%, jawaban pengguna, koreksi, pembahasan singkat, tip cepat, waktu per soal, waktu total, dan jumlah soal yang belum dijawab. Target warna dan piagam adalah umpan balik latihan, bukan ambang kelulusan atau hasil resmi CPNS. Pengguna dapat memilih 100 menit atau ketentuan akomodasi 130 menit; situs tidak meminta atau menyimpan informasi tentang alasan pilihan tersebut.
+Hasil menampilkan skor persentase dan kategori, jawaban pengguna, koreksi, pembahasan singkat, tip cepat, waktu per soal, waktu total, dan jumlah soal yang belum dijawab. Warna dan piagam adalah umpan balik belajar saja, bukan ambang resmi atau hasil CPNS. Pengguna dapat memilih 100 menit atau ketentuan akomodasi 130 menit; pilihan durasi tidak meminta atau menyimpan informasi pribadi.
+
+## Status dan sumber yang diperiksa
+
+Informasi resmi ditinjau pada **16 Desember 2026**:
+
+- [KepmenPANRB No. 674 Tahun 2026 — detail JDIH](https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140) — berstatus berlaku; metadata JDIH mencatat 19 November 2026.
+- [Salinan PDF KepmenPANRB No. 674 Tahun 2026](https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf) — halaman 18–20 memuat materi, jumlah soal, durasi, dan bobot SKD; halaman 23–24 memuat ambang batas. Salinan menyatakan tanggal penetapan 20 November 2026.
+- [Berita BKN, 25 November 2026: jadwal seleksi CASN 2026–2027](https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/) — mengumumkan pendaftaran mulai 27 November 2026, seleksi administrasi pada minggu pertama Desember, serta SKD/SKB yang **direncanakan** Januari–Maret 2027. Rencana bukan pengganti jadwal/penyesuaian resmi terbaru.
+- [Berita BKN, 15 Desember 2026: peringatan tentang bimbel dan janji kelulusan](https://www.bkn.go.id/bkn-tegaskan-tidak-ada-bimbel-cpns-yang-terkait-dengan-bkn-jangan-percaya-janji-kelulusan/) — menyatakan simulasi CAT resmi BKN tersedia di [cat.bkn.go.id](https://cat.bkn.go.id/) serta menegaskan tryout tidak berafiliasi dengan BKN. Saat diperiksa, simulasi BKN meminta login atau pendaftaran; akun tidak diperlukan untuk menggunakan situs latihan ini.
+- [Portal SSCASN BKN](https://sscasn.bkn.go.id/) — kanal seleksi dan informasi. Saat diperiksa, halaman [Dasar Hukum SSCASN](https://sscasn.bkn.go.id/dasar-hukum) menampilkan “Belum ada dasar hukum untuk seleksi ini”; karena itu aturan SKD di atas dirujuk langsung ke keputusan JDIH yang berstatus berlaku.
+
+Jadwal BKN yang diumumkan 25 November menyebut SKD/SKB **direncanakan** Januari–Maret 2027. Jadwal sesi per peserta/instansi dan perubahan setelah pengumuman tersebut harus dicek pada SSCASN atau pengumuman instansi. Dokumen SKD menetapkan cakupan dan parameter, tetapi tidak menetapkan soal latihan orisinal situs ini atau kunci jawaban per soal. Situs latihan ini independen; simulasi CAT resmi BKN adalah layanan terpisah yang saat diperiksa meminta akun.
 
 ## Menjalankan
 
 Buka `index.html` langsung di browser modern. Situs tidak memerlukan backend, akun, atau layanan eksternal selain tautan sumber resmi yang dibuka atas pilihan pengguna.
-
-## Sumber resmi
-
-- [KepmenPANRB No. 674 Tahun 2026 — detail JDIH](https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140)
-- [PDF KepmenPANRB No. 674 Tahun 2026](https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf) — khususnya ketentuan materi dan SKD pada halaman 15–20.
-- [Portal resmi SSCASN BKN](https://sscasn.bkn.go.id/)
-
-Informasi yang belum ditetapkan dalam simulator ini mencakup soal resmi, urutan soal resmi, rincian opsi untuk setiap soal TKP, dan hasil kelulusan individu. Rujuk dokumen JDIH dan pengumuman SSCASN untuk ketentuan seleksi yang lengkap.
