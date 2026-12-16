@@ -559,19 +559,6 @@ function addReviewLine(container, label, value) {
   container.appendChild(line);
 }
 
-function addReviewSource(container, question) {
-  const line = document.createElement("p");
-  const heading = document.createElement("strong");
-  heading.textContent = "Rujukan kisi-kisi: ";
-  const link = document.createElement("a");
-  link.href = question.sourceUrl;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.textContent = `${question.source} · area materi; bukan soal atau kunci resmi`;
-  line.append(heading, link);
-  container.appendChild(line);
-}
-
 function getPracticeBand(scorePercent) {
   if (scorePercent < 60) {
     return {
@@ -698,26 +685,30 @@ function renderResults() {
     const isCorrect = !isTkp && selectedIndex === question.answer;
     const item = document.createElement("article");
     item.className = `review-item ${isTkp ? "tkp" : isCorrect ? "correct" : selectedIndex === null ? "" : "wrong"}`;
+    const heading = document.createElement("div");
+    heading.className = "review-item-heading";
     const title = document.createElement("b");
     const status = isTkp
-      ? `model TKP ${selectedIndex === null ? "· kosong · 0 poin" : `· ${question.points[selectedIndex]}/5 poin`}`
-      : selectedIndex === null ? "kosong · 0 poin" : isCorrect ? "benar · 5 poin" : "perlu koreksi · 0 poin";
-    title.textContent = `Soal ${index + 1} · ${question.category} · ${question.area} · ${status}`;
-    item.appendChild(title);
-    addReviewLine(item, "Tag kisi-kisi", `${question.area} · ${question.format} · Tingkat latihan ${question.difficulty}`);
-    addReviewSource(item, question);
-    addReviewLine(item, "Waktu menjawab", formatTime(questionElapsedMs[index] / 1000));
-    addReviewLine(item, "Jawaban Anda", selectedIndex === null ? "Belum dijawab" : question.options[selectedIndex]);
+      ? "model latihan"
+      : selectedIndex === null ? "kosong" : isCorrect ? "benar" : "perlu koreksi";
+    title.textContent = `Soal ${index + 1} · ${question.category} · ${status}`;
+    const time = document.createElement("span");
+    time.className = "review-time";
+    time.textContent = `Waktu ${formatTime(questionElapsedMs[index] / 1000)}`;
+    heading.append(title, time);
+    item.appendChild(heading);
     if (isTkp) {
-      addReviewLine(item, "Respons tertinggi dalam model latihan", question.options[question.answer]);
+      addReviewLine(item, "Pilihan Anda", selectedIndex === null ? "Belum dijawab" : `${question.options[selectedIndex]} · ${question.points[selectedIndex]}/5 poin latihan`);
+      addReviewLine(item, "Respons bernilai tertinggi · model latihan", question.options[question.answer]);
     } else {
-      addReviewLine(item, "Jawaban pembahasan", question.options[question.answer]);
+      addReviewLine(item, "Jawaban Anda", selectedIndex === null ? "Belum dijawab" : question.options[selectedIndex]);
+      if (!isCorrect) addReviewLine(item, "Jawaban benar", question.options[question.answer]);
     }
-    addReviewLine(item, "Pembahasan", question.explanation);
+    addReviewLine(item, "Cara cepat", question.explanation);
     const tip = document.createElement("p");
     tip.className = "review-tip";
     const tipLabel = document.createElement("strong");
-    tipLabel.textContent = "Tip cepat: ";
+    tipLabel.textContent = "Tip kilat: ";
     tip.append(tipLabel, document.createTextNode(question.tip));
     item.appendChild(tip);
     review.appendChild(item);

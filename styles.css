@@ -164,15 +164,18 @@ button { cursor: pointer; }
 .scoring-note { margin: 10px 0 20px; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .scoring-note summary { width: fit-content; color: var(--blue); font-weight: 800; cursor: pointer; }
 .scoring-note p { max-width: 850px; }
-.review-heading { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin: 22px 0 10px; }
+.review-heading { margin: 22px 0 10px; }
 .review-heading h3 { margin: 0; font-size: 18px; }
-.review-heading span { color: var(--muted); font-size: 11px; }
+.review-reminder { margin: 0 0 12px; padding: 9px 12px; border-left: 3px solid var(--blue); border-radius: 4px; background: var(--surface-soft); color: var(--muted); font-size: 12px; line-height: 1.5; }
+.review-reminder a { color: var(--blue); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
 .review { display: grid; gap: 7px; }
 .review-item { padding: 11px 12px; border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 6px; }
 .review-item.correct { border-left-color: var(--good); }
 .review-item.wrong { border-left-color: var(--bad); }
 .review-item.tkp { border-left-color: var(--blue); }
-.review-item>b { font-size: 12px; }
+.review-item-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.review-item-heading>b { font-size: 12px; }
+.review-time { flex: 0 0 auto; color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
 .review-item p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
 .review-item a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
 .review-tip { padding: 7px 9px; border-radius: 4px; background: var(--surface-soft); }
@@ -227,8 +230,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
   .question-map button { height: 27px; font-size: 9px; }
   .result { padding: 15px; }
   .result-head h2 { font-size: 21px; }
-  .review-heading { display: block; }
-  .review-heading span { display: block; margin-top: 3px; }
+  .review-reminder { font-size: 11px; }
+  .review-item { padding: 10px; }
   footer { align-items: flex-start; flex-direction: column; padding: 16px; }
   footer p { text-align: left; }
 }
