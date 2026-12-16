@@ -24,6 +24,8 @@ Audit diperbarui 16 Desember 2026. JDIH menyatakan KepmenPANRB No. 674 Tahun 202
 
 Seluruh soal, pilihan, kunci pembahasan, urutan, dan pemetaan bobot per opsi TKP adalah prediksi orisinal untuk latihan. Pemetaan TKP menggunakan model pembelajaran 1–5; bukan kunci resmi per soal. Situs tidak mengklaim hasil simulasi sebagai nilai atau kelulusan CAT. Dokumen yang diperiksa tidak menetapkan soal atau susunan bank latihan ini.
 
+Setiap soal aktif kini memiliki tag area materi yang dipetakan ke KepmenPANRB 674/2026, tag format dan tingkat kesulitan editorial, serta tautan dokumen pada ulasan jawaban. Area resmi bukan berarti soal, format rinci, tingkat kesulitan, distribusi subtopik, atau kunci tersebut diterbitkan pemerintah. Tidak ada klaim persentase akurasi karena keputusan tidak menyediakan bank pembanding atau ukuran kecocokan terhadap soal ujian mendatang.
+
 Saat dicek pada 16 Desember 2026, halaman [Dasar Hukum SSCASN](https://sscasn.bkn.go.id/dasar-hukum) menampilkan “Belum ada dasar hukum untuk seleksi ini”, meskipun halaman detail JDIH menyatakan KepmenPANRB No. 674 Tahun 2026 berlaku. Karena itu angka SKD dan ambang batas dirujuk ke dokumen JDIH, bukan ke halaman SSCASN yang belum berisi dokumen.
 
 Jadwal sesi individual/per instansi dan perubahan terbaru setelah siaran BKN 25 November perlu dicek langsung pada SSCASN atau pengumuman instansi. Soal resmi, susunan bank resmi, dan kunci soal latihan orisinal ini tidak ditentukan dalam sumber yang diperiksa.
@@ -31,6 +33,9 @@ Jadwal sesi individual/per instansi dan perubahan terbaru setelah siaran BKN 25 
 ## Pemeriksaan
 
 - Jumlah bank dan kategori divalidasi saat aplikasi dimuat: 110 soal dengan rincian 30/35/45.
-- Setiap soal memiliki lima pilihan dan kunci/model jawaban; skor maksimum divalidasi melalui hasil kategori.
+- Cakupan area divalidasi saat aplikasi dimuat: TWK (12 empat konsensus, 7 nasionalisme, 4 integritas, 4 bela negara, 3 Bahasa Indonesia); TIU (16 verbal, 15 numerik, 4 figural); TKP (7 pelayanan publik, 8 jejaring kerja, 7 adaptasi TIK, 9 profesionalisme, 8 sosial budaya, 6 anti-radikalisme).
+- Setiap soal memiliki lima pilihan unik, kunci/model jawaban, pembahasan, tip, tag area/format/tingkat, dan tautan sumber; duplikasi teks soal serta area yang kurang cakupannya menggagalkan validasi.
+- Bank yang ditampilkan mencakup pemahaman/inferensi bacaan, kosakata, analogi, silogisme, urutan, aritmetika, rasio, deret, rotasi dan transformasi bentuk, serta matriks figural.
+- Tryout dibuka di browser untuk memeriksa tampilan tag dan soal; ulasan tiap jawaban menyertakan tag dan tautan KepmenPANRB. Validasi bank berjalan pada pemuatan halaman.
 - Tidak ada login, penyimpanan lokal, pengumpulan data pribadi, atau pelacak eksternal.
 - Tidak ada server preview yang dijalankan; UI sumber diperiksa melalui file lokal di browser.

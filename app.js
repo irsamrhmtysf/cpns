@@ -18,13 +18,13 @@ const questions = [
   mcq("TWK","Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 telah mengalami perubahan atau amandemen sebanyak...",["Dua kali","Tiga kali","Empat kali","Lima kali","Enam kali"],2,"UUD 1945 diubah dalam empat rangkaian amandemen pada periode 1999–2002.","Ingat jumlah empat rangkaian perubahan UUD 1945."),
   mcq("TWK","Bela negara merupakan hak dan kewajiban warga negara yang dapat diwujudkan terutama melalui...",["Sikap pasif terhadap negara","Pengabdian sesuai profesi","Mengikuti satu kelompok saja","Menolak kerja sama lintas daerah","Menolak semua partisipasi masyarakat"],1,"Bela negara dapat dilakukan melalui berbagai cara, salah satunya pengabdian sesuai profesi.","Pilih kontribusi nyata yang sesuai peran dan tanggung jawab."),
   mcq("TWK","Bhinneka Tunggal Ika digunakan sebagai semboyan untuk menegaskan bahwa...",["Seluruh daerah harus seragam","Keberagaman tetap dalam satu Indonesia","Pemerintah menggantikan budaya daerah","Hanya satu agama yang diakui","Seluruh identitas budaya lokal dihapus"],1,"Semboyan Bhinneka Tunggal Ika menegaskan persatuan dalam keberagaman.","Persatuan tidak berarti menghapus perbedaan."),
-  mcq("TWK","Salah satu tujuan Negara Kesatuan Republik Indonesia yang tercantum dalam Pembukaan UUD 1945 adalah...",["Memajukan kesejahteraan umum","Menghapuskan pemerintahan daerah","Mengutamakan kepentingan golongan","Menjamin kekuasaan tanpa pembatas","Menetapkan kekuasaan pejabat tanpa batas"],0,"Pembukaan UUD 1945 menyebut memajukan kesejahteraan umum sebagai salah satu tujuan negara.","Cocokkan opsi dengan rumusan tujuan negara dalam Pembukaan UUD 1945."),
+  mcq("TWK","Bacaan: Pengumuman layanan menyebutkan bahwa permohonan dapat diajukan melalui loket atau portal daring. Dokumen yang diminta sama pada kedua kanal, dan petugas menyediakan panduan unggah berkas.\n\nSimpulan yang paling tepat adalah...",["Portal daring menghapus semua persyaratan dokumen","Kanal pengajuan berbeda, tetapi persyaratan tetap sama dan tersedia panduan","Pemohon wajib memakai portal daring","Petugas tidak lagi perlu membantu pemohon","Pengajuan melalui loket tidak lagi diterima"],1,"Bacaan menyatakan kedua kanal tersedia dengan dokumen yang sama; panduan hanya membantu proses unggah, bukan mengubah persyaratan.","Pisahkan informasi yang dinyatakan dari simpulan yang tidak didukung bacaan."),
   mcq("TWK","Sistem pemerintahan Indonesia berdasarkan UUD 1945 menempatkan Presiden sebagai...",["Ketua parlemen","Kepala negara sekaligus kepala pemerintahan","Pemimpin satu partai","Ketua mahkamah","Ketua lembaga peradilan"],1,"Dalam sistem presidensial Indonesia, Presiden memegang jabatan kepala negara sekaligus kepala pemerintahan.","Bedakan fungsi Presiden dengan lembaga legislatif dan yudikatif."),
   mcq("TWK","Perilaku yang paling sesuai dengan nilai nasionalisme saat bekerja di instansi adalah...",["Mengutamakan kepentingan unit di atas kepentingan umum","Memberi layanan secara adil kepada semua warga","Hanya membantu orang yang mengenal petugas","Mengabaikan aturan demi kelompok sendiri","Mendahulukan pemohon karena hubungan pribadi"],1,"Nasionalisme dan pelayanan publik menuntut perlakuan adil, inklusif, dan tidak diskriminatif.","Cari pilihan yang mengutamakan kepentingan bangsa dan melayani setara."),
   mcq("TWK","NKRI tetap mempertahankan prinsip bahwa kedaulatan berada di tangan rakyat dan dilaksanakan menurut...",["Keinginan pejabat","UUD 1945","Perintah satu daerah","Kesepakatan pribadi","Kesepakatan lisan pejabat"],1,"Pasal 1 UUD 1945 menegaskan kedaulatan rakyat dilaksanakan menurut Undang-Undang Dasar.","Ingat rumusan kedaulatan rakyat pada Pasal 1 ayat (2)."),
   mcq("TWK","Hubungan Pancasila dan NKRI menunjukkan bahwa Pancasila berfungsi sebagai...",["Dasar negara dan pandangan hidup","Alat kampanye politik","Aturan organisasi profesi","Lambang daerah","Alat kepentingan kelompok tertentu"],0,"Pancasila merupakan dasar negara sekaligus pandangan hidup bangsa Indonesia.","Bedakan kedudukan Pancasila dari lambang atau alat kelompok."),
   mcq("TWK","Pelaksanaan bela negara oleh seorang ASN paling tepat dilakukan melalui...",["Pengabdian profesional sesuai tugas","Penolakan terhadap warga yang berbeda","Pemusatan informasi pada satu kelompok","Pengabaian kode etik","Pengabdian hanya saat keadaan darurat"],0,"Bela negara dapat diwujudkan melalui pengabdian profesional dan pelaksanaan tugas secara bertanggung jawab.","Hubungkan bela negara dengan tugas yang sah dan bertanggung jawab."),
-  mcq("TIU","Jika setiap 12 menit sebuah mesin dapat memproduksi 20 unit, berapa unit yang diproduksi dalam 36 menit?",["40","50","60","72","80"],2,"36 menit adalah tiga periode 12 menit, sehingga 3 × 20 = 60 unit.","Bagi durasi dengan waktu per periode, lalu kalikan hasil per periode."),
+  mcq("TIU","Bacaan: Sebuah unit membuka kanal pengajuan daring. Pada pekan pertama, kunjungan loket berkurang, tetapi pertanyaan tentang cara mengunggah dokumen meningkat. Unit kemudian menerbitkan panduan langkah demi langkah tanpa mengubah persyaratan.\n\nPernyataan yang paling didukung bacaan adalah...",["Kanal daring membuat semua warga berhasil mengajukan berkas","Persyaratan baru diberlakukan setelah kanal daring dibuka","Panduan ditambahkan untuk mengatasi kesulitan penggunaan tanpa mengubah syarat","Kunjungan loket berkurang karena layanan loket ditutup","Pertanyaan warga membuktikan kanal daring harus dihentikan"],2,"Bacaan secara langsung mengaitkan panduan dengan pertanyaan tentang unggah dokumen dan menyatakan persyaratan tidak berubah.","Cari hubungan sebab dan tindak lanjut yang disebut eksplisit."),
   mcq("TIU","Lawan kata yang paling tepat untuk “konsisten” adalah...",["Berubah-ubah","Teratur","Tetap","Mantap","Tidak tetap"],0,"Konsisten berarti tetap atau taat asas, sehingga lawannya adalah berubah-ubah.","Tentukan makna kata lebih dulu, lalu pilih lawan makna langsung."),
   mcq("TIU","Semua ASN wajib menjaga integritas. Raka adalah ASN. Kesimpulan yang tepat adalah...",["Raka wajib menjaga integritas","Raka belum tentu ASN","Integritas hanya untuk Raka","Raka tidak perlu integritas","Raka tidak perlu menjaga aturan"],0,"Jika semua anggota kelompok memiliki sifat tertentu dan Raka termasuk kelompok itu, sifat tersebut berlaku bagi Raka.","Tuliskan premis sebagai aturan umum lalu terapkan pada Raka."),
   mcq("TIU","Lengkapi pola: 3, 6, 12, 24, ...",["30","36","48","52","46"],2,"Setiap angka dikalikan dua, sehingga setelah 24 adalah 48.","Uji rasio antarangka sebelum mencoba pola lain."),
@@ -116,7 +116,7 @@ const questions = [
   mcq("TIU","Berapakah 18% dari 250?",["35","40","45","50","55"],2,"10% dari 250 adalah 25 dan 8% adalah 20; jumlahnya 45.","Pecah persentase menjadi bagian yang mudah dihitung."),
   mcq("TIU","Dua belas pegawai menyelesaikan 360 berkas dengan produktivitas sama. Berapa berkas yang diselesaikan delapan pegawai?",["180","210","240","270","300"],2,"Satu pegawai menyelesaikan 360 ÷ 12 = 30 berkas; delapan pegawai menyelesaikan 240.","Cari hasil per orang dahulu, lalu kalikan jumlah orang."),
   mcq("TIU","Perbandingan dua kelompok adalah 3 : 5 dan jumlah anggotanya 64. Banyak anggota kelompok yang lebih kecil adalah...",["18","20","24","32","40"],2,"Total bagian adalah 8; satu bagian 64 ÷ 8 = 8, sehingga kelompok kecil 3 × 8 = 24.","Jumlahkan bagian rasio sebelum menentukan nilai satu bagian."),
-  mcq("TIU","Rata-rata dari 6, 8, 10, dan 12 adalah...",["8","9","10","11","12"],1,"Jumlahnya 36 dan ada empat bilangan, sehingga rata-ratanya 9.","Jumlahkan semua nilai lalu bagi banyak data."),
+  mcq("TIU","Bacaan: Pada triwulan I, unit menyelesaikan 80% berkas tepat waktu. Pada triwulan II, jumlah berkas masuk naik 25% sementara jumlah petugas tetap. Unit mulai mengelompokkan berkas menurut jenis dan meninjau antrean setiap hari.\n\nSimpulan paling tepat adalah...",["Ketepatan waktu triwulan II pasti tetap 80%","Unit mengubah alur kerja untuk merespons kenaikan beban berkas","Jumlah petugas bertambah pada triwulan II","Semua berkas triwulan II selesai tepat waktu","Pengelompokan berkas menghapus kebutuhan meninjau antrean"],1,"Bacaan menyebut beban berkas meningkat dan unit merespons dengan pengelompokan serta tinjauan antrean; hasil akhirnya belum diberikan.","Jangan menganggap tindakan yang dilakukan sebagai bukti hasil yang belum disebut."),
   mcq("TIU","Lengkapi deret: 2, 6, 12, 20, 30, ...",["38","40","42","44","46"],2,"Selisihnya 4, 6, 8, 10; selisih berikutnya 12, sehingga suku selanjutnya 42.","Periksa selisih berurutan ketika rasio tidak tetap."),
   mcq("TIU","Nilai sebuah barang naik dari Rp80.000 menjadi Rp100.000. Persentase kenaikannya adalah...",["20%","25%","30%","35%","40%"],1,"Kenaikan Rp20.000 dibanding harga awal Rp80.000 adalah 20.000 ÷ 80.000 = 25%.","Persentase perubahan selalu dibandingkan dengan nilai awal."),
   mcq("TIU","Kendaraan menempuh 72 km dalam 1,5 jam. Kecepatan rata-ratanya adalah...",["42 km/jam","45 km/jam","48 km/jam","50 km/jam","54 km/jam"],2,"Kecepatan rata-rata adalah jarak dibagi waktu: 72 ÷ 1,5 = 48 km/jam.","Samakan satuan waktu lalu gunakan jarak ÷ waktu."),
@@ -178,6 +178,106 @@ const selectedQuestions = ["TWK", "TIU", "TKP"].flatMap(category =>
   questions.filter(question => question.category === category).slice(0, expectedCounts[category])
 );
 questions.splice(0, questions.length, ...selectedQuestions);
+
+const questionTags = {
+  TWK: [
+    ["Empat konsensus kebangsaan", "Penerapan nilai Pancasila", "Menengah"],
+    ["Empat konsensus kebangsaan", "Pengetahuan konstitusi", "Dasar"],
+    ["Bela negara", "Penerapan bela negara", "Dasar"],
+    ["Empat konsensus kebangsaan", "Makna Bhinneka Tunggal Ika", "Dasar"],
+    ["Bahasa Indonesia", "Pemahaman bacaan", "Menengah"],
+    ["Empat konsensus kebangsaan", "Sistem ketatanegaraan", "Menengah"],
+    ["Nasionalisme", "Penerapan pelayanan setara", "Dasar"],
+    ["Empat konsensus kebangsaan", "Kedaulatan rakyat", "Menengah"],
+    ["Empat konsensus kebangsaan", "Kedudukan Pancasila", "Dasar"],
+    ["Bela negara", "Pengabdian sesuai profesi", "Dasar"],
+    ["Nasionalisme", "Kepentingan umum", "Menengah"],
+    ["Integritas", "Konflik kepentingan", "Menengah"],
+    ["Integritas", "Akuntabilitas informasi", "Menengah"],
+    ["Bela negara", "Tanggung jawab saat bencana", "Menengah"],
+    ["Empat konsensus kebangsaan", "Kedudukan empat konsensus", "Menengah"],
+    ["Bahasa Indonesia", "Bahasa baku dan jelas", "Dasar"],
+    ["Nasionalisme", "Persatuan dalam keberagaman", "Menengah"],
+    ["Empat konsensus kebangsaan", "Penerapan nilai Pancasila", "Menengah"],
+    ["Empat konsensus kebangsaan", "Kedudukan UUD 1945", "Dasar"],
+    ["Empat konsensus kebangsaan", "Otonomi dalam NKRI", "Menengah"],
+    ["Nasionalisme", "Identitas nasional", "Menengah"],
+    ["Nasionalisme", "Perlakuan nondiskriminatif", "Dasar"],
+    ["Integritas", "Kejujuran informasi", "Menengah"],
+    ["Integritas", "Penanganan gratifikasi", "Menengah"],
+    ["Nasionalisme", "Dialog dan persatuan", "Menengah"],
+    ["Bahasa Indonesia", "Penyampaian informasi publik", "Dasar"],
+    ["Empat konsensus kebangsaan", "Kedaulatan menurut UUD", "Dasar"],
+    ["Bela negara", "Tanggung jawab warga negara", "Dasar"],
+    ["Empat konsensus kebangsaan", "Konstitusi dan hak warga", "Lanjut"],
+    ["Nasionalisme", "Keadilan dan partisipasi", "Menengah"]
+  ],
+  TIU: [
+    ["Verbal", "Pemahaman bacaan", "Menengah"],
+    ["Verbal", "Lawan kata", "Dasar"],
+    ["Verbal", "Silogisme", "Menengah"],
+    ["Numerik", "Deret angka", "Dasar"],
+    ["Verbal", "Penalaran perbandingan", "Dasar"],
+    ["Numerik", "Persentase dan diskon", "Dasar"],
+    ["Verbal", "Persamaan kata", "Dasar"],
+    ["Verbal", "Penalaran bersyarat", "Menengah"],
+    ["Numerik", "Deret huruf", "Menengah"],
+    ["Numerik", "Laju kerja", "Menengah"],
+    ["Verbal", "Silogisme bersyarat", "Menengah"],
+    ["Verbal", "Penalaran himpunan", "Lanjut"],
+    ["Numerik", "Deret dengan pola operasi", "Menengah"],
+    ["Verbal", "Penalaran urutan", "Menengah"],
+    ["Verbal", "Analogi fungsi", "Dasar"],
+    ["Numerik", "Persentase", "Dasar"],
+    ["Numerik", "Perbandingan senilai", "Menengah"],
+    ["Numerik", "Rasio", "Dasar"],
+    ["Verbal", "Inferensi bacaan", "Menengah"],
+    ["Numerik", "Deret selisih", "Menengah"],
+    ["Numerik", "Persentase perubahan", "Menengah"],
+    ["Numerik", "Jarak, waktu, kecepatan", "Dasar"],
+    ["Numerik", "Perbandingan pecahan", "Lanjut"],
+    ["Numerik", "Rasio campuran", "Dasar"],
+    ["Verbal", "Pola huruf", "Lanjut"],
+    ["Verbal", "Silogisme", "Menengah"],
+    ["Verbal", "Penalaran himpunan", "Menengah"],
+    ["Verbal", "Analogi fungsi", "Dasar"],
+    ["Figural", "Rotasi arah", "Dasar"],
+    ["Figural", "Transformasi bentuk", "Dasar"],
+    ["Figural", "Pola bentuk", "Menengah"],
+    ["Figural", "Matriks bentuk", "Menengah"],
+    ["Verbal", "Penalaran perbandingan", "Menengah"],
+    ["Numerik", "Rata-rata", "Dasar"],
+    ["Numerik", "Laju gabungan", "Lanjut"]
+  ]
+};
+
+// Keep these tags aligned with the selected bank order: TWK, TIU, then TKP.
+const tkpDifficulties = [
+  "Menengah", "Menengah", "Dasar", "Menengah", "Menengah",
+  "Menengah", "Lanjut", "Menengah", "Menengah", "Lanjut",
+  "Menengah", "Dasar", "Menengah", "Menengah", "Menengah",
+  "Dasar", "Menengah", "Menengah", "Menengah", "Menengah",
+  "Lanjut", "Dasar", "Menengah", "Menengah", "Lanjut",
+  "Menengah", "Dasar", "Menengah", "Menengah", "Lanjut",
+  "Menengah", "Lanjut", "Menengah", "Dasar", "Lanjut",
+  "Lanjut", "Lanjut", "Menengah", "Dasar", "Lanjut",
+  "Menengah", "Lanjut", "Menengah", "Menengah", "Menengah"
+];
+const tagIndexes = { TWK: 0, TIU: 0, TKP: 0 };
+questions.forEach(question => {
+  const index = tagIndexes[question.category]++;
+  const tag = question.category === "TKP"
+    ? [question.domain === "Anti radikalisme" ? "Anti-radikalisme" : question.domain, "Penilaian situasional", tkpDifficulties[index]]
+    : questionTags[question.category][index];
+  if (!tag) throw new Error(`Tag kisi-kisi tidak tersedia untuk ${question.category} soal ${index + 1}.`);
+  [question.area, question.format, question.difficulty] = tag;
+  question.source = "KepmenPANRB No. 674 Tahun 2026";
+  question.sourceUrl = "https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140";
+});
+if (tagIndexes.TWK !== questionTags.TWK.length || tagIndexes.TIU !== questionTags.TIU.length || tagIndexes.TKP !== tkpDifficulties.length) {
+  throw new Error("Tag kisi-kisi harus memiliki satu entri untuk setiap soal aktif.");
+}
+
 const actualCounts = questions.reduce((counts, question) => {
   counts[question.category] = (counts[question.category] || 0) + 1;
   return counts;
@@ -185,8 +285,47 @@ const actualCounts = questions.reduce((counts, question) => {
 if (questions.length !== 110 || Object.keys(expectedCounts).some(key => actualCounts[key] !== expectedCounts[key])) {
   throw new Error("Bank latihan harus berisi 30 TWK, 35 TIU, dan 45 TKP.");
 }
-if (questions.some(question => question.options.length !== 5 || question.answer < 0 || question.answer >= 5)) {
+if (questions.some(question =>
+  question.options.length !== 5 ||
+  new Set(question.options).size !== 5 ||
+  !Number.isInteger(question.answer) ||
+  question.answer < 0 ||
+  question.answer >= 5 ||
+  !question.area ||
+  !question.format ||
+  !question.difficulty ||
+  !question.source ||
+  !question.sourceUrl ||
+  !question.explanation.trim() ||
+  !question.tip.trim() ||
+  (question.category === "TKP" && (question.points.length !== 5 || new Set(question.points).size !== 5 || question.points.some(point => !Number.isInteger(point) || point < 1 || point > 5)))
+)) {
   throw new Error("Setiap soal harus memiliki lima pilihan dan kunci/model jawaban yang valid.");
+}
+const requiredAreas = {
+  TWK: ["Nasionalisme", "Integritas", "Bela negara", "Empat konsensus kebangsaan", "Bahasa Indonesia"],
+  TIU: ["Verbal", "Numerik", "Figural"],
+  TKP: ["Pelayanan publik", "Jejaring kerja", "Adaptasi TIK", "Profesionalisme", "Sosial budaya", "Anti-radikalisme"]
+};
+const minimumAreaCounts = {
+  TWK: { "Nasionalisme": 5, "Integritas": 3, "Bela negara": 3, "Empat konsensus kebangsaan": 8, "Bahasa Indonesia": 2 },
+  TIU: { "Verbal": 5, "Numerik": 10, "Figural": 4 },
+  TKP: { "Pelayanan publik": 4, "Jejaring kerja": 4, "Adaptasi TIK": 4, "Profesionalisme": 4, "Sosial budaya": 4, "Anti-radikalisme": 4 }
+};
+Object.entries(requiredAreas).forEach(([category, areas]) => {
+  const questionsInCategory = questions.filter(question => question.category === category);
+  areas.forEach(area => {
+    const areaCount = questionsInCategory.filter(question => question.area === area).length;
+    if (areaCount < minimumAreaCounts[category][area]) {
+      throw new Error(`Area ${area} tidak tercakup dalam bank ${category}.`);
+    }
+  });
+});
+if (new Set(questions.map(question => question.text.trim().toLocaleLowerCase("id-ID"))).size !== questions.length) {
+  throw new Error("Bank latihan tidak boleh memuat teks soal yang duplikat.");
+}
+if (new Set(questions.map(question => question.difficulty)).size !== 3) {
+  throw new Error("Bank latihan harus mencakup tiga tingkat kesulitan editorial.");
 }
 
 const themeToggle = document.querySelector("#themeToggle");
@@ -330,6 +469,7 @@ function renderQuestion() {
   const question = questions[currentIndex];
   document.querySelector("#questionNumber").textContent = `Soal ${currentIndex + 1} dari ${totalQuestionCount}`;
   document.querySelector("#questionCategory").textContent = question.category;
+  document.querySelector("#questionTopic").textContent = `Acuan area: ${question.area} · Bentuk latihan: ${question.format} · Tingkat: ${question.difficulty}`;
   document.querySelector("#questionText").textContent = question.text;
   const progress = document.querySelector(".progress");
   progress.setAttribute("aria-valuemax", String(totalQuestionCount));
@@ -416,6 +556,19 @@ function addReviewLine(container, label, value) {
   const heading = document.createElement("strong");
   heading.textContent = `${label}: `;
   line.append(heading, document.createTextNode(value));
+  container.appendChild(line);
+}
+
+function addReviewSource(container, question) {
+  const line = document.createElement("p");
+  const heading = document.createElement("strong");
+  heading.textContent = "Rujukan kisi-kisi: ";
+  const link = document.createElement("a");
+  link.href = question.sourceUrl;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = `${question.source} · area materi; bukan soal atau kunci resmi`;
+  line.append(heading, link);
   container.appendChild(line);
 }
 
@@ -549,8 +702,10 @@ function renderResults() {
     const status = isTkp
       ? `model TKP ${selectedIndex === null ? "· kosong · 0 poin" : `· ${question.points[selectedIndex]}/5 poin`}`
       : selectedIndex === null ? "kosong · 0 poin" : isCorrect ? "benar · 5 poin" : "perlu koreksi · 0 poin";
-    title.textContent = `Soal ${index + 1} · ${question.category}${question.domain ? ` · ${question.domain}` : ""} · ${status}`;
+    title.textContent = `Soal ${index + 1} · ${question.category} · ${question.area} · ${status}`;
     item.appendChild(title);
+    addReviewLine(item, "Tag kisi-kisi", `${question.area} · ${question.format} · Tingkat latihan ${question.difficulty}`);
+    addReviewSource(item, question);
     addReviewLine(item, "Waktu menjawab", formatTime(questionElapsedMs[index] / 1000));
     addReviewLine(item, "Jawaban Anda", selectedIndex === null ? "Belum dijawab" : question.options[selectedIndex]);
     if (isTkp) {
