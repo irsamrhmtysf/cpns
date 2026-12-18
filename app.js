@@ -794,15 +794,16 @@ function compareFormationSortText(leftRecord, rightRecord, field) {
 }
 
 function sortFormationResults(records) {
+  const sortedRecords = records.slice();
   const sortMode = formationSortOrder.value;
-  if (sortMode === "source") return records;
+  if (sortMode === "source") return sortedRecords;
 
   const textFields = {
     "agency-asc": "instansi",
     "location-asc": "lokasi_formasi",
     "job-asc": "nama_jabatan",
   };
-  records.sort((left, right) => {
+  sortedRecords.sort((left, right) => {
     let comparison = 0;
     if (sortMode === "quota-desc" || sortMode === "quota-asc") {
       const leftQuota = getFormationSortNumber(left, "jumlah");
@@ -815,7 +816,7 @@ function sortFormationResults(records) {
     }
     return comparison || formationRecordOrder.get(left) - formationRecordOrder.get(right);
   });
-  return records;
+  return sortedRecords;
 }
 
 function getFormationField(record, field) {
@@ -1074,7 +1075,7 @@ function renderFormationResults(resetCount) {
   const typeQuery = normalizeFormationText(document.querySelector("#formationTypeFilter").value);
   const jobQuery = normalizeFormationText(document.querySelector("#formationJobFilter").value);
 
-  matchingFormations = formationRecords.filter((record) =>
+  const filteredFormations = formationRecords.filter((record) =>
     (!selectedEvent || getFormationField(record, "event_id") === selectedEvent)
     && (!selectedKind || normalizeFormationText(getFormationField(record, "jenis_pengadaan")) === selectedKind)
     && (!programQuery || normalizeFormationText(getFormationField(record, "nama_pendidikan")).includes(programQuery))
@@ -1084,7 +1085,7 @@ function renderFormationResults(resetCount) {
     && (!typeQuery || normalizeFormationText(getFormationField(record, "jenis_formasi")).includes(typeQuery))
     && (!jobQuery || normalizeFormationText(getFormationField(record, "nama_jabatan")).includes(jobQuery))
   );
-  sortFormationResults(matchingFormations);
+  matchingFormations = sortFormationResults(filteredFormations);
 
   const recordsToShow = matchingFormations.slice(0, shownFormationCount).map(expandFormationRecord);
   if (selectedFormationRecord && !recordsToShow.some((record) => getFormationRecordKey(record) === getFormationRecordKey(selectedFormationRecord))) {
