@@ -751,6 +751,14 @@ const loadMoreFormations = document.querySelector("#loadMoreFormations");
 const formationSnapshotLabel = document.querySelector("#formationSnapshotLabel");
 const formationEventFilter = document.querySelector("#formationEventFilter");
 const formationKindFilter = document.querySelector("#formationKindFilter");
+const formationProgramFilter = document.querySelector("#formationProgramFilter");
+const formationProgramSuggestions = document.querySelector("#formationProgramSuggestions");
+const formationEducationLevelFilter = document.querySelector("#formationEducationLevelFilter");
+const formationResultsLayout = document.querySelector("#formationResultsLayout");
+const formationDetailBackdrop = document.querySelector("#formationDetailBackdrop");
+const formationDetailHeading = document.querySelector("#formationDetailHeading");
+const formationDetailContent = document.querySelector("#formationDetailContent");
+const closeFormationDetailButton = document.querySelector("#closeFormationDetail");
 const formationPageSize = 20;
 let formationRecords = [];
 let matchingFormations = [];
@@ -758,6 +766,11 @@ let shownFormationCount = formationPageSize;
 let formationRecordFieldIndexes = {};
 let formationStringFieldIndexes = new Set();
 let formationStringTable = [];
+let formationProgramOptions = [];
+let selectedFormationRecord = null;
+let formationDetailTrigger = null;
+let previousBodyOverflow = "";
+let formationBodyScrollLocked = false;
 
 function normalizeFormationText(value) {
   return String(value || "").normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase("id-ID");
@@ -815,8 +828,30 @@ function appendFormationDetail(parent, label, value) {
   parent.appendChild(wrapper);
 }
 
-function populateFormationDetails(details, record) {
-  if (details.dataset.loaded) return;
+function getFormationRecordKey(record) {
+  return `${record.event_id || ""}:${record.id || ""}`;
+}
+
+function renderSelectedFormationDetails(record) {
+  formationDetailHeading.textContent = record.nama_jabatan || "Nama jabatan tidak dicantumkan";
+  formationDetailContent.replaceChildren();
+
+  const identity = document.createElement("div");
+  identity.className = "formation-detail-identity";
+  appendFormationText(identity, "p", "formation-agency", record.instansi || "Instansi tidak dicantumkan");
+  const tags = document.createElement("div");
+  tags.className = "formation-tags";
+  [record.nama_event, record.jenis_pengadaan, record.jenis_formasi].filter(Boolean).forEach((value) => {
+    appendFormationText(tags, "span", "formation-tag", value);
+  });
+  identity.appendChild(tags);
+  const quota = document.createElement("p");
+  quota.className = "formation-detail-quota";
+  appendFormationText(quota, "strong", "", formatFormationNumber(record.jumlah));
+  quota.appendChild(document.createTextNode(" kebutuhan"));
+  identity.appendChild(quota);
+  formationDetailContent.appendChild(identity);
+
   const detailGrid = document.createElement("dl");
   detailGrid.className = "formation-detail-grid";
   appendFormationDetail(detailGrid, "Lokasi penempatan", record.lokasi_formasi);
@@ -857,7 +892,7 @@ function populateFormationDetails(details, record) {
     appendFormationText(requirementSection, "dd", "", "Tidak ada rincian persyaratan pada rekaman snapshot.");
   }
   detailGrid.appendChild(requirementSection);
-  details.appendChild(detailGrid);
+  formationDetailContent.appendChild(detailGrid);
 
   const footer = document.createElement("div");
   footer.className = "formation-card-footer";
@@ -869,13 +904,78 @@ function populateFormationDetails(details, record) {
   sourceLink.rel = "noopener noreferrer";
   sourceLink.textContent = "Verifikasi di SSCASN ↗";
   footer.appendChild(sourceLink);
-  details.appendChild(footer);
-  details.dataset.loaded = "true";
+  formationDetailContent.appendChild(footer);
+}
+
+function isMobileFormationDetail() {
+  return window.matchMedia("(max-width: 760px)").matches;
+}
+
+function updateFormationDetailPresentation() {
+  const mobile = isMobileFormationDetail();
+  const open = Boolean(selectedFormationRecord);
+  const modal = mobile && open;
+  formationDetailBackdrop.classList.toggle("is-open", modal);
+  formationDetailBackdrop.setAttribute("aria-hidden", mobile && !open ? "true" : "false");
+  formationDetailBackdrop.setAttribute("role", modal ? "dialog" : "region");
+  if (modal) {
+    formationDetailBackdrop.setAttribute("aria-modal", "true");
+    if (!formationBodyScrollLocked) {
+      previousBodyOverflow = document.body.style.overflow;
+      formationBodyScrollLocked = true;
+    }
+    document.body.style.overflow = "hidden";
+  } else {
+    formationDetailBackdrop.removeAttribute("aria-modal");
+    if (formationBodyScrollLocked) {
+      document.body.style.overflow = previousBodyOverflow;
+      previousBodyOverflow = "";
+      formationBodyScrollLocked = false;
+    }
+  }
+}
+
+function openFormationDetail(record, trigger) {
+  selectedFormationRecord = record;
+  formationDetailTrigger = trigger;
+  renderSelectedFormationDetails(record);
+  updateFormationDetailPresentation();
+  formationDetailHeading.focus();
+}
+
+function closeFormationDetail(restoreFocus) {
+  if (!selectedFormationRecord) return;
+  const trigger = formationDetailTrigger;
+  selectedFormationRecord = null;
+  formationDetailTrigger = null;
+  formationDetailHeading.textContent = "Pilih formasi";
+  formationDetailContent.replaceChildren();
+  appendFormationText(formationDetailContent, "p", "formation-detail-placeholder", "Pilih hasil di daftar untuk melihat seluruh rincian dan persyaratan formasi.");
+  document.querySelectorAll(".formation-card[aria-expanded='true']").forEach((card) => {
+    card.setAttribute("aria-expanded", "false");
+    card.classList.remove("selected");
+  });
+  updateFormationDetailPresentation();
+  if (restoreFocus && trigger && trigger.isConnected) trigger.focus();
 }
 
 function createFormationCard(record) {
   const card = document.createElement("article");
   card.className = "formation-card";
+  card.setAttribute("role", "button");
+  card.setAttribute("tabindex", "0");
+  card.setAttribute("aria-controls", "formationDetailPanel");
+  card.setAttribute("aria-expanded", selectedFormationRecord && getFormationRecordKey(selectedFormationRecord) === getFormationRecordKey(record) ? "true" : "false");
+  if (card.getAttribute("aria-expanded") === "true") card.classList.add("selected");
+  card.setAttribute("aria-label", `Lihat rincian ${record.nama_jabatan || "formasi"} di ${record.instansi || "instansi tidak dicantumkan"}, ${formatFormationNumber(record.jumlah)} kebutuhan`);
+  const selectRecord = () => openFormationDetail(record, card);
+  card.addEventListener("click", selectRecord);
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      selectRecord();
+    }
+  });
 
   const header = document.createElement("div");
   header.className = "formation-card-top";
@@ -904,23 +1004,29 @@ function createFormationCard(record) {
   } else {
     appendFormationText(card, "p", "formation-card-education", "Kualifikasi pendidikan: tidak dicantumkan pada data formasi.");
   }
-
-  const details = document.createElement("details");
-  const summary = document.createElement("summary");
-  summary.textContent = "Lihat detail formasi";
-  details.appendChild(summary);
-  details.addEventListener("toggle", () => {
-    if (details.open) populateFormationDetails(details, record);
-  });
-  card.appendChild(details);
   return card;
+}
+
+function updateFormationProgramSuggestions(query) {
+  const normalizedQuery = normalizeFormationText(query);
+  formationProgramSuggestions.replaceChildren();
+  if (normalizedQuery.length < 2) return;
+  formationProgramOptions
+    .filter((program) => normalizeFormationText(program).includes(normalizedQuery))
+    .slice(0, 12)
+    .forEach((program) => {
+      const option = document.createElement("option");
+      option.value = program;
+      formationProgramSuggestions.appendChild(option);
+    });
 }
 
 function renderFormationResults(resetCount) {
   if (resetCount) shownFormationCount = formationPageSize;
   const selectedEvent = formationEventFilter.value;
   const selectedKind = formationKindFilter.value;
-  const programQuery = normalizeFormationText(document.querySelector("#formationProgramFilter").value);
+  const programQuery = normalizeFormationText(formationProgramFilter.value);
+  const educationLevelQuery = normalizeFormationText(formationEducationLevelFilter.value);
   const agencyQuery = normalizeFormationText(document.querySelector("#formationAgencyFilter").value);
   const locationQuery = normalizeFormationText(document.querySelector("#formationLocationFilter").value);
   const typeQuery = normalizeFormationText(document.querySelector("#formationTypeFilter").value);
@@ -930,6 +1036,7 @@ function renderFormationResults(resetCount) {
     (!selectedEvent || getFormationField(record, "event_id") === selectedEvent)
     && (!selectedKind || normalizeFormationText(getFormationField(record, "jenis_pengadaan")) === selectedKind)
     && (!programQuery || normalizeFormationText(getFormationField(record, "nama_pendidikan")).includes(programQuery))
+    && (!educationLevelQuery || normalizeFormationText(getFormationField(record, "group_pendidikan")).includes(educationLevelQuery))
     && (!agencyQuery || normalizeFormationText(getFormationField(record, "instansi")).includes(agencyQuery))
     && (!locationQuery || normalizeFormationText(getFormationField(record, "lokasi_formasi")).includes(locationQuery))
     && (!typeQuery || normalizeFormationText(getFormationField(record, "jenis_formasi")).includes(typeQuery))
@@ -937,6 +1044,9 @@ function renderFormationResults(resetCount) {
   );
 
   const recordsToShow = matchingFormations.slice(0, shownFormationCount).map(expandFormationRecord);
+  if (selectedFormationRecord && !recordsToShow.some((record) => getFormationRecordKey(record) === getFormationRecordKey(selectedFormationRecord))) {
+    closeFormationDetail(false);
+  }
   const fragment = document.createDocumentFragment();
   recordsToShow.forEach((record) => fragment.appendChild(createFormationCard(record)));
   formationResults.replaceChildren(fragment);
@@ -961,6 +1071,26 @@ function populateFormationFilters(events, records) {
       option.textContent = kind;
       formationKindFilter.appendChild(option);
     });
+  formationProgramOptions = [...new Set(records
+    .map((record) => getFormationField(record, "nama_pendidikan"))
+    .filter(Boolean)
+    .flatMap((value) => value.split(/\s*[|;,]\s*/))
+    .map((value) => value.trim())
+    .filter(Boolean))]
+    .sort((left, right) => left.localeCompare(right, "id"));
+  const educationLevels = [...new Set(records
+    .map((record) => getFormationField(record, "group_pendidikan"))
+    .filter(Boolean)
+    .flatMap((value) => value.split(/\s*[|;,]\s*/))
+    .map((value) => value.trim())
+    .filter(Boolean))]
+    .sort((left, right) => left.localeCompare(right, "id"));
+  educationLevels.forEach((level) => {
+    const option = document.createElement("option");
+    option.value = normalizeFormationText(level);
+    option.textContent = level;
+    formationEducationLevelFilter.appendChild(option);
+  });
 }
 
 async function loadFormationSnapshot() {
@@ -998,13 +1128,42 @@ async function loadFormationSnapshot() {
   renderFormationResults(true);
 }
 
-formationFilters.addEventListener("input", () => renderFormationResults(true));
+formationFilters.addEventListener("input", (event) => {
+  if (event.target === formationProgramFilter) updateFormationProgramSuggestions(formationProgramFilter.value);
+  renderFormationResults(true);
+});
 formationFilters.addEventListener("change", () => renderFormationResults(true));
 formationFilters.addEventListener("reset", () => window.setTimeout(() => renderFormationResults(true), 0));
 loadMoreFormations.addEventListener("click", () => {
   shownFormationCount += formationPageSize;
   renderFormationResults(false);
 });
+closeFormationDetailButton.addEventListener("click", () => closeFormationDetail(true));
+formationDetailBackdrop.addEventListener("click", (event) => {
+  if (event.target === formationDetailBackdrop && isMobileFormationDetail()) closeFormationDetail(true);
+});
+document.addEventListener("keydown", (event) => {
+  if (!selectedFormationRecord) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeFormationDetail(true);
+    return;
+  }
+  if (event.key !== "Tab" || !isMobileFormationDetail()) return;
+  const focusable = [...formationDetailBackdrop.querySelectorAll("button:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])")];
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+window.addEventListener("resize", updateFormationDetailPresentation);
+updateFormationDetailPresentation();
 
 loadFormationSnapshot().catch((error) => {
   formationSnapshotLabel.textContent = "Data formasi tidak dapat dimuat.";

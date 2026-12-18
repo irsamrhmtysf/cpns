@@ -36,6 +36,16 @@
         <span id="formationSnapshotNotice">Data lowongan berubah. Selalu cocokkan rincian dan ketersediaan terbaru pada portal SSCASN.</span>
       </div>
       <form class="formation-filters" id="formationFilters">
+        <div class="formation-field formation-major-field">
+          <label for="formationProgramFilter">Program studi / pendidikan</label>
+          <input id="formationProgramFilter" type="search" list="formationProgramSuggestions" maxlength="120" placeholder="Ketik jurusan, misalnya Administrasi Publik">
+          <datalist id="formationProgramSuggestions"></datalist>
+          <span class="formation-field-help">Mulai dari jurusan; pilih saran atau ketik nama prodi. Filter mencocokkan kualifikasi pendidikan pada data BKN.</span>
+        </div>
+        <div class="formation-field formation-level-field">
+          <label for="formationEducationLevelFilter">Jenjang pendidikan</label>
+          <select id="formationEducationLevelFilter"><option value="">Semua jenjang</option></select>
+        </div>
         <div class="formation-field">
           <label for="formationEventFilter">Seleksi</label>
           <select id="formationEventFilter"><option value="">Semua seleksi 2026</option></select>
@@ -43,10 +53,6 @@
         <div class="formation-field">
           <label for="formationKindFilter">Jenis pengadaan</label>
           <select id="formationKindFilter"><option value="">Semua jenis</option></select>
-        </div>
-        <div class="formation-field">
-          <label for="formationProgramFilter">Program studi / pendidikan</label>
-          <input id="formationProgramFilter" type="search" maxlength="120" placeholder="Contoh: Administrasi Publik">
         </div>
         <div class="formation-field">
           <label for="formationAgencyFilter">Instansi</label>
@@ -70,9 +76,24 @@
         <p id="formationResultsSummary" role="status" aria-live="polite">Memuat daftar formasi resmi...</p>
         <span>Data tersimpan lokal di halaman; pencarian tidak mengirim kriteria.</span>
       </div>
-      <div class="formation-results" id="formationResults" aria-label="Hasil pencarian formasi"></div>
-      <p class="formation-empty" id="formationEmpty" hidden>Tidak ada formasi yang cocok. Coba ubah atau hapus sebagian filter.</p>
-      <button class="nav formation-load-more" id="loadMoreFormations" type="button" hidden>Muat formasi berikutnya</button>
+      <div class="formation-results-layout" id="formationResultsLayout">
+        <div class="formation-list-column">
+          <div class="formation-results" id="formationResults" aria-label="Hasil pencarian formasi"></div>
+          <p class="formation-empty" id="formationEmpty" hidden>Tidak ada formasi yang cocok. Coba ubah atau hapus sebagian filter.</p>
+          <button class="nav formation-load-more" id="loadMoreFormations" type="button" hidden>Muat formasi berikutnya</button>
+        </div>
+        <div class="formation-detail-backdrop" id="formationDetailBackdrop" aria-hidden="false">
+          <aside class="formation-detail-panel" id="formationDetailPanel" role="region" aria-labelledby="formationDetailHeading" tabindex="-1">
+            <div class="formation-detail-panel-header">
+              <div><span class="kicker">RINCIAN FORMASI</span><h3 id="formationDetailHeading" tabindex="-1">Pilih formasi</h3></div>
+              <button class="formation-detail-close" id="closeFormationDetail" type="button" aria-label="Tutup rincian formasi">Tutup</button>
+            </div>
+            <div class="formation-detail-content" id="formationDetailContent">
+              <p class="formation-detail-placeholder">Pilih hasil di daftar untuk melihat seluruh rincian dan persyaratan formasi.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
       <p class="formation-source-footnote">Snapshot diambil dari <a href="https://api-rekrutmen.bkn.go.id/portal/api/event" target="_blank" rel="noopener noreferrer">API resmi BKN</a> dan daftar formasi SSCASN. Ini bukan feed langsung; tanggal pembaruan tertera di atas. Persyaratan dan status terkini hanya dapat dipastikan pada sumber resmi.</p>
     </section>
     <section class="test-section" id="simulasi">
