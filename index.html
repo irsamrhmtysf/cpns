@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7f8">
-  <meta name="description" content="Simulasi latihan SKD CPNS 2026 dengan koreksi dan pembahasan, serta penyiap kriteria pencarian formasi dari portal resmi SSCASN.">
+  <meta name="description" content="Simulasi latihan SKD CPNS 2026 dengan koreksi dan pembahasan, serta pencarian snapshot formasi resmi BKN yang dapat difilter.">
   <title>Tryout CPNS 2026</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -27,55 +27,53 @@
       </div>
     </section>
     <section class="formation-section" id="formasi" aria-labelledby="formationTitle">
-      <div class="formation-panel">
-        <div class="formation-info">
-          <span class="kicker">PENCARIAN FORMASI · SUMBER RESMI</span>
-          <h2 id="formationTitle">Cari formasi CPNS 2026</h2>
-          <p>Siapkan kriteria berdasarkan program studi, instansi, lokasi, atau jenis formasi, lalu gunakan filter langsung pada portal SSCASN.</p>
-          <div class="formation-source-note">
-            <strong>Data lowongan hanya tersedia di SSCASN.</strong>
-            Situs ini tidak menyalin atau menyimpan daftar formasi. Pilih event 2026 yang sesuai di portal agar hasil, syarat, dan ketersediaan tetap bersumber langsung dari BKN.
-          </div>
-          <a class="formation-official-link" href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer">Buka daftar formasi resmi SSCASN <span aria-hidden="true">↗</span></a>
-        </div>
-        <form class="formation-form" id="formationSearchForm">
-          <div class="formation-field">
-            <label for="formationProgram">Program studi / nama pendidikan <span>Wajib</span></label>
-            <input id="formationProgram" name="program" type="search" maxlength="120" placeholder="Contoh: Administrasi Publik" required>
-          </div>
-          <div class="formation-field-grid">
-            <div class="formation-field">
-              <label for="formationAgency">Instansi <span>Opsional</span></label>
-              <input id="formationAgency" name="agency" type="text" maxlength="120" placeholder="Nama kementerian/lembaga">
-            </div>
-            <div class="formation-field">
-              <label for="formationLocation">Lokasi formasi <span>Opsional</span></label>
-              <input id="formationLocation" name="location" type="text" maxlength="120" placeholder="Provinsi atau kabupaten/kota">
-            </div>
-            <div class="formation-field formation-field-wide">
-              <label for="formationType">Jenis formasi <span>Opsional</span></label>
-              <input id="formationType" name="type" type="text" maxlength="120" placeholder="Gunakan istilah yang tercantum di SSCASN">
-            </div>
-          </div>
-          <button class="primary" type="submit">Siapkan kriteria <span aria-hidden="true">→</span></button>
-          <p class="formation-privacy">Kriteria hanya diproses di halaman ini; tidak dikirim atau disimpan.</p>
-        </form>
+      <div class="formation-heading">
+        <div><span class="kicker">DATA FORMASI DARI BKN</span><h2 id="formationTitle">Temukan formasi 2026</h2></div>
+        <a class="formation-official-link" href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer">Verifikasi di SSCASN <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="formation-result" id="formationSearchResult" hidden>
-        <div>
-          <h3 id="formationResultTitle" tabindex="-1">Kriteria pencarian siap</h3>
-          <p>Salin ringkasan ini, lalu masukkan ke filter yang tersedia pada daftar formasi SSCASN.</p>
-        </div>
-        <div class="formation-result-actions">
-          <label class="sr-only" for="formationSearchSummary">Ringkasan kriteria pencarian</label>
-          <textarea id="formationSearchSummary" rows="4" readonly></textarea>
-          <div class="formation-result-buttons">
-            <button class="nav" id="copyFormationCriteria" type="button">Salin kriteria</button>
-            <a class="primary" href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer">Buka SSCASN <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="formation-copy-status" id="formationCopyStatus" role="status" aria-live="polite"></p>
-        </div>
+      <div class="formation-data-status" id="formationDataStatus" role="status" aria-live="polite">
+        <strong id="formationSnapshotLabel">Menyiapkan data formasi...</strong>
+        <span id="formationSnapshotNotice">Data lowongan berubah. Selalu cocokkan rincian dan ketersediaan terbaru pada portal SSCASN.</span>
       </div>
+      <form class="formation-filters" id="formationFilters">
+        <div class="formation-field">
+          <label for="formationEventFilter">Seleksi</label>
+          <select id="formationEventFilter"><option value="">Semua seleksi 2026</option></select>
+        </div>
+        <div class="formation-field">
+          <label for="formationKindFilter">Jenis pengadaan</label>
+          <select id="formationKindFilter"><option value="">Semua jenis</option></select>
+        </div>
+        <div class="formation-field">
+          <label for="formationProgramFilter">Program studi / pendidikan</label>
+          <input id="formationProgramFilter" type="search" maxlength="120" placeholder="Contoh: Administrasi Publik">
+        </div>
+        <div class="formation-field">
+          <label for="formationAgencyFilter">Instansi</label>
+          <input id="formationAgencyFilter" type="search" maxlength="120" placeholder="Cari nama instansi">
+        </div>
+        <div class="formation-field">
+          <label for="formationLocationFilter">Lokasi penempatan</label>
+          <input id="formationLocationFilter" type="search" maxlength="120" placeholder="Provinsi, kabupaten, kota">
+        </div>
+        <div class="formation-field">
+          <label for="formationTypeFilter">Jenis formasi</label>
+          <input id="formationTypeFilter" type="search" maxlength="120" placeholder="Contoh: UMUM">
+        </div>
+        <div class="formation-field formation-field-wide">
+          <label for="formationJobFilter">Jabatan</label>
+          <input id="formationJobFilter" type="search" maxlength="120" placeholder="Cari nama jabatan">
+        </div>
+        <button class="nav formation-clear" id="clearFormationFilters" type="reset">Hapus filter</button>
+      </form>
+      <div class="formation-results-heading">
+        <p id="formationResultsSummary" role="status" aria-live="polite">Memuat daftar formasi resmi...</p>
+        <span>Data tersimpan lokal di halaman; pencarian tidak mengirim kriteria.</span>
+      </div>
+      <div class="formation-results" id="formationResults" aria-label="Hasil pencarian formasi"></div>
+      <p class="formation-empty" id="formationEmpty" hidden>Tidak ada formasi yang cocok. Coba ubah atau hapus sebagian filter.</p>
+      <button class="nav formation-load-more" id="loadMoreFormations" type="button" hidden>Muat formasi berikutnya</button>
+      <p class="formation-source-footnote">Snapshot diambil dari <a href="https://api-rekrutmen.bkn.go.id/portal/api/event" target="_blank" rel="noopener noreferrer">API resmi BKN</a> dan daftar formasi SSCASN. Ini bukan feed langsung; tanggal pembaruan tertera di atas. Persyaratan dan status terkini hanya dapat dipastikan pada sumber resmi.</p>
     </section>
     <section class="test-section" id="simulasi">
       <div class="section-heading">
@@ -161,11 +159,12 @@
         <a href="https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/" target="_blank" rel="noopener noreferrer"><strong>Berita BKN · 25 November 2026</strong><span>Pendaftaran, administrasi, dan rencana SKD/SKB Januari–Maret 2027</span><i aria-hidden="true">↗</i></a>
         <a href="https://www.bkn.go.id/bkn-tegaskan-tidak-ada-bimbel-cpns-yang-terkait-dengan-bkn-jangan-percaya-janji-kelulusan/" target="_blank" rel="noopener noreferrer"><strong>Berita BKN · 15 Desember 2026</strong><span>BKN menyatakan simulasi CAT resminya tersedia di cat.bkn.go.id; tryout ini independen</span><i aria-hidden="true">↗</i></a>
         <a href="https://cat.bkn.go.id/simulasi" target="_blank" rel="noopener noreferrer"><strong>Simulasi CAT resmi BKN</strong><span>Perlu akun; halaman simulasi meminta login atau pendaftaran</span><i aria-hidden="true">↗</i></a>
-        <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer"><strong>Daftar formasi resmi SSCASN</strong><span>Filter formasi dan kriteria terbaru, langsung dari portal BKN</span><i aria-hidden="true">↗</i></a>
+        <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer"><strong>Daftar formasi resmi SSCASN</strong><span>Verifikasi formasi, persyaratan, dan ketersediaan terbaru pada portal BKN</span><i aria-hidden="true">↗</i></a>
       </div>
     </section>
   </main>
   <footer><a class="brand" href="#beranda"><strong>CPNS <span>2026</span></strong></a><p>Latihan mandiri; tidak berafiliasi dengan instansi pemerintah. Tidak perlu akun dan tidak mengumpulkan data pribadi.</p></footer>
+  <script src="formation-snapshot.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

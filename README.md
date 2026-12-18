@@ -22,9 +22,11 @@ Hasil menampilkan skor persentase dan kategori, jawaban pengguna, koreksi, pemba
 
 ## Pencarian formasi
 
-Bagian “Cari formasi CPNS 2026” membantu menyiapkan kata kunci program studi, instansi, lokasi, dan jenis formasi. Kriteria dibuat di browser, tidak dikirim atau disimpan, dan dapat disalin untuk dimasukkan pada filter di [daftar formasi SSCASN](https://sscasn.bkn.go.id/daftar-formasi/). Hasil, persyaratan, dan ketersediaan lowongan harus diperiksa langsung di sana; situs ini tidak menyajikan salinan data atau jumlah lowongan.
+Pencarian interaktif memfilter data formasi 2026 dari API resmi SSCASN/BKN menurut event seleksi, CPNS/PPPK, program studi, instansi, lokasi, jenis formasi, dan jabatan. Kartu hasil memuat jumlah kebutuhan, pendidikan, uraian tugas, rentang usia/penghasilan bila tersedia, persyaratan, dan ID rekaman. Nilai yang tidak disediakan sumber ditandai “Tidak dicantumkan”; filter bekerja lokal di browser dan tidak mengirim kriteria.
 
-Pencarian langsung di situs ini tidak tersedia karena SSCASN melarang pemuatan halamannya di dalam iframe (`X-Frame-Options: DENY`), sementara endpoint formasi BKN membatasi akses lintas-origin. Situs ini tidak memakai proxy, cache salinan data, atau perkiraan formasi. Data dan pembaruan terbaru tersedia pada portal resmi saat dibuka.
+Snapshot yang disertakan diambil **18 Desember 2026 pukul 18.14 WIB**: 30.695 rekaman dari tiga event resmi (28.683 Seleksi CASN Nasional, 258 Guru Agama Sekolah Rakyat, 1.754 Sekolah Rakyat). Angka tersebut adalah jumlah rekaman, bukan jumlah total lowongan. Data merupakan **snapshot bertanggal**, bukan feed langsung: API formasi hanya mengizinkan permintaan browser dari origin SSCASN dan halaman SSCASN menolak iframe. Header dan setiap hasil menaut ke [daftar formasi resmi SSCASN](https://sscasn.bkn.go.id/daftar-formasi/) untuk memeriksa perubahan, syarat, dan ketersediaan terkini. Snapshot dapat kedaluwarsa; tanggal pembaruan selalu ditampilkan.
+
+Untuk memperbarui snapshot secara sengaja dari API BKN yang sama, jalankan `python scripts/update_formasi_snapshot.py`. Skrip meminta event 2026 dan seluruh rekaman terkait langsung dari `api-rekrutmen.bkn.go.id`, memvalidasi respons, lalu menulis snapshot terkompresi ke `formation-snapshot.js`; tidak memakai proxy atau sumber pihak ketiga. Periksa tanggal/data yang dihasilkan sebelum menerbitkan pembaruan.
 
 ## Status dan sumber yang diperiksa
 
@@ -35,7 +37,7 @@ Informasi resmi SKD ditinjau pada **16 Desember 2026**; halaman formasi SSCASN d
 - [Berita BKN, 25 November 2026: jadwal seleksi CASN 2026–2027](https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/) — mengumumkan pendaftaran mulai 27 November 2026, seleksi administrasi pada minggu pertama Desember, serta SKD/SKB yang **direncanakan** Januari–Maret 2027. Rencana bukan pengganti jadwal/penyesuaian resmi terbaru.
 - [Berita BKN, 15 Desember 2026: peringatan tentang bimbel dan janji kelulusan](https://www.bkn.go.id/bkn-tegaskan-tidak-ada-bimbel-cpns-yang-terkait-dengan-bkn-jangan-percaya-janji-kelulusan/) — menyatakan simulasi CAT resmi BKN tersedia di [cat.bkn.go.id](https://cat.bkn.go.id/) serta menegaskan tryout tidak berafiliasi dengan BKN. Saat diperiksa, simulasi BKN meminta login atau pendaftaran; akun tidak diperlukan untuk menggunakan situs latihan ini.
 - [Portal SSCASN BKN](https://sscasn.bkn.go.id/) — kanal seleksi dan informasi. Saat diperiksa, halaman [Dasar Hukum SSCASN](https://sscasn.bkn.go.id/dasar-hukum) menampilkan “Belum ada dasar hukum untuk seleksi ini”; karena itu aturan SKD di atas dirujuk langsung ke keputusan JDIH yang berstatus berlaku.
-- [Daftar formasi SSCASN](https://sscasn.bkn.go.id/daftar-formasi/) — filter dan data formasi yang berubah secara langsung; situs latihan menautkan ke sumber ini dan tidak menyalin daftar lowongan.
+- [Daftar formasi SSCASN](https://sscasn.bkn.go.id/daftar-formasi/) — verifikasi resmi dan daftar lowongan terkini; situs latihan memakai snapshot bertanggal dari API BKN.
 
 Jadwal BKN yang diumumkan 25 November menyebut SKD/SKB **direncanakan** Januari–Maret 2027. Jadwal sesi per peserta/instansi dan perubahan setelah pengumuman tersebut harus dicek pada SSCASN atau pengumuman instansi. Dokumen SKD menetapkan cakupan dan parameter, tetapi tidak menetapkan soal latihan orisinal situs ini atau kunci jawaban per soal. Situs latihan ini independen; simulasi CAT resmi BKN adalah layanan terpisah yang saat diperiksa meminta akun.
 

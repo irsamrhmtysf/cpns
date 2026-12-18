@@ -743,58 +743,272 @@ document.querySelector("#backToSetup").addEventListener("click", () => {
   setupPanel.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 
-const formationSearchForm = document.querySelector("#formationSearchForm");
-const formationSearchResult = document.querySelector("#formationSearchResult");
-const formationSearchSummary = document.querySelector("#formationSearchSummary");
-const formationCopyStatus = document.querySelector("#formationCopyStatus");
-const formationProgram = document.querySelector("#formationProgram");
+const formationFilters = document.querySelector("#formationFilters");
+const formationResults = document.querySelector("#formationResults");
+const formationResultsSummary = document.querySelector("#formationResultsSummary");
+const formationEmpty = document.querySelector("#formationEmpty");
+const loadMoreFormations = document.querySelector("#loadMoreFormations");
+const formationSnapshotLabel = document.querySelector("#formationSnapshotLabel");
+const formationEventFilter = document.querySelector("#formationEventFilter");
+const formationKindFilter = document.querySelector("#formationKindFilter");
+const formationPageSize = 20;
+let formationRecords = [];
+let matchingFormations = [];
+let shownFormationCount = formationPageSize;
+let formationRecordFieldIndexes = {};
+let formationStringFieldIndexes = new Set();
+let formationStringTable = [];
 
-formationProgram.addEventListener("input", () => {
-  formationProgram.setCustomValidity(formationProgram.value.trim() ? "" : "Masukkan program studi atau nama pendidikan.");
-});
+function normalizeFormationText(value) {
+  return String(value || "").normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase("id-ID");
+}
 
-formationSearchForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const formData = new FormData(formationSearchForm);
-  const criteria = [
-    "Pencarian formasi CPNS 2026",
-    "Event seleksi: pilih event CPNS 2026 yang sesuai di SSCASN",
-    `Program studi / nama pendidikan: ${formData.get("program").trim()}`
-  ];
+function getFormationField(record, field) {
+  const index = formationRecordFieldIndexes[field];
+  if (index == null) return null;
+  const value = record[index];
+  return formationStringFieldIndexes.has(index) && value != null ? formationStringTable[value] : value;
+}
 
-  [
-    ["Instansi", "agency"],
-    ["Lokasi formasi", "location"],
-    ["Jenis formasi", "type"]
-  ].forEach(([label, name]) => {
-    const value = formData.get(name).trim();
-    if (value) criteria.push(`${label}: ${value}`);
+function expandFormationRecord(record) {
+  const expanded = {};
+  Object.entries(formationRecordFieldIndexes).forEach(([field, index]) => {
+    if (field !== "persyaratan") {
+      const value = record[index];
+      expanded[field] = formationStringFieldIndexes.has(index) && value != null ? formationStringTable[value] : value;
+    }
   });
+  const requirementIndex = formationRecordFieldIndexes.persyaratan;
+  expanded.persyaratan = (record[requirementIndex] || []).map(([nameIndex, mandatory, formationTypeIndex]) => ({
+    nama: nameIndex == null ? null : formationStringTable[nameIndex],
+    mandatory,
+    jenis_formasi_nama: formationTypeIndex == null ? null : formationStringTable[formationTypeIndex],
+  }));
+  return expanded;
+}
 
-  formationSearchSummary.value = criteria.join("\n");
-  formationCopyStatus.textContent = "";
-  formationSearchResult.hidden = false;
-  document.querySelector("#formationResultTitle").focus();
+function formatFormationNumber(value) {
+  return value != null && value !== "" && Number.isFinite(Number(value))
+    ? new Intl.NumberFormat("id-ID").format(Number(value))
+    : "Tidak dicantumkan";
+}
+
+function formatFormationCurrency(value) {
+  return value != null && value !== "" && Number.isFinite(Number(value))
+    ? new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(value))
+    : "Tidak dicantumkan pada data formasi";
+}
+
+function appendFormationText(parent, tagName, className, text) {
+  const element = document.createElement(tagName);
+  if (className) element.className = className;
+  element.textContent = text;
+  parent.appendChild(element);
+  return element;
+}
+
+function appendFormationDetail(parent, label, value) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "formation-detail";
+  appendFormationText(wrapper, "dt", "", label);
+  appendFormationText(wrapper, "dd", "", value != null && value !== "" ? value : "Tidak dicantumkan pada data formasi.");
+  parent.appendChild(wrapper);
+}
+
+function populateFormationDetails(details, record) {
+  if (details.dataset.loaded) return;
+  const detailGrid = document.createElement("dl");
+  detailGrid.className = "formation-detail-grid";
+  appendFormationDetail(detailGrid, "Lokasi penempatan", record.lokasi_formasi);
+  appendFormationDetail(detailGrid, "Program pendidikan", record.nama_pendidikan);
+  appendFormationDetail(detailGrid, "Kelompok pendidikan", record.group_pendidikan);
+  appendFormationDetail(detailGrid, "Deskripsi pekerjaan", record.jobdesc);
+  appendFormationDetail(detailGrid, "Rentang usia", record.usia_min != null || record.usia_max != null
+    ? `${record.usia_min ?? "Tidak dicantumkan"}–${record.usia_max ?? "Tidak dicantumkan"} tahun`
+    : null);
+  appendFormationDetail(detailGrid, "Kisaran penghasilan yang tercantum", record.penghasilan_min != null || record.penghasilan_max != null
+    ? `${formatFormationCurrency(record.penghasilan_min)} – ${formatFormationCurrency(record.penghasilan_max)}`
+    : null);
+  appendFormationDetail(detailGrid, "Kebutuhan disabilitas", record.is_disabilitas === "1" || record.is_disabilitas === 1 ? "Ya" : record.is_disabilitas === "0" || record.is_disabilitas === 0 ? "Tidak" : null);
+  appendFormationDetail(detailGrid, "Persyaratan STR", record.is_butuh_str === "1" || record.is_butuh_str === 1 ? "Dibutuhkan" : record.is_butuh_str === "0" || record.is_butuh_str === 0 ? "Tidak dibutuhkan" : null);
+
+  const requirements = Array.isArray(record.persyaratan) ? record.persyaratan : [];
+  const requirementSection = document.createElement("div");
+  requirementSection.className = "formation-detail";
+  appendFormationText(requirementSection, "dt", "", `Persyaratan administrasi (${requirements.length})`);
+  if (requirements.length) {
+    const list = document.createElement("ul");
+    list.className = "formation-requirements";
+    requirements.forEach((requirement) => {
+      const item = document.createElement("li");
+      item.textContent = requirement.nama || "Persyaratan tanpa keterangan";
+      if (requirement.mandatory === 1 || requirement.mandatory === "1") {
+        item.appendChild(document.createTextNode(" (wajib)"));
+      } else if (requirement.mandatory === 0 || requirement.mandatory === "0") {
+        item.appendChild(document.createTextNode(" (opsional)"));
+      }
+      if (requirement.jenis_formasi_nama) {
+        item.appendChild(document.createTextNode(` — ${requirement.jenis_formasi_nama}`));
+      }
+      list.appendChild(item);
+    });
+    requirementSection.appendChild(list);
+  } else {
+    appendFormationText(requirementSection, "dd", "", "Tidak ada rincian persyaratan pada rekaman snapshot.");
+  }
+  detailGrid.appendChild(requirementSection);
+  details.appendChild(detailGrid);
+
+  const footer = document.createElement("div");
+  footer.className = "formation-card-footer";
+  appendFormationText(footer, "span", "formation-record-id", `ID formasi: ${record.id || "Tidak tersedia"}`);
+  const sourceLink = document.createElement("a");
+  sourceLink.className = "formation-record-link";
+  sourceLink.href = "https://sscasn.bkn.go.id/daftar-formasi/";
+  sourceLink.target = "_blank";
+  sourceLink.rel = "noopener noreferrer";
+  sourceLink.textContent = "Verifikasi di SSCASN ↗";
+  footer.appendChild(sourceLink);
+  details.appendChild(footer);
+  details.dataset.loaded = "true";
+}
+
+function createFormationCard(record) {
+  const card = document.createElement("article");
+  card.className = "formation-card";
+
+  const header = document.createElement("div");
+  header.className = "formation-card-top";
+  const heading = document.createElement("div");
+  appendFormationText(heading, "h3", "", record.nama_jabatan || "Nama jabatan tidak dicantumkan");
+  appendFormationText(heading, "p", "formation-agency", record.instansi || "Instansi tidak dicantumkan");
+  header.appendChild(heading);
+  const quota = document.createElement("span");
+  quota.className = "formation-quota";
+  quota.setAttribute("aria-label", `Kebutuhan ${formatFormationNumber(record.jumlah)} orang`);
+  appendFormationText(quota, "strong", "", formatFormationNumber(record.jumlah));
+  quota.appendChild(document.createTextNode(" orang"));
+  header.appendChild(quota);
+  card.appendChild(header);
+
+  const tags = document.createElement("div");
+  tags.className = "formation-tags";
+  [record.nama_event, record.jenis_pengadaan, record.jenis_formasi].filter(Boolean).forEach((value) => {
+    appendFormationText(tags, "span", "formation-tag", value);
+  });
+  card.appendChild(tags);
+
+  appendFormationText(card, "p", "formation-card-location", `Lokasi penempatan: ${record.lokasi_formasi || "Tidak dicantumkan"}`);
+  if (record.nama_pendidikan) {
+    appendFormationText(card, "p", "formation-card-education", `Kualifikasi: ${record.nama_pendidikan}`);
+  } else {
+    appendFormationText(card, "p", "formation-card-education", "Kualifikasi pendidikan: tidak dicantumkan pada data formasi.");
+  }
+
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = "Lihat detail formasi";
+  details.appendChild(summary);
+  details.addEventListener("toggle", () => {
+    if (details.open) populateFormationDetails(details, record);
+  });
+  card.appendChild(details);
+  return card;
+}
+
+function renderFormationResults(resetCount) {
+  if (resetCount) shownFormationCount = formationPageSize;
+  const selectedEvent = formationEventFilter.value;
+  const selectedKind = formationKindFilter.value;
+  const programQuery = normalizeFormationText(document.querySelector("#formationProgramFilter").value);
+  const agencyQuery = normalizeFormationText(document.querySelector("#formationAgencyFilter").value);
+  const locationQuery = normalizeFormationText(document.querySelector("#formationLocationFilter").value);
+  const typeQuery = normalizeFormationText(document.querySelector("#formationTypeFilter").value);
+  const jobQuery = normalizeFormationText(document.querySelector("#formationJobFilter").value);
+
+  matchingFormations = formationRecords.filter((record) =>
+    (!selectedEvent || getFormationField(record, "event_id") === selectedEvent)
+    && (!selectedKind || normalizeFormationText(getFormationField(record, "jenis_pengadaan")) === selectedKind)
+    && (!programQuery || normalizeFormationText(getFormationField(record, "nama_pendidikan")).includes(programQuery))
+    && (!agencyQuery || normalizeFormationText(getFormationField(record, "instansi")).includes(agencyQuery))
+    && (!locationQuery || normalizeFormationText(getFormationField(record, "lokasi_formasi")).includes(locationQuery))
+    && (!typeQuery || normalizeFormationText(getFormationField(record, "jenis_formasi")).includes(typeQuery))
+    && (!jobQuery || normalizeFormationText(getFormationField(record, "nama_jabatan")).includes(jobQuery))
+  );
+
+  const recordsToShow = matchingFormations.slice(0, shownFormationCount).map(expandFormationRecord);
+  const fragment = document.createDocumentFragment();
+  recordsToShow.forEach((record) => fragment.appendChild(createFormationCard(record)));
+  formationResults.replaceChildren(fragment);
+  formationResultsSummary.textContent = `Menampilkan ${formatFormationNumber(recordsToShow.length)} dari ${formatFormationNumber(matchingFormations.length)} formasi yang cocok`;
+  formationEmpty.hidden = matchingFormations.length !== 0;
+  loadMoreFormations.hidden = shownFormationCount >= matchingFormations.length;
+  loadMoreFormations.textContent = `Muat ${formatFormationNumber(Math.min(formationPageSize, matchingFormations.length - shownFormationCount))} formasi berikutnya`;
+}
+
+function populateFormationFilters(events, records) {
+  events.forEach((event) => {
+    const option = document.createElement("option");
+    option.value = event.id;
+    option.textContent = event.name;
+    formationEventFilter.appendChild(option);
+  });
+  [...new Set(records.map((record) => getFormationField(record, "jenis_pengadaan")).filter(Boolean))]
+    .sort((left, right) => left.localeCompare(right, "id"))
+    .forEach((kind) => {
+      const option = document.createElement("option");
+      option.value = normalizeFormationText(kind);
+      option.textContent = kind;
+      formationKindFilter.appendChild(option);
+    });
+}
+
+async function loadFormationSnapshot() {
+  const encoded = window.CPNS_FORMASI_SNAPSHOT_GZIP;
+  if (!encoded || typeof DecompressionStream !== "function") {
+    throw new Error("Browser ini belum mendukung pembacaan snapshot formasi. Buka daftar resmi SSCASN untuk data terbaru.");
+  }
+  const binary = atob(encoded);
+  const compressedBytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index++) compressedBytes[index] = binary.charCodeAt(index);
+  const stream = new Blob([compressedBytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const snapshot = JSON.parse(await new Response(stream).text());
+  if (!Array.isArray(snapshot.fields) || !Array.isArray(snapshot.string_fields) || !Array.isArray(snapshot.strings)
+    || !Array.isArray(snapshot.events) || !Array.isArray(snapshot.formations) || !snapshot.formations.length) {
+    throw new Error("Snapshot formasi tidak lengkap.");
+  }
+
+  formationRecordFieldIndexes = Object.fromEntries(snapshot.fields.map((field, index) => [field, index]));
+  formationStringFieldIndexes = new Set(snapshot.string_fields);
+  formationStringTable = snapshot.strings;
+  formationRecords = snapshot.formations;
+  const events = snapshot.events.map(([idIndex, nameIndex]) => ({
+    id: formationStringTable[idIndex],
+    name: formationStringTable[nameIndex],
+  }));
+  populateFormationFilters(events, formationRecords);
+  if ([...formationKindFilter.options].some((option) => option.value === "cpns")) {
+    formationKindFilter.value = "cpns";
+  }
+  const updated = new Date(snapshot.retrieved_at);
+  const updatedLabel = Number.isNaN(updated.getTime())
+    ? "tanggal pembaruan tidak tersedia"
+    : new Intl.DateTimeFormat("id-ID", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Jakarta" }).format(updated) + " WIB";
+  formationSnapshotLabel.textContent = `${formatFormationNumber(formationRecords.length)} rekaman formasi · data resmi diambil ${updatedLabel}`;
+  renderFormationResults(true);
+}
+
+formationFilters.addEventListener("input", () => renderFormationResults(true));
+formationFilters.addEventListener("change", () => renderFormationResults(true));
+formationFilters.addEventListener("reset", () => window.setTimeout(() => renderFormationResults(true), 0));
+loadMoreFormations.addEventListener("click", () => {
+  shownFormationCount += formationPageSize;
+  renderFormationResults(false);
 });
 
-document.querySelector("#copyFormationCriteria").addEventListener("click", async () => {
-  try {
-    if (!navigator.clipboard?.writeText || !window.isSecureContext) {
-      throw new Error("Clipboard API tidak tersedia pada halaman ini.");
-    }
-    await navigator.clipboard.writeText(formationSearchSummary.value);
-    formationCopyStatus.textContent = "Kriteria disalin. Tempelkan pada filter di portal SSCASN.";
-  } catch {
-    formationSearchSummary.focus();
-    formationSearchSummary.select();
-    let copied = false;
-    try {
-      copied = document.execCommand("copy");
-    } catch {
-      copied = false;
-    }
-    formationCopyStatus.textContent = copied
-      ? "Kriteria disalin. Tempelkan pada filter di portal SSCASN."
-      : "Kriteria sudah dipilih. Tekan Ctrl+C untuk menyalin, atau salin teks secara manual.";
-  }
+loadFormationSnapshot().catch((error) => {
+  formationSnapshotLabel.textContent = "Data formasi tidak dapat dimuat.";
+  formationResultsSummary.textContent = "Pencarian formasi tidak tersedia.";
+  formationEmpty.textContent = error.message;
+  formationEmpty.hidden = false;
 });
