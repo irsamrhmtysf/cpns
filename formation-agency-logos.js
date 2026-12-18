@@ -1,24 +1,24 @@
 window.CPNS_FORMATION_AGENCY_LOGOS = {
   "Kementerian Pendidikan Tinggi, Sains, dan Teknologi": {
-    src: "assets/agency-logos/diktisaintek.webp",
+    src: "assets/agency-logos/diktisaintek-emblem.png",
     sourcePage: "https://kemdiktisaintek.go.id/",
     sourceAsset: "https://kemdiktisaintek.go.id/kemdiktisaintek-logo-akronim.png",
     verifiedOn: "2026-12-18",
   },
   "Kementerian Kehutanan": {
-    src: "assets/agency-logos/kehutanan.png",
+    src: "assets/agency-logos/kehutanan-emblem.png",
     sourcePage: "https://www.kehutanan.go.id/",
     sourceAsset: "https://www.kehutanan.go.id/images/logo.png",
     verifiedOn: "2026-12-18",
   },
   "Kementerian Agama": {
-    src: "assets/agency-logos/kemenag.webp",
+    src: "assets/agency-logos/kemenag-emblem.png",
     sourcePage: "https://kemenag.go.id/",
     sourceAsset: "https://kemenag.go.id/images/logo-kemenag-header.webp",
     verifiedOn: "2026-12-18",
   },
   "Kementerian Pendidikan Dasar dan Menengah": {
-    src: "assets/agency-logos/kemendikdasmen.png",
+    src: "assets/agency-logos/kemendikdasmen-emblem.png",
     sourcePage: "https://www.kemendikdasmen.go.id/",
     sourceAsset: "https://www.kemendikdasmen.go.id/web/image/res.company/1/logo/unique_id",
     verifiedOn: "2026-12-18",
@@ -42,7 +42,7 @@ window.CPNS_FORMATION_AGENCY_LOGOS = {
     verifiedOn: "2026-12-18",
   },
   "Badan Gizi Nasional": {
-    src: "assets/agency-logos/bgn.png",
+    src: "assets/agency-logos/bgn-emblem.png",
     sourcePage: "https://www.bgn.go.id/",
     sourceAsset: "https://www.bgn.go.id/BGN_LOGO.png",
     verifiedOn: "2026-12-18",
@@ -54,13 +54,13 @@ window.CPNS_FORMATION_AGENCY_LOGOS = {
     verifiedOn: "2026-12-18",
   },
   "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {
-    src: "assets/agency-logos/kemendukbangga.png",
+    src: "assets/agency-logos/kemendukbangga-emblem.png",
     sourcePage: "https://kemendukbangga.go.id/",
     sourceAsset: "https://www-api.kemendukbangga.go.id/storage/app/logo/40847d55-9175-45c1-92f8-ce10cbb0cb7c/23dbc46f-4785-4ac6-8ed7-84f2d49fd058.png",
     verifiedOn: "2026-12-18",
   },
   "Kementerian Keuangan": {
-    src: "assets/agency-logos/kemenkeu.png",
+    src: "assets/agency-logos/kemenkeu-emblem.png",
     sourcePage: "https://www.kemenkeu.go.id/",
     sourceAsset: "https://media.kemenkeu.go.id/getmedia/dce5d80f-c267-48af-9181-b5db5f3910e6/logo-atas.png?width=1920&height=483&ext=.png",
     verifiedOn: "2026-12-18",
@@ -78,13 +78,13 @@ window.CPNS_FORMATION_AGENCY_LOGOS = {
     verifiedOn: "2026-12-18",
   },
   "Kementerian Luar Negeri": {
-    src: "assets/agency-logos/kemlu.svg",
+    src: "assets/agency-logos/kemlu-emblem.png",
     sourcePage: "https://kemlu.go.id/",
     sourceAsset: "https://kemlu.go.id/assets/logo-kbKR1-e5.svg",
     verifiedOn: "2026-12-18",
   },
   "Kementerian Hak Asasi Manusia": {
-    src: "assets/agency-logos/kemenham.png",
+    src: "assets/agency-logos/kemenham-emblem.png",
     sourcePage: "https://kemenham.go.id/",
     sourceAsset: "https://kemenham.go.id/frontend/images/logo-kemenham-DrEd7SE9.png",
     verifiedOn: "2026-12-18",

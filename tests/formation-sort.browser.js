@@ -97,7 +97,7 @@ window.runFormationSortRegressionTests = function () {
     renderFormationResults(true);
     const officialLogoCard = document.querySelector(".formation-card");
     const officialCardLogo = officialLogoCard.querySelector(".formation-agency-logo");
-    assert(officialCardLogo && officialCardLogo.getAttribute("src") === "assets/agency-logos/kemenag.webp", "A verified Kemenag result should render its bundled official logo.");
+    assert(officialCardLogo && officialCardLogo.getAttribute("src") === "assets/agency-logos/kemenag-emblem.png", "A verified Kemenag result should render its bundled emblem-only official mark.");
     assert(officialCardLogo.loading === "lazy" && officialCardLogo.decoding === "async", "Agency logos should load lazily and decode asynchronously.");
     assert(officialLogoCard.querySelector(".formation-agency-logo-status").hidden, "Verified logos should not show the unverified status.");
     const originalMatchMedia = window.matchMedia;
@@ -108,7 +108,7 @@ window.runFormationSortRegressionTests = function () {
       officialLogoCard.click();
       assert(formationDetailBackdrop.classList.contains("is-open"), "The mobile detail sheet should open with the selected result.");
       assert(formationDetailBackdrop.getAttribute("role") === "dialog" && formationDetailBackdrop.getAttribute("aria-modal") === "true", "The mobile detail sheet should expose modal semantics.");
-      assert(formationDetailContent.querySelector(".formation-agency-logo")?.getAttribute("src") === "assets/agency-logos/kemenag.webp", "The detail panel should show the same verified official logo.");
+      assert(formationDetailContent.querySelector(".formation-agency-logo")?.getAttribute("src") === "assets/agency-logos/kemenag-emblem.png", "The detail panel should show the same verified emblem-only mark.");
       closeFormationDetailButton.click();
     } finally {
       window.matchMedia = originalMatchMedia;
