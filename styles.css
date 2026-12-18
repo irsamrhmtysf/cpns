@@ -109,7 +109,10 @@ button { cursor: pointer; }
 .formation-card.selected { border-color: var(--blue); background: var(--surface-soft); box-shadow: inset 3px 0 0 var(--blue); }
 .formation-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .formation-card h3 { margin: 0; font-size: 15px; line-height: 1.4; }
-.formation-agency { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+.formation-card-top>div { min-width: 0; }
+.formation-agency-row { display: flex; min-width: 0; align-items: center; gap: 8px; margin-top: 8px; }
+.formation-agency-mark { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-soft); color: var(--blue); font-size: 10px; font-weight: 900; letter-spacing: .03em; text-align: center; }
+.formation-agency { min-width: 0; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
 .formation-quota { flex: 0 0 auto; padding: 4px 7px; border-radius: 5px; background: var(--surface-soft); color: var(--blue); font-size: 11px; font-weight: 800; text-align: center; }
 .formation-quota strong { display: block; color: var(--ink); font-size: 15px; }
 .formation-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0; }
@@ -122,7 +125,9 @@ button { cursor: pointer; }
 .formation-detail-panel-header h3 { margin: 5px 0 0; font-size: 17px; line-height: 1.4; overflow-wrap: anywhere; }
 .formation-detail-close { flex: 0 0 auto; min-height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--ink); font: inherit; font-size: 11px; font-weight: 800; }
 .formation-detail-identity { padding: 4px 0 10px; }
-.formation-detail-identity .formation-agency { font-size: 13px; font-weight: 700; }
+.formation-detail-identity .formation-agency-row { margin-top: 0; }
+.formation-detail-identity .formation-agency-mark { flex-basis: 42px; width: 42px; height: 42px; border-radius: 9px; font-size: 11px; }
+.formation-detail-identity .formation-agency { color: var(--ink); font-size: 13px; font-weight: 700; }
 .formation-detail-identity .formation-tags { margin: 8px 0; }
 .formation-detail-quota { margin: 0; color: var(--muted); font-size: 12px; }
 .formation-detail-quota strong { color: var(--ink); font-size: 18px; font-variant-numeric: tabular-nums; }

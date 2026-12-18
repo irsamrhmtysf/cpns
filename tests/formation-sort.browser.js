@@ -26,7 +26,7 @@ window.runFormationSortRegressionTests = function () {
 
   try {
     const seed = originalRecords[0];
-    const makeRecord = (quota, title, program = "Global Sort Program") => {
+    const makeRecord = (quota, title, program = "Global Sort Program", agency = "Global Sort Agency") => {
       const record = seed.slice();
       const setField = (field, value) => {
         const index = formationRecordFieldIndexes[field];
@@ -39,7 +39,7 @@ window.runFormationSortRegressionTests = function () {
       setField("jumlah", quota);
       setField("nama_jabatan", title);
       setField("nama_pendidikan", program);
-      setField("instansi", "Global Sort Agency");
+      setField("instansi", agency);
       setField("lokasi_formasi", "Global Sort Location");
       return record;
     };
@@ -67,10 +67,13 @@ window.runFormationSortRegressionTests = function () {
     const expectedQuotas = (from, to) => Array.from({ length: from - to + 1 }, (_, index) => from - index);
     const firstPage = quotas();
     assert(matchingFormations.length === 45, "Filters should exclude the high-quota record outside the active program.");
+    const filteredCount = matchingFormations.length;
     assert(formationResultsSummary.textContent.includes("20 dari 45"), "The first page should report 20 of the 45 filtered matches.");
     assert(JSON.stringify(firstPage) === JSON.stringify(expectedQuotas(45, 26)), "A matching record from the source's later page must rank on page one after sorting.");
     assert(document.querySelector(".formation-card h3").textContent === "Global Sort Job 45", "The page-one leader should be the matching record with the highest quota.");
 
+    const agencyMark = document.querySelector(".formation-card .formation-agency-mark");
+    assert(agencyMark.textContent === "GSA" && agencyMark.getAttribute("aria-hidden") === "true", "Agency initials should appear decoratively while the full agency name remains readable.");
     loadMoreFormations.click();
     const secondPageWindow = quotas();
     assert(secondPageWindow.length === 40, "Loading the next page should show 40 globally sorted records.");
@@ -84,8 +87,23 @@ window.runFormationSortRegressionTests = function () {
     assert(JSON.stringify(matchingSourceQuotaOrder) === JSON.stringify(matchingRecords.map((record) => getFormationSortNumber(record, "jumlah"))), "Sorting must not mutate the filtered source records.");
     assert(JSON.stringify(originalSourceOrder) === JSON.stringify(originalRecords.slice(0, 50).map((record) => getFormationField(record, "id"))), "Sorting must not mutate source record order.");
 
+    const missingAgencyRecord = makeRecord(0, "Fallback Agency Row", "Global Sort Program", null);
+    formationRecords = [...formationRecords, missingAgencyRecord];
+    formationRecordOrder.set(missingAgencyRecord, formationRecordOrder.size);
+    document.querySelector("#formationAgencyFilter").value = "";
+    document.querySelector("#formationJobFilter").value = "Fallback Agency Row";
+    formationSortOrder.value = "source";
+    renderFormationResults(true);
+    const fallbackCard = document.querySelector(".formation-card");
+    const fallbackMark = fallbackCard.querySelector(".formation-agency-mark");
+    assert(fallbackMark.textContent === "?" && fallbackMark.getAttribute("aria-hidden") === "true", "Missing agency names should use a decorative initials fallback.");
+    assert(fallbackCard.querySelector(".formation-agency").textContent === "Instansi tidak dicantumkan", "The fallback should keep an explicit accessible agency label.");
+    fallbackCard.click();
+    assert(formationDetailContent.querySelector(".formation-agency-mark")?.textContent === "?", "The detail panel should show the same agency fallback.");
+    closeFormationDetailButton.click();
+
     return {
-      filteredCount: matchingFormations.length,
+      filteredCount,
       firstPageQuotas: firstPage,
       secondPageQuotas: secondPageWindow.slice(20),
       thirdPageQuotas: thirdPageWindow.slice(40),
@@ -93,6 +111,7 @@ window.runFormationSortRegressionTests = function () {
       sourceOrderUnchanged: true,
     };
   } finally {
+    if (selectedFormationRecord) closeFormationDetail(false);
     formationRecords = originalRecords;
     formationRecordOrder = originalRecordOrder;
     formationStringTable.length = originalStringCount;

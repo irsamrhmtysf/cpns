@@ -863,6 +863,23 @@ function appendFormationText(parent, tagName, className, text) {
   return element;
 }
 
+function getFormationAgencyInitials(name) {
+  const words = String(name || "").normalize("NFKC").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return "?";
+  if (words.length === 1) return Array.from(words[0]).slice(0, 3).join("").toLocaleUpperCase("id-ID");
+  return words.slice(0, 3).map((word) => Array.from(word)[0]).join("").toLocaleUpperCase("id-ID");
+}
+
+function createFormationAgencyIdentity(name) {
+  const agencyName = name || "Instansi tidak dicantumkan";
+  const row = document.createElement("div");
+  row.className = "formation-agency-row";
+  const mark = appendFormationText(row, "span", "formation-agency-mark", getFormationAgencyInitials(name));
+  mark.setAttribute("aria-hidden", "true");
+  appendFormationText(row, "span", "formation-agency", agencyName);
+  return row;
+}
+
 function appendFormationDetail(parent, label, value) {
   const wrapper = document.createElement("div");
   wrapper.className = "formation-detail";
@@ -881,7 +898,7 @@ function renderSelectedFormationDetails(record) {
 
   const identity = document.createElement("div");
   identity.className = "formation-detail-identity";
-  appendFormationText(identity, "p", "formation-agency", record.instansi || "Instansi tidak dicantumkan");
+  identity.appendChild(createFormationAgencyIdentity(record.instansi));
   const tags = document.createElement("div");
   tags.className = "formation-tags";
   [record.nama_event, record.jenis_pengadaan, record.jenis_formasi].filter(Boolean).forEach((value) => {
@@ -1024,7 +1041,7 @@ function createFormationCard(record) {
   header.className = "formation-card-top";
   const heading = document.createElement("div");
   appendFormationText(heading, "h3", "", record.nama_jabatan || "Nama jabatan tidak dicantumkan");
-  appendFormationText(heading, "p", "formation-agency", record.instansi || "Instansi tidak dicantumkan");
+  heading.appendChild(createFormationAgencyIdentity(record.instansi));
   header.appendChild(heading);
   const quota = document.createElement("span");
   quota.className = "formation-quota";
