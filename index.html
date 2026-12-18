@@ -73,8 +73,21 @@
         <button class="nav formation-clear" id="clearFormationFilters" type="reset">Hapus filter</button>
       </form>
       <div class="formation-results-heading">
-        <p id="formationResultsSummary" role="status" aria-live="polite">Memuat daftar formasi resmi...</p>
-        <span>Data tersimpan lokal di halaman; pencarian tidak mengirim kriteria.</span>
+        <div class="formation-results-copy">
+          <p id="formationResultsSummary" role="status" aria-live="polite">Memuat daftar formasi resmi...</p>
+          <span>Data tersimpan lokal di halaman; pencarian tidak mengirim kriteria.</span>
+        </div>
+        <label class="formation-sort" for="formationSortOrder">
+          <span>Urutkan hasil</span>
+          <select id="formationSortOrder">
+            <option value="source">Urutan awal (BKN)</option>
+            <option value="quota-desc">Kuota: terbanyak dahulu</option>
+            <option value="quota-asc">Kuota: tersedikit dahulu</option>
+            <option value="agency-asc">Instansi: A–Z</option>
+            <option value="location-asc">Lokasi: A–Z</option>
+            <option value="job-asc">Jabatan: A–Z</option>
+          </select>
+        </label>
       </div>
       <div class="formation-results-layout" id="formationResultsLayout">
         <div class="formation-list-column">

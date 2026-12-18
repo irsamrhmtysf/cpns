@@ -751,6 +751,7 @@ const loadMoreFormations = document.querySelector("#loadMoreFormations");
 const formationSnapshotLabel = document.querySelector("#formationSnapshotLabel");
 const formationEventFilter = document.querySelector("#formationEventFilter");
 const formationKindFilter = document.querySelector("#formationKindFilter");
+const formationSortOrder = document.querySelector("#formationSortOrder");
 const formationProgramFilter = document.querySelector("#formationProgramFilter");
 const formationProgramSuggestions = document.querySelector("#formationProgramSuggestions");
 const formationEducationLevelFilter = document.querySelector("#formationEducationLevelFilter");
@@ -759,8 +760,10 @@ const formationDetailBackdrop = document.querySelector("#formationDetailBackdrop
 const formationDetailHeading = document.querySelector("#formationDetailHeading");
 const formationDetailContent = document.querySelector("#formationDetailContent");
 const closeFormationDetailButton = document.querySelector("#closeFormationDetail");
+const formationSortCollator = new Intl.Collator("id-ID", { numeric: true, sensitivity: "base" });
 const formationPageSize = 20;
 let formationRecords = [];
+let formationRecordOrder = new Map();
 let matchingFormations = [];
 let shownFormationCount = formationPageSize;
 let formationRecordFieldIndexes = {};
@@ -774,6 +777,45 @@ let formationBodyScrollLocked = false;
 
 function normalizeFormationText(value) {
   return String(value || "").normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase("id-ID");
+}
+
+function getFormationSortNumber(record, field) {
+  const value = getFormationField(record, field);
+  if (value == null || String(value).trim() === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
+function compareFormationSortText(leftRecord, rightRecord, field) {
+  const left = String(getFormationField(leftRecord, field) || "").trim();
+  const right = String(getFormationField(rightRecord, field) || "").trim();
+  if (!left || !right) return !left ? (!right ? 0 : 1) : -1;
+  return formationSortCollator.compare(left, right);
+}
+
+function sortFormationResults(records) {
+  const sortMode = formationSortOrder.value;
+  if (sortMode === "source") return records;
+
+  const textFields = {
+    "agency-asc": "instansi",
+    "location-asc": "lokasi_formasi",
+    "job-asc": "nama_jabatan",
+  };
+  records.sort((left, right) => {
+    let comparison = 0;
+    if (sortMode === "quota-desc" || sortMode === "quota-asc") {
+      const leftQuota = getFormationSortNumber(left, "jumlah");
+      const rightQuota = getFormationSortNumber(right, "jumlah");
+      comparison = leftQuota == null || rightQuota == null
+        ? leftQuota == null ? (rightQuota == null ? 0 : 1) : -1
+        : (sortMode === "quota-desc" ? rightQuota - leftQuota : leftQuota - rightQuota);
+    } else if (textFields[sortMode]) {
+      comparison = compareFormationSortText(left, right, textFields[sortMode]);
+    }
+    return comparison || formationRecordOrder.get(left) - formationRecordOrder.get(right);
+  });
+  return records;
 }
 
 function getFormationField(record, field) {
@@ -1042,6 +1084,7 @@ function renderFormationResults(resetCount) {
     && (!typeQuery || normalizeFormationText(getFormationField(record, "jenis_formasi")).includes(typeQuery))
     && (!jobQuery || normalizeFormationText(getFormationField(record, "nama_jabatan")).includes(jobQuery))
   );
+  sortFormationResults(matchingFormations);
 
   const recordsToShow = matchingFormations.slice(0, shownFormationCount).map(expandFormationRecord);
   if (selectedFormationRecord && !recordsToShow.some((record) => getFormationRecordKey(record) === getFormationRecordKey(selectedFormationRecord))) {
@@ -1112,6 +1155,7 @@ async function loadFormationSnapshot() {
   formationStringFieldIndexes = new Set(snapshot.string_fields);
   formationStringTable = snapshot.strings;
   formationRecords = snapshot.formations;
+  formationRecordOrder = new Map(formationRecords.map((record, index) => [record, index]));
   const events = snapshot.events.map(([idIndex, nameIndex]) => ({
     id: formationStringTable[idIndex],
     name: formationStringTable[nameIndex],
@@ -1133,7 +1177,12 @@ formationFilters.addEventListener("input", (event) => {
   renderFormationResults(true);
 });
 formationFilters.addEventListener("change", () => renderFormationResults(true));
-formationFilters.addEventListener("reset", () => window.setTimeout(() => renderFormationResults(true), 0));
+formationFilters.addEventListener("reset", () => window.setTimeout(() => {
+  formationSortOrder.value = "source";
+  updateFormationProgramSuggestions("");
+  renderFormationResults(true);
+}, 0));
+formationSortOrder.addEventListener("change", () => renderFormationResults(true));
 loadMoreFormations.addEventListener("click", () => {
   shownFormationCount += formationPageSize;
   renderFormationResults(false);

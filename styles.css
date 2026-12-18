@@ -95,9 +95,12 @@ button { cursor: pointer; }
 .formation-field input::placeholder { color: var(--muted); opacity: .8; }
 .formation-field-help { color: var(--muted); font-size: 10px; line-height: 1.4; }
 .formation-clear { align-self: end; justify-self: start; min-height: 42px; }
-.formation-results-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 18px 2px 10px; }
-.formation-results-heading p { margin: 0; color: var(--ink); font-size: 13px; font-weight: 800; }
-.formation-results-heading span { color: var(--muted); font-size: 11px; }
+.formation-results-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 18px 2px 10px; }
+.formation-results-copy { display: grid; min-width: 0; gap: 3px; }
+.formation-results-copy p { margin: 0; color: var(--ink); font-size: 13px; font-weight: 800; }
+.formation-results-copy span { color: var(--muted); font-size: 11px; }
+.formation-sort { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; font-weight: 800; }
+.formation-sort select { max-width: 260px; min-height: 38px; padding: 6px 30px 6px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; font-size: 11px; }
 .formation-results-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .8fr); gap: 18px; align-items: start; }
 .formation-list-column { min-width: 0; }
 .formation-results { display: grid; grid-template-columns: 1fr; gap: 10px; }
@@ -291,7 +294,9 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   .formation-field-wide { grid-column: auto; }
   .formation-major-field { grid-column: auto; }
   .formation-clear { justify-self: stretch; }
-  .formation-results-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .formation-results-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .formation-sort { width: 100%; justify-content: space-between; }
+  .formation-sort select { max-width: none; flex: 1; }
   .formation-card { padding: 13px; }
   .formation-detail-backdrop.is-open { padding: 8px; }
   .formation-detail-panel { max-height: 88vh; max-height: 88dvh; padding: 14px; }
