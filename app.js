@@ -779,6 +779,11 @@ function normalizeFormationText(value) {
   return String(value || "").normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase("id-ID");
 }
 
+const formationAgencyLogos = new Map(
+  Object.entries(window.CPNS_FORMATION_AGENCY_LOGOS || {})
+    .map(([name, logo]) => [normalizeFormationText(name), logo]),
+);
+
 function getFormationSortNumber(record, field) {
   const value = getFormationField(record, field);
   if (value == null || String(value).trim() === "") return null;
@@ -863,20 +868,55 @@ function appendFormationText(parent, tagName, className, text) {
   return element;
 }
 
-function getFormationAgencyInitials(name) {
-  const words = String(name || "").normalize("NFKC").trim().split(/\s+/).filter(Boolean);
-  if (!words.length) return "?";
-  if (words.length === 1) return Array.from(words[0]).slice(0, 3).join("").toLocaleUpperCase("id-ID");
-  return words.slice(0, 3).map((word) => Array.from(word)[0]).join("").toLocaleUpperCase("id-ID");
+function createFormationAgencyFallbackIcon() {
+  const namespace = "http://www.w3.org/2000/svg";
+  const icon = document.createElementNS(namespace, "svg");
+  icon.classList.add("formation-agency-fallback-icon");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("fill", "none");
+  icon.setAttribute("stroke", "currentColor");
+  icon.setAttribute("stroke-width", "1.6");
+  icon.setAttribute("stroke-linecap", "round");
+  icon.setAttribute("stroke-linejoin", "round");
+  const path = document.createElementNS(namespace, "path");
+  path.setAttribute("d", "M3 21h18M5 21V8l7-5 7 5v13M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4");
+  icon.appendChild(path);
+  return icon;
 }
 
 function createFormationAgencyIdentity(name) {
   const agencyName = name || "Instansi tidak dicantumkan";
   const row = document.createElement("div");
   row.className = "formation-agency-row";
-  const mark = appendFormationText(row, "span", "formation-agency-mark", getFormationAgencyInitials(name));
+  const mark = document.createElement("span");
+  mark.className = "formation-agency-logo-frame";
   mark.setAttribute("aria-hidden", "true");
-  appendFormationText(row, "span", "formation-agency", agencyName);
+  const agencyCopy = document.createElement("div");
+  agencyCopy.className = "formation-agency-copy";
+  appendFormationText(agencyCopy, "span", "formation-agency", agencyName);
+  const status = appendFormationText(agencyCopy, "span", "formation-agency-logo-status", "Logo resmi belum terverifikasi");
+  const logo = formationAgencyLogos.get(normalizeFormationText(name));
+  const useFallback = () => {
+    mark.classList.add("is-fallback");
+    mark.replaceChildren(createFormationAgencyFallbackIcon());
+    status.hidden = false;
+  };
+  if (logo && logo.src) {
+    const image = document.createElement("img");
+    image.className = "formation-agency-logo";
+    image.src = logo.src;
+    image.alt = "";
+    image.width = 42;
+    image.height = 42;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", useFallback, { once: true });
+    mark.appendChild(image);
+    status.hidden = true;
+  } else {
+    useFallback();
+  }
+  row.append(mark, agencyCopy);
   return row;
 }
 

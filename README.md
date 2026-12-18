@@ -28,6 +28,8 @@ Snapshot yang disertakan diambil **18 Desember 2026 pukul 18.14 WIB**: 30.695 re
 
 Untuk memperbarui snapshot secara sengaja dari API BKN yang sama, jalankan `python scripts/update_formasi_snapshot.py`. Skrip meminta event 2026 dan seluruh rekaman terkait langsung dari `api-rekrutmen.bkn.go.id`, memvalidasi respons, lalu menulis snapshot terkompresi ke `formation-snapshot.js`; tidak memakai proxy atau sumber pihak ketiga. Periksa tanggal/data yang dihasilkan sebelum menerbitkan pembaruan.
 
+Identitas instansi memakai logo lokal yang diambil dari aset pada situs resmi instansi; pemetaan nama BKN, berkas, halaman/URL aset sumber, dan tanggal verifikasi ada di `formation-agency-logos.js`. Halaman hanya memuat gambar yang terlihat secara lazy dan tidak menghubungi situs-situs tersebut saat pencarian. Pada snapshot ini, aset terverifikasi tersedia untuk 16 dari 24 nama instansi (18.129 dari 30.695 rekaman). Untuk instansi lain—termasuk Kementerian Kesehatan, Kementerian Sosial, Kementerian Koperasi, BIN, Kementerian Hukum, BPK, Kejaksaan, dan Mahkamah Agung—ditampilkan ikon gedung generik dengan keterangan “Logo resmi belum terverifikasi”; nama instansi tetap terlihat. Jika aset yang dipetakan gagal dimuat, hasil memakai fallback yang sama. Tambahkan logo hanya setelah URL asetnya dikonfirmasi pada situs resmi terkait; jangan memakai inisial atau logo pihak ketiga.
+
 ## Status dan sumber yang diperiksa
 
 Informasi resmi SKD ditinjau pada **16 Desember 2026**; halaman formasi SSCASN diperiksa pada **18 Desember 2026**:

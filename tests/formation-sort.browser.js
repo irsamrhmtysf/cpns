@@ -72,8 +72,10 @@ window.runFormationSortRegressionTests = function () {
     assert(JSON.stringify(firstPage) === JSON.stringify(expectedQuotas(45, 26)), "A matching record from the source's later page must rank on page one after sorting.");
     assert(document.querySelector(".formation-card h3").textContent === "Global Sort Job 45", "The page-one leader should be the matching record with the highest quota.");
 
-    const agencyMark = document.querySelector(".formation-card .formation-agency-mark");
-    assert(agencyMark.textContent === "GSA" && agencyMark.getAttribute("aria-hidden") === "true", "Agency initials should appear decoratively while the full agency name remains readable.");
+    const agencyIdentity = document.querySelector(".formation-card .formation-agency-row");
+    assert(agencyIdentity.querySelector(".formation-agency-logo-frame.is-fallback .formation-agency-fallback-icon"), "An unverified agency should use a neutral institution icon instead of initials.");
+    assert(agencyIdentity.querySelector(".formation-agency-logo-status").textContent === "Logo resmi belum terverifikasi", "An unverified logo fallback should be identified clearly.");
+    assert(agencyIdentity.querySelector(".formation-agency").textContent === "Global Sort Agency", "The agency name should remain visible beside its icon.");
     loadMoreFormations.click();
     const secondPageWindow = quotas();
     assert(secondPageWindow.length === 40, "Loading the next page should show 40 globally sorted records.");
@@ -87,6 +89,37 @@ window.runFormationSortRegressionTests = function () {
     assert(JSON.stringify(matchingSourceQuotaOrder) === JSON.stringify(matchingRecords.map((record) => getFormationSortNumber(record, "jumlah"))), "Sorting must not mutate the filtered source records.");
     assert(JSON.stringify(originalSourceOrder) === JSON.stringify(originalRecords.slice(0, 50).map((record) => getFormationField(record, "id"))), "Sorting must not mutate source record order.");
 
+    const officialLogoRecord = makeRecord(1, "Official Logo Card", "Global Sort Program", "Kementerian Agama");
+    formationRecords = [...formationRecords, officialLogoRecord];
+    formationRecordOrder.set(officialLogoRecord, formationRecordOrder.size);
+    document.querySelector("#formationAgencyFilter").value = "";
+    document.querySelector("#formationJobFilter").value = "Official Logo Card";
+    renderFormationResults(true);
+    const officialLogoCard = document.querySelector(".formation-card");
+    const officialCardLogo = officialLogoCard.querySelector(".formation-agency-logo");
+    assert(officialCardLogo && officialCardLogo.getAttribute("src") === "assets/agency-logos/kemenag.webp", "A verified Kemenag result should render its bundled official logo.");
+    assert(officialCardLogo.loading === "lazy" && officialCardLogo.decoding === "async", "Agency logos should load lazily and decode asynchronously.");
+    assert(officialLogoCard.querySelector(".formation-agency-logo-status").hidden, "Verified logos should not show the unverified status.");
+    const originalMatchMedia = window.matchMedia;
+    try {
+      window.matchMedia = (query) => query === "(max-width: 760px)"
+        ? { matches: true }
+        : originalMatchMedia.call(window, query);
+      officialLogoCard.click();
+      assert(formationDetailBackdrop.classList.contains("is-open"), "The mobile detail sheet should open with the selected result.");
+      assert(formationDetailBackdrop.getAttribute("role") === "dialog" && formationDetailBackdrop.getAttribute("aria-modal") === "true", "The mobile detail sheet should expose modal semantics.");
+      assert(formationDetailContent.querySelector(".formation-agency-logo")?.getAttribute("src") === "assets/agency-logos/kemenag.webp", "The detail panel should show the same verified official logo.");
+      closeFormationDetailButton.click();
+    } finally {
+      window.matchMedia = originalMatchMedia;
+      if (selectedFormationRecord) closeFormationDetail(false);
+    }
+
+    const brokenLogoIdentity = createFormationAgencyIdentity("Kementerian Agama");
+    brokenLogoIdentity.querySelector(".formation-agency-logo").dispatchEvent(new Event("error"));
+    assert(brokenLogoIdentity.querySelector(".formation-agency-fallback-icon"), "A failed official logo asset should degrade to a neutral institution icon.");
+    assert(brokenLogoIdentity.querySelector(".formation-agency-logo-status").textContent === "Logo resmi belum terverifikasi", "A failed image should reveal the unverified status.");
+
     const missingAgencyRecord = makeRecord(0, "Fallback Agency Row", "Global Sort Program", null);
     formationRecords = [...formationRecords, missingAgencyRecord];
     formationRecordOrder.set(missingAgencyRecord, formationRecordOrder.size);
@@ -95,11 +128,12 @@ window.runFormationSortRegressionTests = function () {
     formationSortOrder.value = "source";
     renderFormationResults(true);
     const fallbackCard = document.querySelector(".formation-card");
-    const fallbackMark = fallbackCard.querySelector(".formation-agency-mark");
-    assert(fallbackMark.textContent === "?" && fallbackMark.getAttribute("aria-hidden") === "true", "Missing agency names should use a decorative initials fallback.");
+    const fallbackMark = fallbackCard.querySelector(".formation-agency-logo-frame");
+    assert(fallbackMark.getAttribute("aria-hidden") === "true" && fallbackMark.querySelector(".formation-agency-fallback-icon"), "Missing agency names should use a decorative neutral icon fallback.");
+    assert(fallbackCard.querySelector(".formation-agency-logo-status").textContent === "Logo resmi belum terverifikasi", "Missing agency names should identify the absent verified logo.");
     assert(fallbackCard.querySelector(".formation-agency").textContent === "Instansi tidak dicantumkan", "The fallback should keep an explicit accessible agency label.");
     fallbackCard.click();
-    assert(formationDetailContent.querySelector(".formation-agency-mark")?.textContent === "?", "The detail panel should show the same agency fallback.");
+    assert(formationDetailContent.querySelector(".formation-agency-logo-frame.is-fallback .formation-agency-fallback-icon"), "The detail panel should show the same neutral fallback.");
     closeFormationDetailButton.click();
 
     return {
