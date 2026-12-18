@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7f8">
-  <meta name="description" content="Simulasi latihan SKD CPNS 2026: 110 soal, timer CAT, koreksi, pembahasan, dan waktu per soal.">
+  <meta name="description" content="Simulasi latihan SKD CPNS 2026 dengan koreksi dan pembahasan, serta penyiap kriteria pencarian formasi dari portal resmi SSCASN.">
   <title>Tryout CPNS 2026</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#beranda" aria-label="CPNS 2026 beranda"><strong>CPNS <span>2026</span></strong></a>
-    <nav aria-label="Navigasi utama"><a href="#simulasi">Tryout</a><a href="#sumber">Sumber resmi</a></nav>
+    <nav aria-label="Navigasi utama"><a href="#formasi">Cari formasi</a><a href="#simulasi">Tryout</a><a href="#sumber">Sumber resmi</a></nav>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode gelap" title="Aktifkan mode gelap" aria-pressed="false">
       <svg class="theme-icon moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.6A8.5 8.5 0 0 1 8.4 3.8 8.5 8.5 0 1 0 20.2 15.6Z"/></svg>
       <svg class="theme-icon sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
@@ -24,6 +24,57 @@
         <h1>Simulasi CAT CPNS 2026</h1>
         <p>110 soal · 100 menit · TWK, TIU, dan TKP</p>
         <a class="source-inline" href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140" target="_blank" rel="noopener noreferrer">Mengikuti ketentuan SKD dalam KepmenPANRB No. 674 Tahun 2026 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="formation-section" id="formasi" aria-labelledby="formationTitle">
+      <div class="formation-panel">
+        <div class="formation-info">
+          <span class="kicker">PENCARIAN FORMASI · SUMBER RESMI</span>
+          <h2 id="formationTitle">Cari formasi CPNS 2026</h2>
+          <p>Siapkan kriteria berdasarkan program studi, instansi, lokasi, atau jenis formasi, lalu gunakan filter langsung pada portal SSCASN.</p>
+          <div class="formation-source-note">
+            <strong>Data lowongan hanya tersedia di SSCASN.</strong>
+            Situs ini tidak menyalin atau menyimpan daftar formasi. Pilih event 2026 yang sesuai di portal agar hasil, syarat, dan ketersediaan tetap bersumber langsung dari BKN.
+          </div>
+          <a class="formation-official-link" href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer">Buka daftar formasi resmi SSCASN <span aria-hidden="true">↗</span></a>
+        </div>
+        <form class="formation-form" id="formationSearchForm">
+          <div class="formation-field">
+            <label for="formationProgram">Program studi / nama pendidikan <span>Wajib</span></label>
+            <input id="formationProgram" name="program" type="search" maxlength="120" placeholder="Contoh: Administrasi Publik" required>
+          </div>
+          <div class="formation-field-grid">
+            <div class="formation-field">
+              <label for="formationAgency">Instansi <span>Opsional</span></label>
+              <input id="formationAgency" name="agency" type="text" maxlength="120" placeholder="Nama kementerian/lembaga">
+            </div>
+            <div class="formation-field">
+              <label for="formationLocation">Lokasi formasi <span>Opsional</span></label>
+              <input id="formationLocation" name="location" type="text" maxlength="120" placeholder="Provinsi atau kabupaten/kota">
+            </div>
+            <div class="formation-field formation-field-wide">
+              <label for="formationType">Jenis formasi <span>Opsional</span></label>
+              <input id="formationType" name="type" type="text" maxlength="120" placeholder="Gunakan istilah yang tercantum di SSCASN">
+            </div>
+          </div>
+          <button class="primary" type="submit">Siapkan kriteria <span aria-hidden="true">→</span></button>
+          <p class="formation-privacy">Kriteria hanya diproses di halaman ini; tidak dikirim atau disimpan.</p>
+        </form>
+      </div>
+      <div class="formation-result" id="formationSearchResult" hidden>
+        <div>
+          <h3 id="formationResultTitle" tabindex="-1">Kriteria pencarian siap</h3>
+          <p>Salin ringkasan ini, lalu masukkan ke filter yang tersedia pada daftar formasi SSCASN.</p>
+        </div>
+        <div class="formation-result-actions">
+          <label class="sr-only" for="formationSearchSummary">Ringkasan kriteria pencarian</label>
+          <textarea id="formationSearchSummary" rows="4" readonly></textarea>
+          <div class="formation-result-buttons">
+            <button class="nav" id="copyFormationCriteria" type="button">Salin kriteria</button>
+            <a class="primary" href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer">Buka SSCASN <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="formation-copy-status" id="formationCopyStatus" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
     <section class="test-section" id="simulasi">
@@ -110,7 +161,7 @@
         <a href="https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/" target="_blank" rel="noopener noreferrer"><strong>Berita BKN · 25 November 2026</strong><span>Pendaftaran, administrasi, dan rencana SKD/SKB Januari–Maret 2027</span><i aria-hidden="true">↗</i></a>
         <a href="https://www.bkn.go.id/bkn-tegaskan-tidak-ada-bimbel-cpns-yang-terkait-dengan-bkn-jangan-percaya-janji-kelulusan/" target="_blank" rel="noopener noreferrer"><strong>Berita BKN · 15 Desember 2026</strong><span>BKN menyatakan simulasi CAT resminya tersedia di cat.bkn.go.id; tryout ini independen</span><i aria-hidden="true">↗</i></a>
         <a href="https://cat.bkn.go.id/simulasi" target="_blank" rel="noopener noreferrer"><strong>Simulasi CAT resmi BKN</strong><span>Perlu akun; halaman simulasi meminta login atau pendaftaran</span><i aria-hidden="true">↗</i></a>
-        <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener noreferrer"><strong>Portal resmi SSCASN</strong><span>Portal seleksi dan informasi pendaftaran BKN</span><i aria-hidden="true">↗</i></a>
+        <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer"><strong>Daftar formasi resmi SSCASN</strong><span>Filter formasi dan kriteria terbaru, langsung dari portal BKN</span><i aria-hidden="true">↗</i></a>
       </div>
     </section>
   </main>

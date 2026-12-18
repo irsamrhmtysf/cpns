@@ -7,8 +7,9 @@
 - [BKN, 25 November 2026 — jadwal seleksi CASN 2026–2027](https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/)
 - [BKN, 15 Desember 2026 — simulasi CAT resmi dan peringatan bimbel](https://www.bkn.go.id/bkn-tegaskan-tidak-ada-bimbel-cpns-yang-terkait-dengan-bkn-jangan-percaya-janji-kelulusan/)
 - [Portal SSCASN BKN](https://sscasn.bkn.go.id/)
+- [Daftar formasi SSCASN](https://sscasn.bkn.go.id/daftar-formasi/)
 
-Audit diperbarui 16 Desember 2026. JDIH menyatakan KepmenPANRB No. 674 Tahun 2026 berstatus berlaku dan mencatat tanggal penetapan 19 November 2026; halaman 22 salinan PDF menyatakan tanggal penetapan 20 November 2026. Keduanya dicatat sesuai sumber, tidak disatukan menjadi satu tanggal. Aturan pada halaman 15–20 PDF menjadi rujukan materi dan SKD; ambang batas ada pada halaman 23–24. Kepmen ini secara spesifik mengatur pengadaan PNS/CPNS.
+Audit ketentuan tryout diperbarui 16 Desember 2026; halaman formasi SSCASN diperiksa 18 Desember 2026. JDIH menyatakan KepmenPANRB No. 674 Tahun 2026 berstatus berlaku dan mencatat tanggal penetapan 19 November 2026; halaman 22 salinan PDF menyatakan tanggal penetapan 20 November 2026. Keduanya dicatat sesuai sumber, tidak disatukan menjadi satu tanggal. Aturan pada halaman 15–20 PDF menjadi rujukan materi dan SKD; ambang batas ada pada halaman 23–24. Kepmen ini secara spesifik mengatur pengadaan PNS/CPNS.
 
 ## Fakta resmi yang digunakan
 
@@ -29,6 +30,12 @@ Setiap soal aktif kini memiliki tag area materi yang dipetakan ke KepmenPANRB 67
 Saat dicek pada 16 Desember 2026, halaman [Dasar Hukum SSCASN](https://sscasn.bkn.go.id/dasar-hukum) menampilkan “Belum ada dasar hukum untuk seleksi ini”, meskipun halaman detail JDIH menyatakan KepmenPANRB No. 674 Tahun 2026 berlaku. Karena itu angka SKD dan ambang batas dirujuk ke dokumen JDIH, bukan ke halaman SSCASN yang belum berisi dokumen.
 
 Jadwal sesi individual/per instansi dan perubahan terbaru setelah siaran BKN 25 November perlu dicek langsung pada SSCASN atau pengumuman instansi. Soal resmi, susunan bank resmi, dan kunci soal latihan orisinal ini tidak ditentukan dalam sumber yang diperiksa.
+
+## Pencarian formasi CPNS 2026
+
+Daftar formasi aktif dan filter resminya tersedia di [SSCASN](https://sscasn.bkn.go.id/daftar-formasi/). Saat diperiksa pada 18 Desember 2026, laman memuat event seleksi 2026 dan rincian formasi yang berubah secara dinamis. Jumlah atau contoh lowongan tidak disalin ke situs ini agar tidak menyajikan data yang bisa kedaluwarsa.
+
+Integrasi langsung tidak aman/andal untuk situs statis ini: respons SSCASN mengirim `X-Frame-Options: DENY`, sehingga laman resmi tidak dapat ditampilkan dalam iframe. Endpoint data berada pada origin API terpisah dan tidak menerima permintaan lintas-origin dari konteks situs ini. Tidak ada proxy pihak ketiga yang digunakan. Fitur di situs hanya menyiapkan ringkasan kata kunci prodi, instansi, lokasi, dan jenis formasi untuk disalin ke filter portal; hasil dan persyaratan harus diverifikasi di SSCASN. Masukan tidak dikirim atau disimpan.
 
 ## Pemeriksaan
 

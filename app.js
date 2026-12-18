@@ -742,3 +742,59 @@ document.querySelector("#backToSetup").addEventListener("click", () => {
   setupPanel.hidden = false;
   setupPanel.scrollIntoView({ behavior: "smooth", block: "center" });
 });
+
+const formationSearchForm = document.querySelector("#formationSearchForm");
+const formationSearchResult = document.querySelector("#formationSearchResult");
+const formationSearchSummary = document.querySelector("#formationSearchSummary");
+const formationCopyStatus = document.querySelector("#formationCopyStatus");
+const formationProgram = document.querySelector("#formationProgram");
+
+formationProgram.addEventListener("input", () => {
+  formationProgram.setCustomValidity(formationProgram.value.trim() ? "" : "Masukkan program studi atau nama pendidikan.");
+});
+
+formationSearchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(formationSearchForm);
+  const criteria = [
+    "Pencarian formasi CPNS 2026",
+    "Event seleksi: pilih event CPNS 2026 yang sesuai di SSCASN",
+    `Program studi / nama pendidikan: ${formData.get("program").trim()}`
+  ];
+
+  [
+    ["Instansi", "agency"],
+    ["Lokasi formasi", "location"],
+    ["Jenis formasi", "type"]
+  ].forEach(([label, name]) => {
+    const value = formData.get(name).trim();
+    if (value) criteria.push(`${label}: ${value}`);
+  });
+
+  formationSearchSummary.value = criteria.join("\n");
+  formationCopyStatus.textContent = "";
+  formationSearchResult.hidden = false;
+  document.querySelector("#formationResultTitle").focus();
+});
+
+document.querySelector("#copyFormationCriteria").addEventListener("click", async () => {
+  try {
+    if (!navigator.clipboard?.writeText || !window.isSecureContext) {
+      throw new Error("Clipboard API tidak tersedia pada halaman ini.");
+    }
+    await navigator.clipboard.writeText(formationSearchSummary.value);
+    formationCopyStatus.textContent = "Kriteria disalin. Tempelkan pada filter di portal SSCASN.";
+  } catch {
+    formationSearchSummary.focus();
+    formationSearchSummary.select();
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    }
+    formationCopyStatus.textContent = copied
+      ? "Kriteria disalin. Tempelkan pada filter di portal SSCASN."
+      : "Kriteria sudah dipilih. Tekan Ctrl+C untuk menyalin, atau salin teks secara manual.";
+  }
+});
