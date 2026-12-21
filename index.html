@@ -11,7 +11,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#beranda" aria-label="CPNS 2026 beranda"><strong>CPNS <span>2026</span></strong></a>
-    <nav aria-label="Navigasi utama"><a href="#kabar">Kabar CPNS</a><a href="#formasi">Cari formasi</a><a href="#simulasi">Tryout</a><a href="#sumber">Sumber resmi</a></nav>
+    <nav aria-label="Navigasi utama"><a href="#kabar">News</a><a href="#formasi">Cari formasi</a><a href="#simulasi">Tryout</a><a href="#sumber">Sumber resmi</a></nav>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode gelap" title="Aktifkan mode gelap" aria-pressed="false">
       <svg class="theme-icon moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.6A8.5 8.5 0 0 1 8.4 3.8 8.5 8.5 0 1 0 20.2 15.6Z"/></svg>
       <svg class="theme-icon sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
@@ -28,15 +28,15 @@
     </section>
     <section class="news-section" id="kabar" aria-labelledby="newsTitle">
       <div class="news-heading">
-        <div><span class="kicker">PEMANTAUAN SUMBER RESMI</span><h2 id="newsTitle">Kabar CPNS</h2><p>Pengumuman dan isu seleksi dari kanal resmi BKN.</p></div>
+        <div><span class="kicker">BERITA, LAPORAN MEDIA & ISU SOSIAL</span><h2 id="newsTitle">Kabar CPNS</h2><p>Ringkasan bertanggal dari sumber resmi dan media; isu di media sosial diberi konteks verifikasi.</p></div>
         <a class="nav news-refresh" href="https://www.bkn.go.id/category/berita/" target="_blank" rel="noopener noreferrer">Berita terbaru BKN <span aria-hidden="true">↗</span></a>
       </div>
       <div class="news-report">
         <div class="news-report-status">
-          <span class="kicker">JUMLAH PENDAFTAR</span>
-          <strong>Belum ada angka submit terverifikasi</strong>
-          <p>Feed berita publik BKN yang diperiksa tidak memuat total pendaftar yang sudah mengirim lamaran. Kami tidak mengestimasi angka tersebut. Periksa status dan pengumuman langsung di SSCASN.</p>
-          <span class="news-count-freshness" id="newsSubmitCheckDate">Tanggal pemeriksaan sumber dimuat bersama snapshot berita.</span>
+          <span class="kicker">ANGKA PENDAFTAR · BUKAN LIVE</span>
+          <strong>1.478.338 pelamar · 736.506 sudah submit</strong>
+          <p>CNN Indonesia melaporkan angka yang merujuk data BKN per 14 Desember 2026 pukul 14.30 WIB. Ini laporan bertanggal, bukan total terkini; verifikasi perubahan langsung di SSCASN.</p>
+          <span class="news-count-freshness" id="newsSubmitCheckDate">Sumber: CNN Indonesia; periode data ditampilkan pada kartu berita.</span>
           <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener noreferrer">Buka portal SSCASN <span aria-hidden="true">↗</span></a>
         </div>
         <div class="news-report-facts" aria-label="Angka dalam laporan BKN, bukan data terkini pendaftar">
@@ -45,9 +45,16 @@
           <p class="news-report-source">Keduanya merupakan angka dalam berita BKN tertanggal 25 November 2026, bukan rekap langsung atau angka terkini. <a href="https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/" target="_blank" rel="noopener noreferrer">Baca laporan BKN ↗</a></p>
         </div>
       </div>
-      <div class="news-feed-heading"><h3>Berita dan pengumuman BKN</h3><span id="newsFeedStatus" role="status" aria-live="polite">Memuat ringkasan tersimpan...</span></div>
+      <div class="news-feed-heading"><h3>Berita dan isu CPNS</h3><span id="newsFeedStatus" role="status" aria-live="polite">Memuat ringkasan tersimpan...</span></div>
+      <div class="news-filters" role="group" aria-label="Filter sumber berita">
+        <button type="button" data-news-filter="all" aria-pressed="true">Semua</button>
+        <button type="button" data-news-filter="official" aria-pressed="false">Sumber resmi</button>
+        <button type="button" data-news-filter="media" aria-pressed="false">Media</button>
+        <button type="button" data-news-filter="social" aria-pressed="false">Isu media sosial</button>
+      </div>
       <div class="news-feed" id="newsFeed" aria-live="polite"></div>
-      <p class="news-feed-source">Ringkasan bersumber dari API berita resmi BKN dan merupakan snapshot bertanggal, bukan feed langsung. Buka kanal BKN untuk pengumuman yang terbit setelah tanggal pembaruan.</p>
+      <p class="news-feed-source">Berita BKN berasal dari snapshot API bertanggal; item media dikurasi dengan tautan ke sumber dan tanggal artikel. Isu sosial pada kartu ini merangkum klarifikasi BKN, bukan kutipan satu unggahan. Unggahan sosial individual yang belum dapat diverifikasi tanggal dan asalnya tidak ditampilkan.</p>
+      <p class="news-social-note"><strong>Pantau kanal sosial resmi BKN:</strong> akun <a href="https://x.com/bkngoid" target="_blank" rel="noopener noreferrer">X @bkngoid</a> dan <a href="https://www.instagram.com/bkngoidofficial" target="_blank" rel="noopener noreferrer">Instagram @bkngoidofficial</a> ditautkan dari situs BKN. Postingan pengguna lain tetap belum terverifikasi sampai ada konfirmasi sumber tepercaya.</p>
     </section>
     <section class="formation-section" id="formasi" aria-labelledby="formationTitle">
       <div class="formation-heading">
@@ -222,6 +229,7 @@
   <script src="formation-snapshot.js"></script>
   <script src="formation-agency-logos.js"></script>
   <script src="cpns-news-data.js"></script>
+  <script src="cpns-news-curated.js"></script>
   <script src="cpns-news.js"></script>
   <script src="app.js"></script>
 </body>

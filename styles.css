@@ -103,14 +103,21 @@ button { cursor: pointer; }
 #newsFeedStatus { color: var(--muted); font-size: 11px; }
 #newsFeedStatus[data-state="snapshot"] { color: var(--good); }
 #newsFeedStatus[data-state="fallback"] { color: var(--result-yellow); }
+.news-filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
+.news-filters button { min-height: 34px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 800; cursor: pointer; }
+.news-filters button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: #fff; }
 .news-feed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .news-card { display: grid; align-content: start; gap: 7px; min-width: 0; padding: 13px 15px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
 .news-card-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; }
 .news-type { padding: 3px 7px; border-radius: 4px; background: var(--surface-soft); color: var(--blue); font-size: 9px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
 .news-card h4 { margin: 0; font-size: 14px; line-height: 1.4; }
 .news-card p, .news-feed-empty { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.news-card .news-verification { font-size: 10px; font-weight: 750; }
 .news-feed-empty { grid-column: 1 / -1; padding: 14px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
 .news-feed-source { margin: 8px 1px 0; color: var(--muted); font-size: 10px; }
+.news-social-note { margin: 9px 0 0; padding: 11px 13px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 11px; line-height: 1.5; }
+.news-social-note strong { color: var(--ink); }
+.news-social-note a { color: var(--blue); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
 .formation-section { max-width: 1160px; margin: 0 auto; padding: 34px 22px 0; }
 .formation-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 14px; }
 .formation-heading h2 { margin: 4px 0 0; font-size: 27px; letter-spacing: -.025em; }
