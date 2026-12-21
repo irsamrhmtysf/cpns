@@ -11,7 +11,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#beranda" aria-label="CPNS 2026 beranda"><strong>CPNS <span>2026</span></strong></a>
-    <nav aria-label="Navigasi utama"><a href="#formasi">Cari formasi</a><a href="#simulasi">Tryout</a><a href="#sumber">Sumber resmi</a></nav>
+    <nav aria-label="Navigasi utama"><a href="#kabar">Kabar CPNS</a><a href="#formasi">Cari formasi</a><a href="#simulasi">Tryout</a><a href="#sumber">Sumber resmi</a></nav>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode gelap" title="Aktifkan mode gelap" aria-pressed="false">
       <svg class="theme-icon moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.6A8.5 8.5 0 0 1 8.4 3.8 8.5 8.5 0 1 0 20.2 15.6Z"/></svg>
       <svg class="theme-icon sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
@@ -25,6 +25,29 @@
         <p>110 soal · 100 menit · TWK, TIU, dan TKP</p>
         <a class="source-inline" href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140" target="_blank" rel="noopener noreferrer">Mengikuti ketentuan SKD dalam KepmenPANRB No. 674 Tahun 2026 <span aria-hidden="true">↗</span></a>
       </div>
+    </section>
+    <section class="news-section" id="kabar" aria-labelledby="newsTitle">
+      <div class="news-heading">
+        <div><span class="kicker">PEMANTAUAN SUMBER RESMI</span><h2 id="newsTitle">Kabar CPNS</h2><p>Pengumuman dan isu seleksi dari kanal resmi BKN.</p></div>
+        <a class="nav news-refresh" href="https://www.bkn.go.id/category/berita/" target="_blank" rel="noopener noreferrer">Berita terbaru BKN <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="news-report">
+        <div class="news-report-status">
+          <span class="kicker">JUMLAH PENDAFTAR</span>
+          <strong>Belum ada angka submit terverifikasi</strong>
+          <p>Feed berita publik BKN yang diperiksa tidak memuat total pendaftar yang sudah mengirim lamaran. Kami tidak mengestimasi angka tersebut. Periksa status dan pengumuman langsung di SSCASN.</p>
+          <span class="news-count-freshness" id="newsSubmitCheckDate">Tanggal pemeriksaan sumber dimuat bersama snapshot berita.</span>
+          <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener noreferrer">Buka portal SSCASN <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="news-report-facts" aria-label="Angka dalam laporan BKN, bukan data terkini pendaftar">
+          <div class="news-fact"><strong>154.052</strong><span>kebutuhan CPNS yang diumumkan BKN</span></div>
+          <div class="news-fact"><strong>~3 juta</strong><span>proyeksi peserta seleksi, bukan jumlah submit</span></div>
+          <p class="news-report-source">Keduanya merupakan angka dalam berita BKN tertanggal 25 November 2026, bukan rekap langsung atau angka terkini. <a href="https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/" target="_blank" rel="noopener noreferrer">Baca laporan BKN ↗</a></p>
+        </div>
+      </div>
+      <div class="news-feed-heading"><h3>Berita dan pengumuman BKN</h3><span id="newsFeedStatus" role="status" aria-live="polite">Memuat ringkasan tersimpan...</span></div>
+      <div class="news-feed" id="newsFeed" aria-live="polite"></div>
+      <p class="news-feed-source">Ringkasan bersumber dari API berita resmi BKN dan merupakan snapshot bertanggal, bukan feed langsung. Buka kanal BKN untuk pengumuman yang terbit setelah tanggal pembaruan.</p>
     </section>
     <section class="formation-section" id="formasi" aria-labelledby="formationTitle">
       <div class="formation-heading">
@@ -186,12 +209,10 @@
       </section>
     </section>
     <section class="sources" id="sumber">
-      <div><span class="kicker">RUJUKAN · DIPERIKSA 16 DESEMBER 2026</span><h2>Aturan dan kabar resmi</h2><p>KepmenPANRB No. 674 Tahun 2026 berstatus berlaku di JDIH dan menjadi dasar angka SKD pada simulasi ini. Catatan tanggal: metadata JDIH mencatat 19 November; salinan PDF mencantumkan tanggal penetapan 20 November 2026.</p><p>BKN (15 Desember) menyebut pendaftaran sedang berlangsung. BKN (25 November) sebelumnya mengumumkan pendaftaran mulai 27 November, administrasi minggu pertama Desember, serta SKD/SKB yang <strong>direncanakan</strong> Januari–Maret 2027. Cek SSCASN atau pengumuman instansi untuk jadwal rinci dan perubahan.</p></div>
+      <div><span class="kicker">RUJUKAN · DIPERIKSA 16 DESEMBER 2026</span><h2>Aturan dan sumber resmi</h2><p>KepmenPANRB No. 674 Tahun 2026 berstatus berlaku di JDIH dan menjadi dasar angka SKD pada simulasi ini. Catatan tanggal: metadata JDIH mencatat 19 November; salinan PDF mencantumkan tanggal penetapan 20 November 2026.</p><p>Perkembangan pendaftaran dan isu terbaru ditampilkan pada bagian Kabar CPNS berdasarkan feed berita resmi BKN. Selalu cocokkan jadwal, persyaratan, dan status lamaran langsung pada portal SSCASN atau pengumuman instansi.</p></div>
       <div class="source-links">
         <a href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140" target="_blank" rel="noopener noreferrer"><strong>KepmenPANRB No. 674 Tahun 2026</strong><span>JDIH PANRB · berlaku · metadata 19 November 2026</span><i aria-hidden="true">↗</i></a>
         <a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener noreferrer"><strong>Salinan PDF resmi</strong><span>Halaman 18–20: SKD · halaman 23–24: ambang batas · penetapan tertulis 20 November 2026</span><i aria-hidden="true">↗</i></a>
-        <a href="https://www.bkn.go.id/dimulai-27-november-bkn-siapkan-proses-pendaftaran-casn-2026-2027-yang-lebih-sederhana-mudah-dan-transparan/" target="_blank" rel="noopener noreferrer"><strong>Berita BKN · 25 November 2026</strong><span>Pendaftaran, administrasi, dan rencana SKD/SKB Januari–Maret 2027</span><i aria-hidden="true">↗</i></a>
-        <a href="https://www.bkn.go.id/bkn-tegaskan-tidak-ada-bimbel-cpns-yang-terkait-dengan-bkn-jangan-percaya-janji-kelulusan/" target="_blank" rel="noopener noreferrer"><strong>Berita BKN · 15 Desember 2026</strong><span>BKN menyatakan simulasi CAT resminya tersedia di cat.bkn.go.id; tryout ini independen</span><i aria-hidden="true">↗</i></a>
         <a href="https://cat.bkn.go.id/simulasi" target="_blank" rel="noopener noreferrer"><strong>Simulasi CAT resmi BKN</strong><span>Perlu akun; halaman simulasi meminta login atau pendaftaran</span><i aria-hidden="true">↗</i></a>
         <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer"><strong>Daftar formasi resmi SSCASN</strong><span>Verifikasi formasi, persyaratan, dan ketersediaan terbaru pada portal BKN</span><i aria-hidden="true">↗</i></a>
       </div>
@@ -200,6 +221,8 @@
   <footer><a class="brand" href="#beranda"><strong>CPNS <span>2026</span></strong></a><p>Latihan mandiri; tidak berafiliasi dengan instansi pemerintah. Tidak perlu akun dan tidak mengumpulkan data pribadi.</p></footer>
   <script src="formation-snapshot.js"></script>
   <script src="formation-agency-logos.js"></script>
+  <script src="cpns-news-data.js"></script>
+  <script src="cpns-news.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
