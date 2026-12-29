@@ -338,6 +338,8 @@ const questionMap = document.querySelector("#questionMap");
 const optionsEl = document.querySelector("#options");
 const timerDisplay = document.querySelector("#timerDisplay");
 const finishConfirmDialog = document.querySelector("#finishConfirmDialog");
+const pageViews = [...document.querySelectorAll("main > [data-page]")];
+const pageLinks = [...document.querySelectorAll("[data-page-link]")];
 const generalSkdThresholds = { TWK: 65, TIU: 80, TKP: 166 };
 const totalQuestionCount = questions.length;
 let currentIndex = 0;
@@ -349,6 +351,42 @@ let quizDeadline = 0;
 let timerInterval = null;
 let quizFinished = false;
 let activeDurationMinutes = 100;
+
+function showPageFromLocation() {
+  const requestedId = window.location.hash.slice(1);
+  const requestedPage = pageViews.find((page) => page.id === requestedId);
+  let activePage = requestedPage ? requestedPage.dataset.page : "beranda";
+  if (!quizShell.hidden && !quizFinished && activePage !== "simulasi") {
+    activePage = "simulasi";
+    window.history.replaceState(null, "", "#simulasi");
+  }
+
+  pageViews.forEach((page) => {
+    const isActive = page.dataset.page === activePage;
+    page.hidden = !isActive;
+    page.classList.toggle("is-active", isActive);
+  });
+  pageLinks.forEach((link) => {
+    if (link.dataset.pageLink === activePage) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  document.querySelector("main").dataset.currentPage = activePage;
+  const titles = {
+    beranda: "Persiapan CPNS",
+    kabar: "Berita CPNS",
+    formasi: "Cari Formasi",
+    simulasi: "Tryout SKD",
+    sumber: "Sumber Resmi",
+  };
+  document.title = `${titles[activePage]} · CPNS 2026`;
+}
+
+if (!window.location.hash) window.history.replaceState(null, "", "#beranda");
+showPageFromLocation();
+window.addEventListener("hashchange", () => {
+  showPageFromLocation();
+  window.scrollTo(0, 0);
+});
 
 themeToggle.addEventListener("click", () => {
   const isDark = document.documentElement.dataset.theme !== "dark";

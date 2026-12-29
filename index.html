@@ -11,24 +11,64 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#beranda" aria-label="CPNS 2026 beranda"><strong>CPNS <span>2026</span></strong></a>
-    <nav aria-label="Navigasi utama"><a href="#kabar">News</a><a href="#formasi">Cari formasi</a><a href="#simulasi">Tryout</a><a href="#sumber">Sumber resmi</a></nav>
+    <nav aria-label="Navigasi utama">
+      <a href="#beranda" data-page-link="beranda">Beranda</a>
+      <a href="#kabar" data-page-link="kabar">Berita</a>
+      <a href="#formasi" data-page-link="formasi">Formasi</a>
+      <a href="#simulasi" data-page-link="simulasi">Tryout</a>
+      <a href="#sumber" data-page-link="sumber">Sumber</a>
+    </nav>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode gelap" title="Aktifkan mode gelap" aria-pressed="false">
       <svg class="theme-icon moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.6A8.5 8.5 0 0 1 8.4 3.8 8.5 8.5 0 1 0 20.2 15.6Z"/></svg>
       <svg class="theme-icon sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
     </button>
   </header>
   <main>
-    <section class="hero" id="beranda">
+    <section class="hero page-view" id="beranda" data-page="beranda" aria-labelledby="homeTitle">
       <div class="hero-inner">
-        <span class="eyebrow">TRYOUT SKD · CPNS 2026</span>
-        <h1>Simulasi CAT CPNS 2026</h1>
-        <p>110 soal · 100 menit · TWK, TIU, dan TKP</p>
-        <a class="source-inline" href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140" target="_blank" rel="noopener noreferrer">Mengikuti ketentuan SKD dalam KepmenPANRB No. 674 Tahun 2026 <span aria-hidden="true">↗</span></a>
+        <span class="eyebrow">PUSAT PERSIAPAN · CPNS 2026</span>
+        <h1 id="homeTitle">Persiapan CPNS, lebih terarah</h1>
+        <p>Temukan formasi, ikuti perkembangan, dan berlatih SKD—setiap topik di ruangnya sendiri.</p>
+        <a class="source-inline" href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140" target="_blank" rel="noopener noreferrer">Acuan SKD: KepmenPANRB No. 674 Tahun 2026 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="home-content">
+        <div class="home-welcome">
+          <span class="kicker">MULAI DARI KEBUTUHAN ANDA</span>
+          <h2>Persiapan yang jelas, tanpa akun</h2>
+          <p>Gunakan alat dan informasi secara mandiri. Data formasi bersifat snapshot; selalu verifikasi perubahan melalui portal resmi.</p>
+        </div>
+        <div class="home-tools" aria-label="Pilih topik">
+          <a class="home-tool-card" href="#formasi">
+            <span class="home-tool-number">01 · PENCARIAN</span>
+            <h3>Cari formasi</h3>
+            <p>Telusuri formasi berdasarkan jurusan, instansi, jenjang, dan lokasi.</p>
+            <span class="home-tool-link">Buka pencarian <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="home-tool-card" href="#kabar">
+            <span class="home-tool-number">02 · PEMBARUAN</span>
+            <h3>Berita CPNS</h3>
+            <p>Baca laporan bertanggal, sumber, dan status verifikasi isu.</p>
+            <span class="home-tool-link">Baca berita <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="home-tool-card" href="#simulasi">
+            <span class="home-tool-number">03 · LATIHAN</span>
+            <h3>Tryout SKD</h3>
+            <p>Latihan 110 soal orisinal dengan alur CAT dan pembahasan.</p>
+            <span class="home-tool-link">Mulai tryout <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="home-tool-card home-tool-source" href="#sumber">
+            <span class="home-tool-number">RUJUKAN · RESMI</span>
+            <h3>Periksa sumber</h3>
+            <p>Akses aturan dan portal resmi untuk memastikan informasi.</p>
+            <span class="home-tool-link">Lihat rujukan <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+        <p class="home-privacy"><strong>Privat sejak awal.</strong> Tidak perlu login, kode akses, atau menyerahkan data pribadi untuk menggunakan fitur latihan.</p>
       </div>
     </section>
-    <section class="news-section" id="kabar" aria-labelledby="newsTitle">
+    <section class="news-section page-view" id="kabar" data-page="kabar" aria-labelledby="newsTitle" hidden>
       <div class="news-heading">
-        <div><span class="kicker">BERITA, LAPORAN MEDIA & ISU SOSIAL</span><h2 id="newsTitle">Kabar CPNS</h2><p>Ringkasan bertanggal dari sumber resmi dan media; isu di media sosial diberi konteks verifikasi.</p></div>
+        <div><span class="kicker">PEMBARUAN & KONTEKS</span><h1 id="newsTitle">Berita dan isu CPNS</h1><p>Ringkasan bertanggal dari sumber resmi dan media; isu di media sosial diberi konteks verifikasi.</p></div>
         <a class="nav news-refresh" href="https://www.bkn.go.id/category/berita/" target="_blank" rel="noopener noreferrer">Berita terbaru BKN <span aria-hidden="true">↗</span></a>
       </div>
       <div class="news-report">
@@ -56,9 +96,9 @@
       <p class="news-feed-source">Berita BKN berasal dari snapshot API bertanggal; item media dikurasi dengan tautan ke sumber dan tanggal artikel. Isu sosial pada kartu ini merangkum klarifikasi BKN, bukan kutipan satu unggahan. Unggahan sosial individual yang belum dapat diverifikasi tanggal dan asalnya tidak ditampilkan.</p>
       <p class="news-social-note"><strong>Pantau kanal sosial resmi BKN:</strong> akun <a href="https://x.com/bkngoid" target="_blank" rel="noopener noreferrer">X @bkngoid</a> dan <a href="https://www.instagram.com/bkngoidofficial" target="_blank" rel="noopener noreferrer">Instagram @bkngoidofficial</a> ditautkan dari situs BKN. Postingan pengguna lain tetap belum terverifikasi sampai ada konfirmasi sumber tepercaya.</p>
     </section>
-    <section class="formation-section" id="formasi" aria-labelledby="formationTitle">
+    <section class="formation-section page-view" id="formasi" data-page="formasi" aria-labelledby="formationTitle" hidden>
       <div class="formation-heading">
-        <div><span class="kicker">DATA FORMASI DARI BKN</span><h2 id="formationTitle">Temukan formasi 2026</h2></div>
+        <div><span class="kicker">PENCARIAN BERDASARKAN KUALIFIKASI</span><h1 id="formationTitle">Cari formasi</h1><p>Filter snapshot formasi resmi dan buka detail untuk memeriksa persyaratan.</p></div>
         <a class="formation-official-link" href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer">Verifikasi di SSCASN <span aria-hidden="true">↗</span></a>
       </div>
       <div class="formation-data-status" id="formationDataStatus" role="status" aria-live="polite">
@@ -139,9 +179,9 @@
       </div>
       <p class="formation-source-footnote">Snapshot diambil dari <a href="https://api-rekrutmen.bkn.go.id/portal/api/event" target="_blank" rel="noopener noreferrer">API resmi BKN</a> dan daftar formasi SSCASN. Ini bukan feed langsung; tanggal pembaruan tertera di atas. Persyaratan dan status terkini hanya dapat dipastikan pada sumber resmi.</p>
     </section>
-    <section class="test-section" id="simulasi">
+    <section class="test-section page-view" id="simulasi" data-page="simulasi" aria-labelledby="tryoutTitle" hidden>
       <div class="section-heading">
-        <div><span class="kicker">SIMULASI LATIHAN</span><h2>Mulai tryout</h2></div>
+        <div><span class="kicker">SIMULASI LATIHAN</span><h1 id="tryoutTitle">Tryout SKD</h1><p>Kenali format latihan dan acuan yang digunakan sebelum memulai.</p></div>
         <span class="practice-label">PREDIKSI BELAJAR</span>
       </div>
       <div class="notice">
@@ -215,8 +255,8 @@
         <div class="result-actions"><button class="primary" id="retryQuiz" type="button">Ulangi tryout <span aria-hidden="true">↻</span></button><button class="nav" id="backToSetup" type="button">Kembali ke pengaturan</button></div>
       </section>
     </section>
-    <section class="sources" id="sumber">
-      <div><span class="kicker">RUJUKAN · DIPERIKSA 16 DESEMBER 2026</span><h2>Aturan dan sumber resmi</h2><p>KepmenPANRB No. 674 Tahun 2026 berstatus berlaku di JDIH dan menjadi dasar angka SKD pada simulasi ini. Catatan tanggal: metadata JDIH mencatat 19 November; salinan PDF mencantumkan tanggal penetapan 20 November 2026.</p><p>Perkembangan pendaftaran dan isu terbaru ditampilkan pada bagian Kabar CPNS berdasarkan feed berita resmi BKN. Selalu cocokkan jadwal, persyaratan, dan status lamaran langsung pada portal SSCASN atau pengumuman instansi.</p></div>
+    <section class="sources page-view" id="sumber" data-page="sumber" aria-labelledby="sourcesTitle" hidden>
+      <div><span class="kicker">RUJUKAN · DIPERIKSA 16 DESEMBER 2026</span><h1 id="sourcesTitle">Sumber resmi</h1><p>KepmenPANRB No. 674 Tahun 2026 berstatus berlaku di JDIH dan menjadi dasar angka SKD pada simulasi ini. Catatan tanggal: metadata JDIH mencatat 19 November; salinan PDF mencantumkan tanggal penetapan 20 November 2026.</p><p>Perkembangan pendaftaran dan isu terbaru ditampilkan pada halaman Berita CPNS berdasarkan feed berita resmi BKN. Selalu cocokkan jadwal, persyaratan, dan status lamaran langsung pada portal SSCASN atau pengumuman instansi.</p></div>
       <div class="source-links">
         <a href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140" target="_blank" rel="noopener noreferrer"><strong>KepmenPANRB No. 674 Tahun 2026</strong><span>JDIH PANRB · berlaku · metadata 19 November 2026</span><i aria-hidden="true">↗</i></a>
         <a href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener noreferrer"><strong>Salinan PDF resmi</strong><span>Halaman 18–20: SKD · halaman 23–24: ambang batas · penetapan tertulis 20 November 2026</span><i aria-hidden="true">↗</i></a>

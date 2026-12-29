@@ -2,6 +2,10 @@
 
 Situs latihan mandiri SKD CPNS 2026. Tidak ada akun, login, kode akses, penyimpanan jawaban, atau pengumpulan data pribadi. Pilihan dan waktu per soal hanya tersimpan di memori halaman selama tryout berlangsung.
 
+## Struktur halaman
+
+Navigasi utama membuka satu tampilan topik pada satu waktu: Beranda, Berita CPNS, Cari Formasi, Tryout SKD, dan Sumber Resmi. Setiap tampilan memiliki tautan hash langsung, judul utama, dan status aktif pada navigasi. Beranda menjadi titik awal dengan pintasan ke setiap fitur; selama timer tryout berjalan, tampilan tetap berada pada tryout agar soal tidak tersembunyi oleh perpindahan halaman. Pada layar sempit, navigasi dapat digeser mendatar agar seluruh tautan tetap terjangkau.
+
 ## Aturan simulasi
 
 Parameter SKD merujuk pada [KepmenPANRB No. 674 Tahun 2026 di JDIH](https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140), yang berstatus **Berlaku**. Metadata JDIH mencatat tanggal penetapan 19 November 2026, sementara halaman 22 salinan PDF mencantumkan penetapan 20 November 2026; kedua tanggal dicatat apa adanya. Aturan ini adalah dasar spesifik untuk CPNS, bukan aturan PPPK.
