@@ -331,17 +331,18 @@ if (new Set(questions.map(question => question.difficulty)).size !== 3) {
 const themeToggle = document.querySelector("#themeToggle");
 const setupPanel = document.querySelector("#setupPanel");
 const durationSelect = document.querySelector("#durationSelect");
+const duration130Eligibility = document.querySelector("#duration130Eligibility");
 const quizShell = document.querySelector("#quizShell");
 const resultShell = document.querySelector("#resultShell");
 const questionMap = document.querySelector("#questionMap");
 const optionsEl = document.querySelector("#options");
 const timerDisplay = document.querySelector("#timerDisplay");
-const timerRing = document.querySelector("#timerRing");
-const timerPercent = document.querySelector("#timerPercent");
-const timerLevel = document.querySelector("#timerLevel");
+const finishConfirmDialog = document.querySelector("#finishConfirmDialog");
+const generalSkdThresholds = { TWK: 65, TIU: 80, TKP: 166 };
 const totalQuestionCount = questions.length;
 let currentIndex = 0;
 let answers = [];
+let questionFlags = [];
 let questionElapsedMs = [];
 let questionStartedAt = null;
 let quizDeadline = 0;
@@ -358,6 +359,12 @@ themeToggle.addEventListener("click", () => {
   themeToggle.title = label;
   if (timerInterval !== null) updateTimer();
   updateCategoryProgressColors();
+});
+
+duration130Eligibility.addEventListener("change", () => {
+  const extendedOption = durationSelect.querySelector('option[value="130"]');
+  extendedOption.disabled = !duration130Eligibility.checked;
+  if (!duration130Eligibility.checked && durationSelect.value === "130") durationSelect.value = "100";
 });
 
 function formatTime(totalSeconds) {
@@ -394,39 +401,10 @@ function getProgressColor(remainingPercent) {
   return `rgb(${finalColor.join(", ")})`;
 }
 
-function getTimerLevel(remainingPercent) {
-  if (remainingPercent > 75) return "Waktu masih longgar";
-  if (remainingPercent > 50) return "Waktu mulai berkurang";
-  if (remainingPercent > 30) return "Sisa waktu setengah atau kurang";
-  if (remainingPercent > 10) return "Waktu menipis";
-  return "Waktu kritis";
-}
-
-function getCategoryScoreLabel(scorePercent) {
-  if (scorePercent >= 100) return "Maksimal";
-  if (scorePercent >= 75) return "Kuat";
-  if (scorePercent >= 50) return "Berkembang";
-  if (scorePercent >= 30) return "Perlu ditingkatkan";
-  if (scorePercent >= 10) return "Perlu fokus";
-  return "Perlu latihan lagi";
-}
-
 function updateCategoryProgressColors() {
   document.querySelectorAll(".breakdown-card").forEach(card => {
-    const scorePercent = Number(card.dataset.scorePercent);
-    card.style.setProperty("--category-color", getProgressColor(scorePercent));
+    card.style.setProperty("--category-color", getProgressColor(card.dataset.thresholdMet === "true" ? 100 : 0));
   });
-}
-
-function updateTimerIndicator(remainingMs) {
-  const totalMs = activeDurationMinutes * 60 * 1000;
-  const remainingPercent = Math.min(100, Math.max(0, remainingMs / totalMs * 100));
-  const displayedPercent = remainingPercent.toLocaleString("id-ID", { maximumFractionDigits: 1 });
-  timerRing.style.setProperty("--timer-progress", `${remainingPercent}%`);
-  timerRing.style.setProperty("--timer-color", getProgressColor(remainingPercent));
-  timerRing.setAttribute("aria-label", `Waktu tersisa ${timerDisplay.textContent}, ${displayedPercent}%`);
-  timerPercent.textContent = `${displayedPercent}% waktu tersisa`;
-  timerLevel.textContent = getTimerLevel(remainingPercent);
 }
 
 function stopTimer() {
@@ -447,21 +425,46 @@ function updateMapButton(index) {
   if (!button) return;
   const isCurrent = index === currentIndex;
   const answered = answers[index] !== null;
-  button.className = isCurrent ? "active" : answered ? "answered" : "";
+  const flagged = questionFlags[index];
+  button.classList.toggle("active", isCurrent);
+  button.classList.toggle("answered", answered);
+  button.classList.toggle("flagged", flagged);
   button.setAttribute("aria-current", isCurrent ? "step" : "false");
-  button.setAttribute("aria-label", `Ke soal ${index + 1}${answered ? ", sudah dijawab" : ", belum dijawab"}${isCurrent ? ", sedang dibuka" : ""}`);
+  button.setAttribute("aria-label", `Ke soal ${index + 1}${answered ? ", sudah dijawab" : ", belum dijawab"}${flagged ? ", ditandai ragu" : ""}${isCurrent ? ", sedang dibuka" : ""}`);
+  const group = button.closest(".question-map-group");
+  const answeredCount = group.querySelectorAll("button.answered").length;
+  group.querySelector(".question-map-group-count").textContent = `${answeredCount} dari ${group.querySelectorAll("button").length} dijawab`;
 }
 
 function renderMap() {
   questionMap.innerHTML = "";
-  questions.forEach((_, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = String(index + 1);
-    button.dataset.questionIndex = String(index);
-    button.addEventListener("click", () => enterQuestion(index, true));
-    questionMap.appendChild(button);
-    updateMapButton(index);
+  ["TWK", "TIU", "TKP"].forEach(category => {
+    const indexes = questions
+      .map((question, index) => question.category === category ? index : -1)
+      .filter(index => index !== -1);
+    const group = document.createElement("section");
+    group.className = "question-map-group";
+    group.dataset.category = category;
+    const heading = document.createElement("h4");
+    heading.className = "question-map-group-heading";
+    const range = document.createElement("span");
+    range.textContent = `${indexes[0] + 1}–${indexes[indexes.length - 1] + 1} · ${category}`;
+    const count = document.createElement("span");
+    count.className = "question-map-group-count";
+    heading.append(range, count);
+    const grid = document.createElement("div");
+    grid.className = "question-map-group-grid";
+    group.append(heading, grid);
+    questionMap.appendChild(group);
+    indexes.forEach(index => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = String(index + 1);
+      button.dataset.questionIndex = String(index);
+      button.addEventListener("click", () => enterQuestion(index, true));
+      grid.appendChild(button);
+      updateMapButton(index);
+    });
   });
 }
 
@@ -469,6 +472,9 @@ function renderQuestion() {
   const question = questions[currentIndex];
   document.querySelector("#questionNumber").textContent = `Soal ${currentIndex + 1} dari ${totalQuestionCount}`;
   document.querySelector("#questionCategory").textContent = question.category;
+  const flagButton = document.querySelector("#toggleQuestionFlag");
+  flagButton.setAttribute("aria-pressed", String(questionFlags[currentIndex]));
+  flagButton.textContent = questionFlags[currentIndex] ? "Hapus tanda ragu" : "Tandai ragu";
   document.querySelector("#questionTopic").textContent = `Acuan area: ${question.area} · Bentuk latihan: ${question.format} · Tingkat: ${question.difficulty}`;
   document.querySelector("#questionText").textContent = question.text;
   const progress = document.querySelector(".progress");
@@ -522,16 +528,19 @@ function updateTimer() {
   const now = performance.now();
   const remainingMs = quizDeadline - now;
   timerDisplay.textContent = formatTime(Math.ceil(Math.max(0, remainingMs) / 1000));
-  updateTimerIndicator(remainingMs);
   const currentElapsed = questionElapsedMs[currentIndex] + (questionStartedAt === null ? 0 : now - questionStartedAt);
   document.querySelector("#currentQuestionTime").textContent = formatTime(currentElapsed / 1000);
   if (remainingMs <= 0) finishQuiz();
 }
 
 function startQuiz() {
+  if (durationSelect.value === "130" && !duration130Eligibility.checked) {
+    durationSelect.value = "100";
+  }
   stopTimer();
   currentIndex = 0;
   answers = new Array(totalQuestionCount).fill(null);
+  questionFlags = new Array(totalQuestionCount).fill(false);
   questionElapsedMs = new Array(totalQuestionCount).fill(0);
   quizFinished = false;
   activeDurationMinutes = Number(durationSelect.value);
@@ -544,6 +553,7 @@ function startQuiz() {
   quizShell.hidden = false;
   timerDisplay.textContent = formatTime(activeDurationMinutes * 60);
   renderMap();
+  questionMap.scrollTop = 0;
   renderQuestion();
   updateTimer();
   timerInterval = setInterval(updateTimer, 1000);
@@ -557,42 +567,6 @@ function addReviewLine(container, label, value) {
   heading.textContent = `${label}: `;
   line.append(heading, document.createTextNode(value));
   container.appendChild(line);
-}
-
-function getPracticeBand(scorePercent) {
-  if (scorePercent < 60) {
-    return {
-      key: "below",
-      label: "Di bawah target latihan",
-      support: "Try Again — coba lagi dan fokus pada kategori yang masih perlu diperkuat."
-    };
-  }
-  if (scorePercent < 80) {
-    return {
-      key: "target",
-      label: "Target latihan tercapai",
-      support: "Good Job — lanjutkan latihan untuk mencapai 80%."
-    };
-  }
-  if (scorePercent < 90) {
-    return {
-      key: "piagam-3",
-      label: "Piagam 3",
-      support: "Target latihan 80% tercapai. Pertahankan progres menuju 90%."
-    };
-  }
-  if (scorePercent < 100) {
-    return {
-      key: "piagam-2",
-      label: "Piagam 2",
-      support: "Target latihan 90% tercapai. Tinggal selangkah menuju 100%."
-    };
-  }
-  return {
-    key: "piagam-1",
-    label: "Piagam 1",
-    support: "Skor latihan 100% — semua poin simulasi tercapai."
-  };
 }
 
 function renderResults() {
@@ -624,15 +598,14 @@ function renderResults() {
   const elapsedSeconds = Math.round(questionElapsedMs.reduce((sum, value) => sum + value, 0) / 1000);
   const scorePercent = totalScore / 550 * 100;
   const displayedPercent = scorePercent.toLocaleString("id-ID", { maximumFractionDigits: 1 });
-  const band = getPracticeBand(scorePercent);
   const scorePanel = document.querySelector("#resultScorePanel");
   const scoreRing = document.querySelector("#scoreRing");
-  scorePanel.dataset.band = band.key;
+  scorePanel.dataset.band = "practice";
   scoreRing.style.setProperty("--score-progress", `${scorePercent}%`);
   scoreRing.setAttribute("aria-label", `Persentase skor ${displayedPercent}%`);
   document.querySelector("#scorePercent").textContent = `${displayedPercent}%`;
-  document.querySelector("#resultBadge").textContent = band.label;
-  document.querySelector("#resultSupport").textContent = band.support;
+  document.querySelector("#resultBadge").textContent = "Skor latihan";
+  document.querySelector("#resultSupport").textContent = "Persentase keseluruhan, bukan ambang kelulusan CPNS.";
   document.querySelector("#scoreValue").textContent = `${totalScore} / 550`;
   document.querySelector("#resultSummary").textContent = `Waktu terpakai ${formatTime(elapsedSeconds)} · ${unanswered} soal belum dijawab.`;
 
@@ -644,9 +617,13 @@ function renderResults() {
     card.className = "breakdown-card";
     const categoryPercent = result.score / result.max * 100;
     const displayedCategoryPercent = categoryPercent.toLocaleString("id-ID", { maximumFractionDigits: 1 });
-    const categoryStatus = getCategoryScoreLabel(categoryPercent);
+    const threshold = generalSkdThresholds[category];
+    const categoryStatus = result.score >= threshold
+      ? "Ambang batas umum tercapai · latihan"
+      : "Belum mencapai ambang batas umum · latihan";
     card.dataset.scorePercent = String(categoryPercent);
-    card.style.setProperty("--category-color", getProgressColor(categoryPercent));
+    card.dataset.thresholdMet = String(result.score >= threshold);
+    card.style.setProperty("--category-color", getProgressColor(result.score >= threshold ? 100 : 0));
     const title = document.createElement("span");
     title.className = "breakdown-title";
     title.textContent = `${category} · ${result.answered} dari ${expectedCounts[category]} dijawab`;
@@ -673,7 +650,10 @@ function renderResults() {
     const status = document.createElement("span");
     status.className = "breakdown-status";
     status.textContent = categoryStatus;
-    card.append(title, scoreLine, progress, status);
+    const thresholdNote = document.createElement("span");
+    thresholdNote.className = "breakdown-threshold";
+    thresholdNote.textContent = `Ambang batas umum CPNS: ${threshold}`;
+    card.append(title, scoreLine, progress, status, thresholdNote);
     breakdown.appendChild(card);
   });
 
@@ -718,6 +698,7 @@ function renderResults() {
 function finishQuiz() {
   if (quizFinished) return;
   stopTimer();
+  if (finishConfirmDialog.open) finishConfirmDialog.close();
   recordQuestionTime();
   quizFinished = true;
   document.body.classList.remove("focus-mode");
@@ -728,13 +709,38 @@ function finishQuiz() {
   document.querySelector("#resultTitle").focus?.();
 }
 
+let finishDialogTrigger = null;
+function requestFinish() {
+  if (quizFinished || finishConfirmDialog.open) return;
+  const unanswered = answers.filter(answer => answer === null).length;
+  document.querySelector("#finishConfirmMessage").textContent = unanswered
+    ? `Masih ada ${unanswered} soal yang belum dijawab. Anda dapat kembali untuk memeriksa jawaban dan tanda ragu.`
+    : "Semua soal sudah dijawab. Pastikan Anda siap mengakhiri simulasi.";
+  finishDialogTrigger = document.activeElement;
+  finishConfirmDialog.showModal();
+}
+
+document.querySelector("#toggleQuestionFlag").addEventListener("click", () => {
+  questionFlags[currentIndex] = !questionFlags[currentIndex];
+  renderQuestion();
+  updateMapButton(currentIndex);
+  document.querySelector("#toggleQuestionFlag").focus();
+});
 document.querySelector("#startQuiz").addEventListener("click", startQuiz);
 document.querySelector("#prevQuestion").addEventListener("click", () => enterQuestion(currentIndex - 1));
 document.querySelector("#nextQuestion").addEventListener("click", () => {
   if (currentIndex < totalQuestionCount - 1) enterQuestion(currentIndex + 1);
-  else finishQuiz();
+  else requestFinish();
 });
-document.querySelector("#finishEarly").addEventListener("click", () => finishQuiz());
+document.querySelector("#finishEarly").addEventListener("click", requestFinish);
+document.querySelector("#cancelFinish").addEventListener("click", () => {
+  finishConfirmDialog.close();
+  finishDialogTrigger?.focus();
+});
+document.querySelector("#confirmFinish").addEventListener("click", () => {
+  finishConfirmDialog.close();
+  finishQuiz();
+});
 document.querySelector("#retryQuiz").addEventListener("click", startQuiz);
 document.querySelector("#backToSetup").addEventListener("click", () => {
   document.body.classList.remove("focus-mode");
